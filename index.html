@@ -124,7 +124,29 @@ summary{font:500 14px Inter,system-ui,sans-serif;color:var(--soft);cursor:pointe
 .svrow span{font:13px Inter,system-ui,sans-serif;color:var(--soft);margin-left:8px}
 @media(max-width:640px){.aula-f{grid-template-columns:minmax(0,1fr)}.seg button{padding:0 4px;font-size:13px}.seg #fc{margin-left:4px;padding:0 5px}}
 .opts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.inst{font:600 14px Inter,system-ui,sans-serif;background:#e9c46a;color:#3a1020;border:0;border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer;margin-top:12px}
+.inst{font:600 14px Inter,system-ui,sans-serif;background:#e9c46a;color:#3a1020;border:0;border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
+.hacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hacts:not(:has(button:not([hidden]))){display:none}
+.acc{font:600 14px Inter,system-ui,sans-serif;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.acc .dot{width:8px;height:8px;border-radius:50%;background:#9fd27a}
+dialog{border:0;border-radius:18px;padding:22px 22px 18px;width:min(420px,calc(100% - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(20,0,8,.35)}
+dialog::backdrop{background:rgba(20,0,8,.55)}
+.dlgx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font:28px/1 Inter,sans-serif;color:var(--soft);cursor:pointer}
+dialog h2{font-size:26px;font-weight:600;margin:0 30px 6px 0;line-height:1.15}
+dialog p{font:15px/1.5 Inter,system-ui,sans-serif;margin:0 0 14px;color:var(--soft)}
+.fld{display:block;font:500 13px Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 10px}
+.fld input{display:block;width:100%;margin-top:5px;font:16px Inter,system-ui,sans-serif;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel);color:var(--ink)}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:600 15px Inter,system-ui,sans-serif;min-height:50px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#1f1f1f;cursor:pointer}
+.or{display:flex;align-items:center;gap:10px;font:13px Inter,system-ui,sans-serif;color:var(--soft);margin:14px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.row2 .cta,.row2 .btn{min-height:48px}
+.lnk{font:500 14px Inter,system-ui,sans-serif;background:none;border:0;color:var(--wine2);text-decoration:underline;padding:10px 0;cursor:pointer}
+.danger{color:#b3261e}
+.dmsg{font:14px/1.45 Inter,system-ui,sans-serif;margin:10px 0 0;min-height:1em}
+.dmsg.err{color:#b3261e}.dmsg.ok{color:var(--leaf)}
+.small{font:12.5px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin-top:14px}
+.small a{color:var(--wine2)}
 footer{border-top:1px solid var(--line);padding-block:26px calc(30px + env(safe-area-inset-bottom,0px));font:14px/1.6 Inter,system-ui,sans-serif;color:var(--soft)}
 footer p{margin:0 0 8px;max-width:76ch}
 footer b{color:var(--ink);font-weight:600}
@@ -140,7 +162,7 @@ footer b{color:var(--ink);font-weight:600}
       <div>
         <h1>O Livro dos Espíritos</h1>
         <p class="sub">Allan Kardec · tradução de Guillon Ribeiro · 1.019 questões</p>
-        <button class="inst" id="inst" hidden>Instalar app</button>
+        <div class="hacts"><button class="inst" id="inst" hidden>Instalar app</button><button class="acc" id="acc" hidden>Entrar</button></div>
         <p class="sub" id="instmsg" hidden aria-live="polite"></p>
       </div>
       <img class="vine" src="icones/logo-header-240.png" width="120" height="120" alt="Logo: cepa de vinha brotando de um livro aberto">
@@ -163,8 +185,10 @@ footer b{color:var(--ink);font-weight:600}
 <footer class="band"><div class="wrap">
 <p><b>Sobre</b></p>
 <p>Allan Kardec, <i>O Livro dos Espíritos</i> (1857). Tradução de Guillon Ribeiro, em domínio público. Texto a partir da edição digital da Federação Espírita Brasileira, sem as notas da editora.</p>
-<p>App gratuito e sem anúncios. Marcador, favoritas e aulas ficam guardados só neste aparelho. Depois de aberto uma vez, funciona sem internet.</p>
+<p>App gratuito e sem anúncios. Marcador, favoritas e aulas ficam guardados neste aparelho e, se você entrar com uma conta, também na nuvem. Depois de aberto uma vez, funciona sem internet.</p>
+<p><a href="privacidade.html" style="color:var(--wine2)">Política de privacidade</a></p>
 </div></footer>
+<dialog id="dlg" aria-labelledby="dlgt"><button class="dlgx" id="dlgx" aria-label="Fechar">×</button><div id="dlgc"></div></dialog>
 
 <script>
 {
@@ -196,12 +220,15 @@ const startHash=location.hash;let cur=null,booted=false,userMoved=false,dbRef=nu
 const lsGet=()=>{try{const v=+localStorage.getItem('le-marcador');return v>=1&&v<=1019?v:null}catch(_){return null}};
 const lsSet=v=>{try{v?localStorage.setItem('le-marcador',String(v)):localStorage.removeItem('le-marcador')}catch(_){}};
 let mark=lsGet();
+const SYNC={push(){}};
+const lsJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:d}catch(_){return d}};
+let markT=+(()=>{try{return localStorage.getItem('le-marcadorT')}catch(_){return 0}})()||0,favRem=lsJ('le-favrem',{}),aulasRem=lsJ('le-aulasrem',{});
 function refreshMark(){const b=$('#mk'),g=$('#gm'),pg=$('.pager');if(!b||cur===null)return;const on=mark===cur;b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Página marcada':'Marcar página';b.title=on?'Toque de novo para tirar o marcador':'Guardar esta questão para continuar daqui';
   if(pg)pg.classList.toggle('marked',on);g.hidden=!mark||on;if(mark&&!on)g.textContent=`Ir ao marcador: ${mark}`}
 let favs=(()=>{try{const a=JSON.parse(localStorage.getItem('le-favoritas')||'[]');return Array.isArray(a)?a.filter(x=>x&&x.n>=1&&x.n<=1019):[]}catch(_){return[]}})(),favRef=null,favOrder='rec';
 const isFav=n=>favs.some(f=>f.n===n);
-function storeFavs(){try{localStorage.setItem('le-favoritas',JSON.stringify(favs))}catch(_){}if(favRef)favRef.set({lista:favs,quando:Date.now()}).catch(()=>{});$('#fc').textContent=favs.length||''}
-function toggleFav(n){favs=isFav(n)?favs.filter(f=>f.n!==n):[{n,t:Date.now()},...favs];storeFavs();refreshFav();document.querySelectorAll(`[data-fav="${n}"]`).forEach(b=>{b.setAttribute('aria-pressed',isFav(n));b.title=isFav(n)?'Tirar das favoritas':'Favoritar'})}
+function storeFavs(){try{localStorage.setItem('le-favoritas',JSON.stringify(favs));localStorage.setItem('le-favrem',JSON.stringify(favRem))}catch(_){}$('#fc').textContent=favs.length||'';SYNC.push()}
+function toggleFav(n){if(isFav(n)){favs=favs.filter(f=>f.n!==n);favRem[n]=Date.now()}else{favs=[{n,t:Date.now()},...favs];delete favRem[n]}storeFavs();refreshFav();document.querySelectorAll(`[data-fav="${n}"]`).forEach(b=>{b.setAttribute('aria-pressed',isFav(n));b.title=isFav(n)?'Tirar das favoritas':'Favoritar'})}
 function refreshFav(){const b=$('#fv');if(!b||cur===null)return;const on=isFav(cur);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Favorita':'Favoritar'}
 function showFavs(){setMode('F');history.replaceState(null,'',location.pathname+location.search);
   const list=[...favs].sort(favOrder==='rec'?(a,b)=>b.t-a.t:(a,b)=>a.n-b.n);
@@ -211,7 +238,7 @@ function showFavs(){setMode('F');history.replaceState(null,'',location.pathname+
   const fcp=$('#fcp');if(fcp)fcp.onclick=async e=>{try{await navigator.clipboard.writeText(list.map(f=>plain(f.n)).join('\n\n———\n\n'));e.target.textContent='Copiado'}catch(_){e.target.textContent='Não deu para copiar'}setTimeout(()=>e.target.textContent='Copiar todas',1800)};
   out.querySelectorAll('.res .num').forEach(el=>{el.style.cursor='pointer';el.title='Abrir esta questão';el.onclick=()=>openNum(+el.textContent)});scrollTo(0,0)}
 out.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;const n=+b.dataset.fav;toggleFav(n);if(mode==='F'&&!isFav(n)){const art=b.closest('.item');if(art)art.remove();const s=out.querySelector('.bar b');if(s)s.textContent=favs.length;if(!favs.length)showFavs()}});
-function saveMark(v){mark=v;lsSet(v);refreshMark();if(dbRef)dbRef.set({n:v||0,quando:Date.now()}).catch(()=>{})}
+function saveMark(v){mark=v;markT=Date.now();lsSet(v);try{localStorage.setItem('le-marcadorT',String(markT))}catch(_){}refreshMark();SYNC.push()}
 async function initDb(){try{const c=window.claude;if(!c||!c.use)return;const [user,db]=await Promise.all([c.use('user'),c.use('db')]);if(!user||!db)return;const id=await user.id();if(!id)return;
   aulasRef=db.collection('data/users/'+id).doc('aulas');
   aulasRef.get().then(as=>{const ad=as.data&&as.data();const remote=ad&&Array.isArray(ad.lista)?ad.lista.filter(a=>a&&a.id&&Array.isArray(a.momentos)):[];const m=new Map();[...remote,...aulas].forEach(a=>{if(!m.has(a.id))m.set(a.id,a)});const merged=[...m.values()].sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,30);
@@ -275,7 +302,7 @@ const PUB=['Qualquer público','Crianças de 4 a 7 anos','Crianças de 8 a 12 an
 const STOP2=new Set('para pelo pela pelos pelas como mais quando onde isso esse essa este esta estes estas esses essas aquele aquela muito muita sobre depois antes entre tambem porque ainda seus suas pode podem fazer cada todo toda todos todas qual quais tema aula vamos ser sera sao esta estao tem temos nossa nosso nossas nossos voce voces eles elas dele dela fala falar falamos atividade crianca criancas perguntar historia abertura fechamento conversa momento depois agora entao assim tudo nada outro outra outros outras alguns algumas mesmo mesma seja ter tinha foram feito'.split(' '));
 let aula=null,aulas=(()=>{try{const a=JSON.parse(localStorage.getItem('le-aulas')||'[]');return Array.isArray(a)?a:[]}catch(_){return[]}})(),aulasRef=null,ctl=null,sampleFn,draft={r:'',p:PUB[0],k:'8'};
 const st=t=>{const e=$('#st');if(e)e.textContent=t};
-function storeAulas(){try{localStorage.setItem('le-aulas',JSON.stringify(aulas))}catch(_){}if(aulasRef)aulasRef.set({lista:aulas,quando:Date.now()}).catch(()=>{})}
+function storeAulas(){try{localStorage.setItem('le-aulas',JSON.stringify(aulas));localStorage.setItem('le-aulasrem',JSON.stringify(aulasRem))}catch(_){}SYNC.push()}
 async function getSample(){if(sampleFn!==undefined)return sampleFn;try{sampleFn=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(_){sampleFn=null}return sampleFn}
 const ans=n=>{const it=byN.get(n)[0];const r=it.b.find(b=>b[0]==='r')||it.b[0];return r?r[1]:''};
 function scoreTerms(tl){const sc=new Map();for(const it of D){let s=0;for(const {vs,w} of tl){const has=f=>vs.some(t=>f.includes(t));let x=0;if(has(it._t))x+=1.5;if(has(it._q))x+=2;if(has(it._r))x+=1;s+=x*w}if(s>0)sc.set(it.n,(sc.get(it.n)||0)+s)}return [...sc.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
@@ -325,7 +352,23 @@ Responda apenas com JSON neste formato:
     else st(c==='rate_limited'?'Muitos pedidos seguidos. Espere um pouco e tente de novo.':c==='prompt_too_large'?'O roteiro ficou longo demais. Tente mandar um resumo.':c==='refused'?'Não deu para montar com esse roteiro. Tente reescrever de outro jeito.':'Não consegui montar desta vez. Tente de novo.')}
   done();if(mode==='L'){renderAula();const ar=$('#ar');if(ar&&aula&&ar.firstChild)ar.scrollIntoView({behavior:RM?'auto':'smooth'})}}
 function aulaTexto(a){return `${a.titulo}\n\n`+(a.dica?`Dica: ${a.dica}\n\n`:'')+a.momentos.map(m=>`== ${m.nome} ==\n\n`+m.questoes.map(x=>plain(x.n)+(x.porque?`\n\nComo usar: ${x.porque}`:'')).join('\n\n———\n\n')).join('\n\n')}
-function syncSaved(){if(aula&&aula.id){aulas=aulas.map(a=>a.id===aula.id?aula:a);storeAulas();renderSaved()}}
+function syncSaved(){if(aula&&aula.id){aula.u=Date.now();aulas=aulas.map(a=>a.id===aula.id?aula:a);storeAulas();renderSaved()}}
+/* ---------- Sincronização com a conta (usada por conta.js) ---------- */
+function mergeList(loc,rem,key,ts,tl,tr){const tomb={...tl};for(const k in tr)tomb[k]=Math.max(tomb[k]||0,+tr[k]||0);const m=new Map();for(const x of [...rem,...loc]){const k=x[key],q=m.get(k);if(!q||ts(x)>=ts(q))m.set(k,x)}return {out:[...m.values()].filter(x=>!((tomb[x[key]]||0)>=ts(x))),tomb}}
+const LDE={
+  estado:()=>({marcador:mark||0,marcadorT:markT,favoritas:favs,favRem,aulas,aulasRem}),
+  setPush:f=>{SYNC.push=typeof f==='function'?f:()=>{}},
+  aplicar(d){d=d||{};
+    const F=mergeList(favs,Array.isArray(d.favoritas)?d.favoritas.filter(x=>x&&x.n>=1&&x.n<=1019):[],'n',x=>x.t||0,favRem,d.favRem||{});favs=F.out.sort((a,b)=>b.t-a.t);favRem=F.tomb;
+    const A=mergeList(aulas,Array.isArray(d.aulas)?d.aulas.filter(a=>a&&a.id&&Array.isArray(a.momentos)):[],'id',x=>x.u||x.t||0,aulasRem,d.aulasRem||{});aulas=A.out.sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,30);aulasRem=A.tomb;
+    if((+d.marcadorT||0)>markT){markT=+d.marcadorT;mark=d.marcador>=1&&d.marcador<=1019?d.marcador:null;lsSet(mark);try{localStorage.setItem('le-marcadorT',String(markT))}catch(_){}}
+    try{localStorage.setItem('le-favoritas',JSON.stringify(favs));localStorage.setItem('le-favrem',JSON.stringify(favRem));localStorage.setItem('le-aulas',JSON.stringify(aulas));localStorage.setItem('le-aulasrem',JSON.stringify(aulasRem))}catch(_){}
+    $('#fc').textContent=favs.length||'';refreshMark();refreshFav();document.querySelectorAll('[data-fav]').forEach(b=>b.setAttribute('aria-pressed',isFav(+b.dataset.fav)));
+    if(mode==='F'){const y=scrollY;showFavs();scrollTo(0,y)}if(mode==='L')renderSaved();
+    const norm2=o=>JSON.stringify({marcador:o.marcador||0,marcadorT:+o.marcadorT||0,favoritas:o.favoritas||[],favRem:o.favRem||{},aulas:o.aulas||[],aulasRem:o.aulasRem||{}});
+    return norm2(d)!==norm2(LDE.estado())}
+};
+window.LDE=LDE;
 function renderAula(){const ar=$('#ar');if(!ar)return;if(!aula){ar.innerHTML='';return}const tot=aula.momentos.reduce((s,m)=>s+m.questoes.length,0);
   ar.innerHTML=`<div class="bar" style="margin-top:36px;border-top:2px solid var(--wine2);padding-top:14px"><span><b style="color:var(--ink);font:600 24px 'EB Garamond',Georgia,serif">${esc(aula.titulo)}</b><br>${tot} ${tot===1?'questão':'questões'} em ${aula.momentos.length} ${aula.momentos.length===1?'momento':'momentos'}</span><div class="btns"><button class="btn" id="acp">Copiar aula</button><button class="btn" id="afv">Favoritar todas</button><button class="btn" id="asv">${aula.id?'Salva':'Salvar aula'}</button></div></div>${aula.aviso?`<p class="status">${esc(aula.aviso)}</p>`:''}${aula.dica?`<p class="why"><b>Dica para conduzir:</b> ${esc(aula.dica)}</p>`:''}`
    +aula.momentos.map((m,mi)=>`<h2 class="mom">${esc(m.nome)}</h2>${m.questoes.map((x,qi)=>`<div class="lsn res">${x.porque?`<p class="why"><b>Como usar:</b> ${esc(x.porque)}</p>`:''}${card(x.n,esc,1)}<button class="rm" data-rm="${mi}-${qi}">Tirar da aula</button></div>`).join('')}`).join('');
@@ -333,11 +376,11 @@ function renderAula(){const ar=$('#ar');if(!ar)return;if(!aula){ar.innerHTML='';
   ar.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [mi,qi]=b.dataset.rm.split('-').map(Number);aula.momentos[mi].questoes.splice(qi,1);aula.momentos=aula.momentos.filter(m=>m.questoes.length);syncSaved();renderAula()});
   $('#acp').onclick=async e=>{try{await navigator.clipboard.writeText(aulaTexto(aula));e.target.textContent='Copiada'}catch(_){e.target.textContent='Não deu para copiar'}setTimeout(()=>e.target.textContent='Copiar aula',1800)};
   $('#afv').onclick=e=>{aula.momentos.forEach(m=>m.questoes.forEach(x=>{if(!isFav(x.n))toggleFav(x.n)}));e.target.textContent='Favoritadas'};
-  $('#asv').onclick=()=>{if(aula.id)return;aula.id=Date.now().toString(36);aula.t=Date.now();aulas=[aula,...aulas].slice(0,30);storeAulas();renderAula();renderSaved()}}
+  $('#asv').onclick=()=>{if(aula.id)return;aula.id=Date.now().toString(36);aula.t=Date.now();aula.u=aula.t;aulas=[aula,...aulas].slice(0,30);storeAulas();renderAula();renderSaved()}}
 function renderSaved(){const sv=$('#sv');if(!sv)return;if(!aulas.length){sv.innerHTML='';return}
   sv.innerHTML=`<h2 class="grp" style="margin-top:48px">Aulas salvas</h2>`+aulas.map(a=>`<div class="svrow"><div><b>${esc(a.titulo)}</b><span>${esc(new Date(a.t).toLocaleDateString('pt-BR'))} · ${a.momentos.reduce((s,m)=>s+m.questoes.length,0)} questões</span></div><div class="btns"><button class="btn" data-op="${esc(a.id)}">Abrir</button><button class="btn" data-del="${esc(a.id)}">Apagar</button></div></div>`).join('');
   sv.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{const a=aulas.find(x=>x.id===b.dataset.op);if(!a)return;aula=a;draft.r=a.roteiro||'';draft.p=a.publico||PUB[0];showAula();const ar=$('#ar');if(ar)ar.scrollIntoView()});
-  sv.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Confirmar';setTimeout(()=>{b.dataset.ok='';b.textContent='Apagar'},3000);return}aulas=aulas.filter(x=>x.id!==b.dataset.del);if(aula&&aula.id===b.dataset.del)aula={...aula,id:undefined};storeAulas();renderSaved();renderAula()})}
+  sv.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Confirmar';setTimeout(()=>{b.dataset.ok='';b.textContent='Apagar'},3000);return}aulasRem[b.dataset.del]=Date.now();aulas=aulas.filter(x=>x.id!==b.dataset.del);if(aula&&aula.id===b.dataset.del)aula={...aula,id:undefined};storeAulas();renderSaved();renderAula()})}
 addEventListener('hashchange',route);
 fetch('livro.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;d.forEach(it=>{it._t=norm(it.sec+' '+it.cap);it._q=norm(it.q);it._r=norm(it.b.filter(b=>b[0]==='r').map(b=>b[1]).join(' '));it._k=norm(it.b.filter(b=>b[0]==='k').map(b=>b[1]).join(' '));if(!byN.has(it.n))byN.set(it.n,[]);byN.get(it.n).push(it)});
   $('#fc').textContent=favs.length||'';if(location.hash)route();else openNum(mark||1);booted=true}).catch(()=>{out.innerHTML='<p class="empty">Não consegui abrir o texto do livro. Recarregue a página para tentar de novo.</p>'});
@@ -349,5 +392,7 @@ ib.onclick=async()=>{if(!dp)return;dp.prompt();let ok=false;try{ok=(await dp.use
 addEventListener('appinstalled',()=>{ib.hidden=true;say('App instalado! Procure o ícone “Livro dos Espíritos” na tela inicial ou na lista de apps.')});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
+<script src="firebase-config.js"></script>
+<script type="module" src="conta.js"></script>
 </body>
 </html>

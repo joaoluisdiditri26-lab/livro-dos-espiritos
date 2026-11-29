@@ -1,9 +1,9 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'lde-v3';
+const VERSAO = 'lde-v4';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
-  './', './index.html', './livro.json', './manifest.webmanifest',
+  './', './index.html', './livro.json', './manifest.webmanifest', './conta.js', './firebase-config.js', './privacidade.html',
   './icones/logo-192.png', './icones/logo-512.png', './icones/logo-maskable-512.png',
   './icones/logo-apple-180.png', './icones/logo-favicon-48.png', './icones/logo-header-240.png'
 ];
@@ -23,8 +23,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Fontes do Google: usa a guardada e atualiza por trás.
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+  // Fontes do Google e biblioteca do login: usa a guardada e atualiza por trás.
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com' || (url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/'))) {
     e.respondWith(caches.open(FONTES).then(async c => {
       const hit = await c.match(req);
       const net = fetch(req).then(r => { if (r.ok || r.type === 'opaque') c.put(req, r.clone()); return r; }).catch(() => hit);
