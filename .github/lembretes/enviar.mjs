@@ -6,7 +6,20 @@
 import admin from 'firebase-admin';
 import webpush from 'web-push';
 
-const conta = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || 'null');
+// A chave colada no GitHub pelo celular às vezes chega com o fim cortado ou com quebras a mais.
+// Se o JSON não abrir inteiro, aproveita só os três campos que importam (sem nunca mostrar a chave no log).
+function lerConta(txt) {
+  if (!txt || !txt.trim()) return null;
+  try { return JSON.parse(txt); } catch (_) {}
+  const campo = n => { const m = txt.match(new RegExp('"' + n + '"\\s*:\\s*"([^"]+)"')); return m && m[1]; };
+  const chave = txt.match(/-----BEGIN PRIVATE KEY-----[\s\S]*?-----END PRIVATE KEY-----/);
+  const c = {project_id: campo('project_id'), client_email: campo('client_email'), private_key: chave && chave[0].replace(/\\n/g, '\n')};
+  const falta = Object.entries(c).filter(([, v]) => !v).map(([k]) => k);
+  if (falta.length) { console.log('::error::O segredo FIREBASE_SERVICE_ACCOUNT está incompleto (faltando: ' + falta.join(', ') + '). Gere uma chave nova e cole o arquivo inteiro.'); process.exit(1); }
+  console.log('Aviso: o segredo não é um JSON completo, mas os campos necessários foram encontrados.');
+  return c;
+}
+const conta = lerConta(process.env.FIREBASE_SERVICE_ACCOUNT);
 if (!conta) { console.log('::notice::Lembretes ainda desligados: falta o segredo FIREBASE_SERVICE_ACCOUNT no repositório.'); process.exit(0); }
 admin.initializeApp({credential: admin.credential.cert(conta)});
 const db = admin.firestore();
