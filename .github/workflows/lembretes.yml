@@ -1,0 +1,41 @@
+# Lembrete diário da Cepa: de hora em hora, manda a notificação para quem escolheu aquela hora no app.
+# Precisa do segredo FIREBASE_SERVICE_ACCOUNT (chave da conta de serviço do Firebase, em JSON).
+name: Lembrete diário
+
+on:
+  schedule:
+    - cron: '3 * * * *'
+  workflow_dispatch:
+    inputs:
+      teste_id:
+        description: 'Opcional: id de um lembrete para mandar um teste agora'
+        required: false
+        default: ''
+
+concurrency:
+  group: lembretes
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/lembretes
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar
+        working-directory: .github/lembretes
+        run: npm install --no-audit --no-fund --loglevel=error
+      - name: Enviar lembretes
+        working-directory: .github/lembretes
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          TESTE_ID: ${{ github.event.inputs.teste_id }}
+        run: node enviar.mjs

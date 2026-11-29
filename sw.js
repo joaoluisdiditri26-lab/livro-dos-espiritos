@@ -1,6 +1,6 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'cepa-v5';
+const VERSAO = 'cepa-v6';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
   './', './index.html', './app.js', './manifest.webmanifest', './conta.js', './firebase-config.js', './privacidade.html',
@@ -59,4 +59,26 @@ self.addEventListener('fetch', e => {
     if (r.ok) { const copy = r.clone(); caches.open(VERSAO).then(c => c.put(req, copy)); }
     return r;
   })));
+});
+
+// Lembrete diário: a notificação chega pelo serviço de push do celular, mesmo com o app fechado.
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = {corpo: e.data ? e.data.text() : ''}; }
+  const titulo = d.titulo || 'Vamos estudar o Evangelho de Jesus hoje?';
+  e.waitUntil(self.registration.showNotification(titulo, {
+    body: d.corpo || 'Toque para abrir a Cepa e continuar de onde parou.',
+    icon: './icones/logo-192.png', badge: './icones/badge-96.png',
+    tag: 'lembrete-diario', renotify: true, lang: 'pt-BR',
+    data: {abrir: d.abrir || './'}
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const alvo = new URL((e.notification.data && e.notification.data.abrir) || './', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(cs => {
+    const aberto = cs.find(c => c.url.split('#')[0] === alvo.split('#')[0]);
+    if (aberto) return aberto.focus();
+    return self.clients.openWindow(alvo);
+  }));
 });

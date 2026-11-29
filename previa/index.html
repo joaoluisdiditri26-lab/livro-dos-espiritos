@@ -401,6 +401,28 @@ html.tema-vt::view-transition-group(*){animation-duration:0s}
 .grupo small{margin-left:auto;font:600 14px Inter,system-ui,sans-serif;color:var(--soft)}
 .filtros button:disabled{opacity:.4;cursor:default}
 .filtros.div{flex-wrap:wrap;overflow:visible;margin:0 0 4px;padding:2px 0 8px}
+.circ.sino svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.circ.sino{position:relative;overflow:visible}
+.circ.sino.ativo::after{content:"";position:absolute;top:6px;right:7px;width:10px;height:10px;border-radius:50%;background:var(--ouro);box-shadow:0 0 0 2px var(--capa)}
+.circ.sino.ativo svg{fill:rgba(233,196,106,.35)}
+.lemb h2{font:600 26px/1.2 Literata,Georgia,serif;margin:4px 0 6px}
+.lemb .t{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 14px}
+.notif{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:20px;background:light-dark(#f1ecec,#2a2321);box-shadow:0 8px 24px rgba(20,0,8,.12);margin:0 0 18px}
+.notif img{width:40px;height:40px;border-radius:50%;flex:none}
+.notif small{display:block;font:500 13px Inter,system-ui,sans-serif;color:var(--soft)}
+.notif b{display:block;font:700 16px/1.3 Inter,system-ui,sans-serif;margin:2px 0}
+.notif span{display:block;font:15px/1.4 Inter,system-ui,sans-serif;color:var(--soft)}
+.lb-t{font:600 14px Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 8px}
+.horas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.horas button,.horas .outra{font:600 16px Inter,system-ui,sans-serif;color:var(--ink);min-width:62px;min-height:46px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+.horas button[aria-checked=true],.horas .outra.on{background:var(--capa2);border-color:var(--capa2);color:#fff}
+.horas .outra{position:relative;display:inline-flex;align-items:center;gap:6px}
+.horas .outra select{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
+.horas .outra span::after{content:" ▾";font-size:12px}
+.lemb .b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.lb-msg{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--leaf);margin:2px 0 6px;min-height:22px}
+.lb-msg.erro{color:light-dark(#b3261e,#ff8a80)}
+.lemb .lk{display:block;margin:0 auto}
 /* transições entre telas (View Transitions) */
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:var(--e-move)}
 ::view-transition-old(root){animation:vtSai .22s var(--e-sai) both}
@@ -441,7 +463,7 @@ html.volta::view-transition-new(root){animation-name:vtEntraV}
 <div class="pv"><button type="button" id="pvb">Prévia ▾</button>
   <div class="m" id="pvm" hidden>
     <p>Esta é só uma prévia. O login é simulado e nada é salvo de verdade.</p>
-    <p><b>Versão de 29/11, 20h05</b> · estrela de favoritar e marcações por livro</p>
+    <p><b>Versão de 29/11, 20h30</b> · lembrete diário (sininho)</p>
     <button data-pv="novo">Ver de novo como quem acabou de instalar</button>
     <button data-pv="volta">Ver como quem já usa (abertura do dia a dia)</button>
 
@@ -656,7 +678,7 @@ function mostrarInicio(semAnimar) {
   document.querySelector('meta[name=theme-color]').content = '#5f0321';
   const nome = perfil && perfil.nome;
   topo.innerHTML = `<div class="linha"><a class="marca"><img src="../icones/logo-splash-192.png" alt="">Cepa</a>
-      <button class="circ" title="Tamanho da letra">Aa</button><button class="circ eu" title="Meu perfil">${fotoHTML(perfil)}</button></div>
+      <button class="circ" title="Tamanho da letra">Aa</button><button class="circ sino${lembrete ? ' ativo' : ''}" id="sino" title="Lembrete diário" aria-label="${lembrete ? 'Lembrete diário ativo' : 'Ativar lembrete diário'}">${SVGSINO}</button><button class="circ eu" title="Meu perfil">${fotoHTML(perfil)}</button></div>
     <p class="ola">${nome ? `Olá, ${esc(nome)}` : 'Olá!'}</p><p class="ola-sub">O que vamos estudar hoje?</p>
     <div class="busca-l"><div class="busca">${SVGBUSCA}<input type="search" placeholder="Pergunte ou digite um número" enterkeyhint="search" aria-label="Pesquisar nas obras de Kardec" autocomplete="off" spellcheck="false"><button class="limpa" type="button" aria-label="Limpar pesquisa" hidden>${SVGX}</button></div><button class="cancelar" type="button">Cancelar</button></div>`;
   tela.className = 'band' + (semAnimar ? '' : ' entra');
@@ -1013,6 +1035,7 @@ function leitura(k) {
 /* ---------- perfil (toque na foto do topo) ---------- */
 function ligarTopoInicio() {
   ligarAa();
+  const sn = $('#sino', topo); if (sn) sn.onclick = abrirLembrete;
   const eu = $('.circ.eu', topo), inp = $('.busca input', topo);
   if (eu) eu.onclick = abrirPerfil;
   if (inp) {
@@ -1813,6 +1836,101 @@ function ligarAa() {
     if (!RM) p.animate([{opacity: 0, transform: 'translateY(-6px) scale(.97)'}, {opacity: 1, transform: 'none'}], {duration: 220, easing: 'cubic-bezier(.16,1,.3,1)'});
     setTimeout(() => document.addEventListener('pointerdown', function f(e) { if (!p.contains(e.target) && e.target !== aa) { p.remove(); document.removeEventListener('pointerdown', f, true); } }, true), 0);
   };
+}
+
+/* ================= lembrete diário (notificação no celular) ================= */
+/* O celular se inscreve no serviço de notificações do próprio navegador; a inscrição, a hora escolhida e o
+   fuso ficam em lembretes/{id} no Firestore (id = código do aparelho, ninguém consegue listar). De hora em
+   hora o GitHub Actions manda o lembrete para quem escolheu aquela hora. Sem nome, sem e-mail. */
+const FB = {proj: 'livro-dos-espiritos-6fd13', chave: 'AIzaSyAeUVv4C-0EUFCim5nyx4zPus7yW0_wghI'};
+const FS = `https://firestore.googleapis.com/v1/projects/${FB.proj}/databases/(default)/documents/`;
+const LEMBRETE_TIT = 'Vamos estudar o Evangelho de Jesus hoje?', LEMBRETE_TXT = 'Toque para abrir a Cepa e continuar de onde parou.';
+let lembrete = (() => { try { return JSON.parse(localStorage.getItem('cepa-lembrete')) || null; } catch (_) { return null; } })();
+const gravaLembrete = () => { try { lembrete ? localStorage.setItem('cepa-lembrete', JSON.stringify(lembrete)) : localStorage.removeItem('cepa-lembrete'); } catch (_) {} };
+const SVGSINO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path d="M9.8 20.6a2.4 2.4 0 0 0 4.4 0"/></svg>';
+function suportePush() {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return ios ? 'ios' : 'nao';
+  return 'ok';
+}
+const b64url = s => { const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+async function idDoAparelho(endpoint) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint)); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function registroSW() { await navigator.serviceWorker.register('../sw.js', {scope: '../'}); return navigator.serviceWorker.ready; }
+async function ativarLembrete(hora) {
+  const sup = suportePush(); if (sup !== 'ok') throw new Error(sup);
+  const perm = await Notification.requestPermission(); if (perm !== 'granted') throw new Error('negado');
+  const reg = await registroSW();
+  const r = await fetch(FS + 'publico/vapid?key=' + FB.chave).catch(() => null);
+  if (!r || !r.ok) throw new Error(r ? 'servidor' : 'rede');
+  const chave = (await r.json()).fields.chave.stringValue;
+  let sub = await reg.pushManager.getSubscription();
+  const nova = () => reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64url(chave)});
+  try { sub = sub || await nova(); } catch (_) { if (sub) await sub.unsubscribe(); sub = await nova(); }
+  const j = sub.toJSON(), id = await idDoAparelho(j.endpoint);
+  const fields = {
+    sub: {mapValue: {fields: {endpoint: {stringValue: j.endpoint}, keys: {mapValue: {fields: {p256dh: {stringValue: j.keys.p256dh}, auth: {stringValue: j.keys.auth}}}}}}},
+    hora: {integerValue: String(hora)}, fuso: {stringValue: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo'},
+    abrir: {stringValue: './previa/'}, atualizado: {timestampValue: new Date().toISOString()}
+  };
+  const w = await fetch(FS + 'lembretes/' + id + '?key=' + FB.chave, {method: 'PATCH', headers: {'content-type': 'application/json'}, body: JSON.stringify({fields})}).catch(() => null);
+  if (!w || !w.ok) throw new Error(w ? 'servidor' : 'rede');
+  lembrete = {hora, id}; gravaLembrete();
+}
+async function desativarLembrete() {
+  const id = lembrete && lembrete.id;
+  if (id) await fetch(FS + 'lembretes/' + id + '?key=' + FB.chave, {method: 'DELETE'}).catch(() => {});
+  try { const reg = await navigator.serviceWorker.getRegistration('../'); const s = reg && await reg.pushManager.getSubscription(); if (s) await s.unsubscribe(); } catch (_) {}
+  lembrete = null; gravaLembrete();
+}
+async function lembreteTeste() {
+  const reg = await registroSW();
+  return reg.showNotification(LEMBRETE_TIT, {body: LEMBRETE_TXT, icon: '../icones/logo-192.png', badge: '../icones/badge-96.png', tag: 'lembrete-diario', renotify: true, lang: 'pt-BR', data: {abrir: './previa/'}});
+}
+const ERRO_LEMBRETE = {
+  ios: 'No iPhone, os lembretes funcionam com a Cepa instalada na tela de início: no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Abra a Cepa por lá e ative aqui.',
+  nao: 'Este navegador não aceita notificações. Abra a Cepa pelo Chrome e tente de novo.',
+  negado: 'As notificações estão bloqueadas para a Cepa. Toque no cadeado ao lado do endereço (ou em Configurações do site), libere as Notificações e tente de novo.',
+  servidor: 'Os lembretes ainda estão sendo preparados. Tente de novo mais tarde.',
+  rede: 'Sem internet agora. Conecte e tente de novo.'
+};
+const HORAS = [6, 7, 9, 12, 15, 18, 20, 21];
+const nomeHora = h => `${h}h`;
+function pintarSino() { const s = $('#sino'); if (s) { s.classList.toggle('ativo', !!lembrete); s.setAttribute('aria-label', lembrete ? `Lembrete diário ativo às ${nomeHora(lembrete.hora)}` : 'Ativar lembrete diário'); } }
+function abrirLembrete() {
+  let hora = lembrete ? lembrete.hora : 20;
+  const v = document.createElement('div'); v.id = 'veu'; v.className = 'veu-rf';
+  v.innerHTML = `<section class="ob lemb" role="dialog" aria-label="Lembrete diário"><div class="alca"></div><div class="passo"></div></section>`;
+  document.body.append(v);
+  const sh = $('.ob', v), corpo = $('.passo', v);
+  const desenha = msg => {
+    const ativo = !!lembrete, mudou = ativo && hora !== lembrete.hora;
+    corpo.innerHTML = `<h2>Lembrete diário</h2>
+      <p class="t">${ativo ? `Ativo: todo dia, às <b>${nomeHora(lembrete.hora)}</b>, chega esta notificação no seu celular.` : 'Todo dia, no horário que você escolher, a Cepa manda uma notificação no seu celular:'}</p>
+      <div class="notif"><img src="../icones/logo-192.png" alt=""><div><small>Cepa · agora</small><b>${LEMBRETE_TIT}</b><span>${LEMBRETE_TXT}</span></div></div>
+      <p class="lb-t">Horário</p>
+      <div class="horas" role="radiogroup" aria-label="Horário do lembrete">${HORAS.map(h => `<button type="button" role="radio" data-h="${h}" aria-checked="${h === hora}">${nomeHora(h)}</button>`).join('')}
+        <label class="outra"><span>Outro</span><select aria-label="Outro horário">${Array.from({length: 24}, (_, h) => `<option value="${h}"${h === hora ? ' selected' : ''}>${nomeHora(h)}</option>`).join('')}</select></label></div>
+      ${ativo ? `${mudou ? `<button class="b cta" data-a="ativar">Mudar para as ${nomeHora(hora)}</button>` : ''}<button class="b" data-a="teste">Enviar um teste agora</button><button class="b" data-a="desligar">Desativar lembrete</button>`
+        : `<button class="b cta" data-a="ativar">${SVGSINO}Ativar lembrete às ${nomeHora(hora)}</button>`}
+      <p class="lb-msg" aria-live="polite">${msg || ''}</p>
+      <button class="lk" data-a="fechar">Fechar</button>`;
+    corpo.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { hora = +b.dataset.h; desenha(); });
+    $('select', corpo).onchange = e => { hora = +e.target.value; desenha(); };
+    const out = $('.outra', corpo); out.classList.toggle('on', !HORAS.includes(hora));
+    const at = $('[data-a=ativar]', corpo);
+    if (at) at.onclick = async () => {
+      at.disabled = true; at.innerHTML = '<span class="spin"></span>Ativando…';
+      try { await ativarLembrete(hora); pintarSino(); desenha(`Pronto! Todo dia às ${nomeHora(hora)} você recebe o lembrete.`); }
+      catch (e) { desenha(''); const m = $('.lb-msg', corpo); m.textContent = ERRO_LEMBRETE[e.message] || 'Não deu certo agora. Tente de novo.'; m.classList.add('erro'); }
+    };
+    const te = $('[data-a=teste]', corpo); if (te) te.onclick = async () => { try { await lembreteTeste(); $('.lb-msg', corpo).textContent = 'Enviado! Olhe a barra de notificações do celular.'; } catch (_) { $('.lb-msg', corpo).textContent = ERRO_LEMBRETE.negado; } };
+    const de = $('[data-a=desligar]', corpo); if (de) de.onclick = async () => { await desativarLembrete(); pintarSino(); desenha('Lembrete desativado. Pode ativar de novo quando quiser.'); };
+    $('[data-a=fechar]', corpo).onclick = fechar;
+  };
+  const fechar = () => { if (RM) return v.remove(); v.animate([{background: 'rgba(20,0,8,.5)'}, {background: 'rgba(20,0,8,0)'}], {duration: 260, fill: 'forwards'}); sh.animate([{transform: 'none'}, {transform: 'translateY(100%)'}], {duration: 300, easing: 'cubic-bezier(.55,0,.75,.2)', fill: 'forwards'}).finished.then(() => v.remove()); };
+  v.onclick = e => { if (e.target === v) fechar(); };
+  desenha();
+  if (!RM) { v.animate([{background: 'rgba(20,0,8,0)'}, {background: 'rgba(20,0,8,.5)'}], {duration: 300}); sh.animate([{transform: 'translateY(100%)'}, {transform: 'none'}], {duration: 520, easing: 'cubic-bezier(.16,1,.3,1)'}); }
 }
 
 /* ---------- menu da prévia ---------- */
