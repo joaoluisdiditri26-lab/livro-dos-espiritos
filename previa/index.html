@@ -470,7 +470,7 @@ html.volta::view-transition-new(root){animation-name:vtEntraV}
 <div class="pv"><button type="button" id="pvb">Prévia ▾</button>
   <div class="m" id="pvm" hidden>
     <p>Esta é só uma prévia. O login é simulado e nada é salvo de verdade.</p>
-    <p><b>Versão de 29/11, 21h00</b> · lembrete sem travar</p>
+    <p><b>Versão de 29/11, 21h10</b> · permissão de notificação</p>
     <button data-pv="novo">Ver de novo como quem acabou de instalar</button>
     <button data-pv="volta">Ver como quem já usa (abertura do dia a dia)</button>
 
@@ -1872,7 +1872,9 @@ async function registroSW() {
 async function ativarLembrete(hora, minuto, etapa = () => {}) {
   const sup = suportePush(); if (sup !== 'ok') throw new Error(sup);
   etapa('Pedindo permissão…');
-  const perm = Notification.permission === 'granted' ? 'granted' : await prazo(Notification.requestPermission(), 60000, 'permissao');
+  if (Notification.permission === 'denied') throw new Error('negado');
+  // o Chrome às vezes "silencia" o pedido (não mostra a janela e fica esperando): depois de 10 s explicamos como liberar
+  const perm = Notification.permission === 'granted' ? 'granted' : await prazo(Promise.resolve(Notification.requestPermission()), 10000, 'permissao');
   if (perm !== 'granted') throw new Error('negado');
   etapa('Preparando o celular…');
   const reg = await registroSW();
@@ -1904,11 +1906,11 @@ async function desativarLembrete() {
 const ERRO_LEMBRETE = {
   ios: 'No iPhone, os lembretes funcionam com a Cepa instalada na tela de início: no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Abra a Cepa por lá e ative aqui.',
   nao: 'Este navegador não aceita notificações. Abra a Cepa pelo Chrome e tente de novo.',
-  negado: 'As notificações estão bloqueadas para a Cepa. Toque no cadeado ao lado do endereço (ou em Configurações do site), libere as Notificações e tente de novo.',
+  negado: 'As notificações estão bloqueadas para a Cepa neste navegador. Para liberar: toque no ícone à esquerda do endereço do site (lá em cima) → Permissões → Notificações → Permitir. Depois toque em Adicionar lembrete de novo.',
   servidor: 'Os lembretes ainda estão sendo preparados. Tente de novo mais tarde.',
   rede: 'Sem internet agora (ou a conexão está lenta). Conecte e tente de novo.',
   sw: 'O app ainda está se preparando neste celular. Espere um minutinho com a internet ligada e tente de novo.',
-  permissao: 'O celular não respondeu ao pedido de permissão. Feche este aviso, abra de novo e toque em Permitir.',
+  permissao: 'O navegador não mostrou o pedido de permissão. Para liberar: toque no ícone à esquerda do endereço do site (lá em cima) → Permissões → Notificações → Permitir. Depois toque em Adicionar lembrete de novo.',
   push: 'Este navegador não conseguiu ativar as notificações. Tente pelo Google Chrome, com a internet ligada.'
 };
 const dois = n => String(n).padStart(2, '0');
