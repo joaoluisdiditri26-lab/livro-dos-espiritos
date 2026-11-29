@@ -19,7 +19,7 @@
 @font-face{font-family:Inter;src:url(../fontes/inter.woff) format('woff');font-weight:100 900;font-display:swap}
 :root{--fs:20px;color-scheme:light dark;--capa:#5f0321;--capa2:#7a0d36;--ouro:#e9c46a;--creme:#fbe9cf;
   --bg:light-dark(#fffdfa,#15100f);--ink:light-dark(#1d1a1c,#efe8e4);--soft:light-dark(#4d4549,#c9bfbb);--line:light-dark(#eadfe0,#3a2f2d);
-  --panel:light-dark(#faf5f2,#1f1816);--leaf:light-dark(#3f6b26,#8fbf68);--leafbg:light-dark(#f1f6ec,#1b2216);
+  --panel:light-dark(#faf5f2,#1f1816);--leaf:light-dark(#3f6b26,#8fbf68);--leafbg:light-dark(#f1f6ec,#1b2216);--acento:light-dark(#7a0d36,#f0a9c2);
   --e-sai:cubic-bezier(.55,0,.75,.2);--e-entra:cubic-bezier(.16,1,.3,1);--e-move:cubic-bezier(.65,0,.25,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -256,6 +256,74 @@ mark{background:#f6e3a1;color:inherit;border-radius:3px;padding:0 2px}
 .sum a span{font:14px Inter,system-ui,sans-serif;color:var(--soft);white-space:nowrap}
 .sum .pt{font:700 14px Inter,system-ui,sans-serif;color:var(--cor);margin:22px 0 4px}
 
+/* pesquisa inteligente */
+#topo .busca-l{display:flex;align-items:center;gap:4px;margin-top:16px}
+#topo .busca-l .busca{margin-top:0;flex:1;cursor:text}
+.busca input::-webkit-search-cancel-button,.busca input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.busca .limpa{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#f1eaeb;display:grid;place-items:center;cursor:pointer;padding:0}
+.busca .limpa svg{width:18px;height:18px;fill:none;stroke:#4d4549;stroke-width:2.4;stroke-linecap:round}
+.cancelar{display:none;font:600 17px Inter,system-ui,sans-serif;color:#fff;background:none;border:0;min-height:52px;padding:0 4px 0 12px;cursor:pointer}
+#topo.buscando .cancelar{display:block}
+#topo.buscando .ola,#topo.buscando .ola-sub{height:0;margin:0;opacity:0;overflow:hidden}
+.sug .sec:first-child,.sug .sg-cab:first-child .sec{margin-top:4px}
+.sg-cab{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.lk-b{font:600 15px Inter,system-ui,sans-serif;color:var(--acento);background:none;border:0;padding:10px 0 10px 12px;cursor:pointer}
+.recentes{display:flex;flex-direction:column}
+.rc{display:flex;align-items:center;gap:14px;text-align:left;font:17px/1.35 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:13px 0;min-height:52px;cursor:pointer}
+.rc svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--soft);stroke-width:1.8;stroke-linecap:round}
+.exemplos{display:grid;gap:10px}
+.ex{position:relative;text-align:left;font:500 18px/1.38 Literata,Georgia,serif;color:var(--ink);padding:14px 16px 14px 44px;border-radius:16px;border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:transform .15s var(--e-entra)}
+.ex::before{content:"“";position:absolute;left:15px;top:10px;font:600 32px/1 Literata,Georgia,serif;color:var(--acento)}
+.ex:active,.tema:active,.rc:active,.ac:active{transform:scale(.97)}
+.temas{display:flex;flex-wrap:wrap;gap:8px}
+.tema{font:600 16px Inter,system-ui,sans-serif;color:var(--ink);padding:0 16px;min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;transition:transform .15s var(--e-entra)}
+.dica-b{font:15px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin:24px 0 0}
+.dica-b b{color:var(--ink);white-space:nowrap}
+.dica-b.fonte{font-size:14px;margin-top:8px}
+.gira{display:inline-block;width:16px;height:16px;border-radius:50%;border:2.2px solid currentColor;border-right-color:transparent;animation:gira .7s linear infinite;vertical-align:-3px;margin-right:10px}
+.res.esq i{display:block;height:14px;border-radius:7px;background:var(--line);margin:0 0 12px;animation:pulsa 1s ease-in-out infinite alternate;animation-delay:calc(var(--i)*120ms)}
+@keyframes pulsa{from{opacity:.45}to{opacity:1}}
+.corr{font:16px/1.45 Inter,system-ui,sans-serif;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.corr span{color:var(--soft)}
+.entendi{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:14px Inter,system-ui,sans-serif;color:var(--soft);margin:2px 0 14px}
+.ass{font:600 13px/1 Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 10px}
+.filtros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(5vw,18px)) 4px;padding:2px max(5vw,18px) 8px}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:none;font:600 15px Inter,system-ui,sans-serif;color:var(--ink);min-height:44px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.filtros button span{font-weight:500;color:var(--soft);margin-left:3px}
+.filtros button[aria-pressed=true]{background:var(--cor,var(--capa));border-color:var(--cor,var(--capa));color:#fff}
+.filtros button[aria-pressed=true] span{color:rgba(255,255,255,.85)}
+.res{padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.res-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.res .tg{font:700 12px/1.9 Inter,system-ui,sans-serif;color:#fff;background:var(--cor);border-radius:99px;padding:0 10px}
+.res .rf{font:700 17px Inter,system-ui,sans-serif}
+.rel{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font:600 13px Inter,system-ui,sans-serif;color:var(--soft)}
+.rel i{width:5px;height:14px;border-radius:2px;background:var(--line)}
+.rel span{margin-left:6px}
+.rel.n1 i:nth-child(1),.rel.n2 i:nth-child(-n+2),.rel.n3 i,.rel.n9 i{background:var(--leaf)}
+.loc{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--soft);margin:6px 0 12px}
+.rq{font:600 calc(var(--fs)*1.05)/1.35 Literata,Georgia,serif;margin:0 0 12px}
+.res .r{font-size:calc(var(--fs)*.95);line-height:1.55;margin-bottom:12px}
+.res .txt p{margin:0 0 12px;font-size:calc(var(--fs)*.95);line-height:1.6}
+.txt.corta{max-height:14em;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+.mais{font:600 15px Inter,system-ui,sans-serif;color:var(--acento);background:none;border:0;padding:4px 0 12px;min-height:44px;cursor:pointer}
+.kd{margin:0 0 10px}
+.kd summary{font:600 15px Inter,system-ui,sans-serif;color:var(--soft);cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}
+.kd summary::-webkit-details-marker{display:none}
+.kd summary::before{content:"";width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(-45deg);margin:0 12px 0 2px;transition:transform .25s var(--e-entra)}
+.kd[open] summary::before{transform:rotate(45deg)}
+.kd p{color:var(--soft);margin:0 0 12px;font-size:calc(var(--fs)*.9)}
+.acoes{display:flex;gap:8px;margin-top:6px}
+.ac{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px Inter,system-ui,sans-serif;color:var(--ink);min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:transform .15s var(--e-entra)}
+.ac svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.ac[data-a=abrir]{flex:1;background:var(--cor);border-color:var(--cor);color:#fff}
+.ac[data-a=comp]{width:48px;padding:0}
+.ac[data-a=comp] span{display:none}
+.fav[aria-pressed=true] svg{fill:#e2a321;stroke:#b98310}
+.ver-mais{margin-top:18px}
+.nada-t{font:600 24px/1.25 Literata,Georgia,serif;margin:6px 0 4px;letter-spacing:-.01em}
+.nada .vazio{padding:8px 0 18px}
+
 /* transições entre telas (View Transitions) */
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:var(--e-move)}
 ::view-transition-old(root){animation:vtSai .22s var(--e-sai) both}
@@ -303,6 +371,7 @@ html.volta::view-transition-new(root){animation-name:vtEntraV}
 </div>
 
 <script src="avatares.js"></script>
+<script src="busca.js"></script>
 <script>
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -503,14 +572,14 @@ function trocar(fn, volta) {
 }
 
 function mostrarInicio(semAnimar) {
-  estado = {tela: 'inicio'};
+  estado = {tela: 'inicio'}; voltaBusca = null;
   topo.className = 'band'; topo.style.viewTransitionName = 'topo'; topo.style.removeProperty('--cor');
   document.querySelector('meta[name=theme-color]').content = '#5f0321';
   const nome = perfil && perfil.nome;
   topo.innerHTML = `<div class="linha"><a class="marca"><img src="../icones/logo-splash-192.png" alt="">Cepa</a>
       <button class="circ" title="Tamanho da letra">Aa</button><button class="circ eu" title="Meu perfil">${fotoHTML(perfil)}</button></div>
     <p class="ola">${nome ? `Olá, ${esc(nome)}` : 'Olá!'}</p><p class="ola-sub">O que vamos estudar hoje?</p>
-    <label class="busca">${SVGBUSCA}<input placeholder="Palavra ou número da questão" enterkeyhint="search"></label>`;
+    <div class="busca-l"><div class="busca">${SVGBUSCA}<input type="search" placeholder="Pergunte ou digite um número" enterkeyhint="search" aria-label="Pesquisar nas obras de Kardec" autocomplete="off" spellcheck="false"><button class="limpa" type="button" aria-label="Limpar pesquisa" hidden>${SVGX}</button></div><button class="cancelar" type="button">Cancelar</button></div>`;
   tela.className = 'band' + (semAnimar ? '' : ' entra');
   const um = ultimaMarca(), ub = um && BK[um[0]], ui = um && LIB[um[0]] && LIB[um[0]].itens.find(x => x.k === um[1].k);
   const marcaDe = id => { const m = marcas[id], it = m && LIB[id] && LIB[id].itens.find(x => x.k === m.k); return it ? rotulo(it) : m ? '…' : ''; };
@@ -521,7 +590,7 @@ function mostrarInicio(semAnimar) {
     <h2 class="sec" style="--i:1">Estante</h2>
     <div class="armario v-${VARIANTE}" id="armario" style="--i:2"><div class="fileira">${LIVROS.map(lombadaHTML).join('')}<span class="apoio"></span></div><div class="prateleira"></div><p class="dica">Toque num livro para abrir</p></div>
     <h2 class="sec" style="--i:3">Meus estudos</h2>
-    <div class="estudos" style="--i:4"><a class="est"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a><a class="est"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM6 8h8M6 11h8M6 14h5"/></svg>Aulas</a></div>`;
+    <div class="estudos" style="--i:4"><a class="est" id="favs"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a><a class="est"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM6 8h8M6 11h8M6 14h5"/></svg>Aulas</a></div>`;
   ligarTopoInicio();
   tela.querySelectorAll('.lombada').forEach(a => a.onclick = () => puxarLivro(a));
   if (um) $('#cont').onclick = e => abrirLivro(um[0], null, um[1].k, e.currentTarget);
@@ -531,6 +600,9 @@ function mostrarInicio(semAnimar) {
     if (um && um[0] === id && it) { const c = $('#cont'); if (c) { $('b', c).textContent = rotulo(it); $('.ct', c).textContent = it.b[0][1]; } }
   }));
   $('#dia').onclick = e => abrirLivro('le', null, 'le:908', e.currentTarget);
+  $('#favs').onclick = () => mostrarFavoritas();
+  // o índice da pesquisa é montado em segundo plano, sem atrasar nada na tela
+  setTimeout(() => (window.requestIdleCallback || (f => f()))(() => Motor.preparar()), 1500);
   cordaNova = null;
   if (!semAnimar) scrollTo(0, 0);
 }
@@ -694,7 +766,8 @@ function desenharLivro(bid, aba, k) {
   topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button><span style="margin-left:auto"></span><button class="circ" title="Tamanho da letra">Aa</button></div>
     <p class="ltit">${esc(B.titulo)}</p><p class="lsub">Allan Kardec · ${B.ano}</p>
     <div class="abas" id="abas"><span class="pilula"></span>${['ler', 'sumario'].map(t => `<button data-t="${t}" aria-pressed="${t === aba}">${t === 'ler' ? 'Ler' : 'Sumário'}</button>`).join('')}<button data-t="busca" aria-pressed="false">Buscar</button></div>`;
-  $('#vt').onclick = () => { if (viaEstante === bid && !RM) { viaEstante = null; guardarLivro(bid); } else voltarInicio(bid); };
+  if (voltaBusca) { $('#vt').lastChild.textContent = 'Pesquisa'; }
+  $('#vt').onclick = () => { if (voltaBusca) voltarParaBusca(); else if (viaEstante === bid && !RM) { viaEstante = null; guardarLivro(bid); } else voltarInicio(bid); };
   posPilula(false);
   topo.querySelectorAll('[data-t]').forEach(b => b.onclick = () => trocarAba(b.dataset.t));
   tela.className = 'band'; tela.style.setProperty('--cor', B.cor);
@@ -847,9 +920,20 @@ function ligarTopoInicio() {
   if (eu) eu.onclick = abrirPerfil;
   if (inp) {
     let t = null;
-    // número só vai quando a pessoa confirma (senão "886" abriria a questão 8 no meio da digitação)
-    inp.oninput = () => { clearTimeout(t); if (numeroNaBusca(inp.value)) return; t = setTimeout(() => buscar(inp.value), 450); };
-    inp.onkeydown = e => { if (e.key === 'Enter') { clearTimeout(t); buscar(inp.value, true); inp.blur(); } };
+    const limpa = $('.busca .limpa', topo);
+    inp.onfocus = () => abrirBusca();
+    inp.oninput = () => {
+      clearTimeout(t); const v = inp.value; limpa.hidden = !v.trim();
+      // número só abre o livro quando a pessoa confirma (senão "886" abriria a 8 no meio da digitação)
+      t = setTimeout(() => pintarBusca(v), numeroNaBusca(v) ? 200 : 380);
+    };
+    inp.onkeydown = e => {
+      if (e.key === 'Enter') { clearTimeout(t); pintarBusca(inp.value, true); inp.blur(); }
+      if (e.key === 'Escape') { inp.blur(); fecharBusca(); }
+    };
+    limpa.onclick = () => { clearTimeout(t); inp.value = ''; limpa.hidden = true; inp.focus(); pintarBusca(''); };
+    $('.cancelar', topo).onclick = () => { clearTimeout(t); inp.blur(); fecharBusca(); };
+    $('.busca', topo).onclick = e => { if (!e.target.closest('.limpa')) inp.focus(); };
   }
 }
 function abrirPerfil() {
@@ -881,7 +965,7 @@ function vt(fn) {
   document.startViewTransition(fn).finished.finally(() => document.documentElement.classList.remove('so-perfil'));
 }
 
-/* ---------- busca em todos os livros ---------- */
+/* ================= pesquisa inteligente ================= */
 const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 /* ---------- ir direto para um número ---------- */
 const ROMANO = n => { let s = ''; for (const [v, l] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]) while (n >= v) { s += l; n -= v; } return s; };
@@ -898,20 +982,278 @@ function achar(bid, v) {
 const LIMITE = {le: 'O Livro dos Espíritos vai da questão 1 à 1019.', lm: 'O Livro dos Médiuns vai do item 1 ao 350.'};
 /* "886", "le 886", "lm 52", "ese 10 4", "gen 11 10" */
 function numeroNaBusca(q) {
-  const m = q.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/^(le|lm|ese|ci|gen)?\s*(\d+|[ivxlc]+)(?:[\s.,:]+(\d+))?$/);
+  const m = q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/^(le|lm|ese|ci|gen)?\s*(\d+|[ivxlc]+)(?:[\s.,:]+(\d+))?$/);
   if (!m || (!m[1] && !/^\d+$/.test(m[2]))) return null;
   return {bid: m[1] || 'le', v: m[2] + (m[3] ? ' ' + m[3] : '')};
 }
 
+/* O motor (busca.js) roda num Web Worker: monta o índice das 5 obras no próprio aparelho e só devolve
+   ONDE está cada trecho. O texto mostrado vem sempre dos livros, nunca é escrito pelo motor. */
+const Motor = (() => {
+  let w = null, pronto = null, ok = false, seq = 0;
+  const fila = new Map();
+  const local = () => Promise.all(LIVROS.map(b => carregar(b.id)))
+    .then(() => BuscaCepa.indexar(LIVROS.map(b => ({id: b.id, itens: LIB[b.id].itens, caps: LIB[b.id].caps}))));
+  function preparar() {
+    if (pronto) return pronto;
+    try {
+      w = new Worker('busca.js');
+      pronto = new Promise((sim, nao) => {
+        w.onmessage = e => {
+          const m = e.data;
+          if (m.tipo === 'pronto') sim(m.info);
+          else if (m.tipo === 'erro') nao(m.msg);
+          else if (m.tipo === 'resultado') { const f = fila.get(m.id); if (f) { fila.delete(m.id); f(m.r); } }
+        };
+        w.onerror = ev => { ev.preventDefault(); nao(ev.message); };
+        w.postMessage({tipo: 'preparar', livros: LIVROS.map(b => b.id), base: '../livros/'});
+      }).catch(() => { if (w) w.terminate(); w = null; return local(); });
+    } catch (_) { w = null; pronto = local(); }
+    pronto.then(() => { ok = true; });
+    return pronto;
+  }
+  async function consultar(q, opc = {}) {
+    await preparar();
+    if (!w) return BuscaCepa.buscar(q, opc);
+    return new Promise(sim => { const id = ++seq; fila.set(id, sim); w.postMessage({tipo: 'buscar', id, q, opc}); });
+  }
+  return {preparar, consultar, get pronto() { return ok; }};
+})();
+
+/* recentes e favoritas (na prévia, só nesta aba; no app de verdade, no aparelho e na conta) */
+const guarda = (ch, pad) => { try { return JSON.parse(sessionStorage.getItem(ch)) || pad; } catch (_) { return pad; } };
+const grava = (ch, v) => { try { sessionStorage.setItem(ch, JSON.stringify(v)); } catch (_) {} };
+let recentes = guarda('pv-recentes', []);
+let favoritas = guarda('pv-favoritas', []);
+const lembrar = q => { q = q.trim(); if (q.length < 3) return; recentes = [q, ...recentes.filter(x => semAcento(x) !== semAcento(q))].slice(0, 6); grava('pv-recentes', recentes); };
+const ehFav = k => favoritas.some(f => f.k === k);
+
+const EXEMPLOS = ['O que acontece depois da morte?', 'A gente encontra nossos familiares depois que morre?', 'Por que existem pessoas que sofrem tanto?',
+  'Deus sabe tudo que vai acontecer?', 'Os animais têm alma?', 'Por que precisamos perdoar?'];
+const TEMAS = ['Reencarnação', 'Prece', 'Caridade', 'Perdão', 'Família', 'Obsessão', 'Mediunidade', 'Sonhos', 'Anjo da guarda', 'Livre-arbítrio', 'Suicídio', 'Sofrimento'];
+const NIVEL = {3: 'Muito relacionado', 2: 'Relacionado', 1: 'Também fala disso'};
+const SVGX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const SVGREL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg>';
+const SVGEST = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>';
+const SVGCOMP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7.5h14V12"/></svg>';
+const SVGABRIR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c3-1.3 6-1.3 9 .8v13c-3-2-6-2-9-.8zM21 5.5c-3-1.3-6-1.3-9 .8v13c3-2 6-2 9-.8z"/></svg>';
+
+let B$ = {q: '', r: null, filtro: '', mostrar: 8, vez: 0, numero: null};
+let voltaBusca = null;   // pesquisa de onde a pessoa abriu um trecho: o "voltar" do livro retorna para ela
+
+/* onde fica o trecho: parte, capítulo e seção, sem repetir */
+function localDe(it, bid) {
+  const d = LIB[bid], c = d.caps[it.c] || {}, out = [];
+  if (d.partes && d.partes[c.p]) out.push(d.partes[c.p]);
+  if (c.t) out.push(c.num ? `Cap. ${c.num} – ${c.t}` : c.t);
+  for (const s of [it.s, it.ss]) if (s && !out.some(o => o.includes(s))) out.push(s);
+  return out;
+}
+/* marca no texto as palavras que bateram com a pesquisa (pelo radical, como o motor faz) */
+function marcador(destaque) {
+  const set = new Set(destaque || []);
+  return txt => !set.size ? esc(txt) : txt.split(/([A-Za-zÀ-ÿ0-9]+)/).map((p, i) => i % 2 && p.length > 2 && set.has(BuscaCepa.radical(semAcento(p))) ? `<mark>${esc(p)}</mark>` : esc(p)).join('');
+}
+/* a pergunta de Kardec e a resposta juntas, inteiras; o comentário de Kardec fica recolhido */
+function corpoResultado(it, mk) {
+  let h = '', ks = [], ps = [];
+  const fechaK = () => { if (ks.length) { h += `<details class="kd"><summary>Comentário de Kardec</summary>${ks.map(x => `<p>${mk(x)}</p>`).join('')}</details>`; ks = []; } };
+  const fechaP = () => { if (ps.length) { const longo = ps.join(' ').length > 560; h += `<div class="txt${longo ? ' corta' : ''}">${ps.map(x => `<p>${mk(x)}</p>`).join('')}</div>${longo ? '<button class="mais" data-a="tudo">Ler o trecho inteiro</button>' : ''}`; ps = []; } };
+  it.b.forEach(([t, x], i) => {
+    if (t !== 'k') fechaK(); if (t !== 'p' && t !== 'q' && t !== 's') fechaP();
+    if (t === 'pg') h += `<h3 class="rq">${mk(x)}</h3>`;
+    else if (t === 'r') h += `<div class="r">${i && it.b[i - 1][0] === 'r' ? '' : '<span class="lab">Resposta dos Espíritos</span>'}${mk(x)}</div>`;
+    else if (t === 'k') ks.push(x);
+    else if (t === 's') ps.push('— ' + x);
+    else ps.push(x);
+  });
+  fechaK(); fechaP();
+  return h;
+}
+function cartaoResultado(x, n, mk) {
+  const it = LIB[x.livro].itens.find(i => i.k === x.k); if (!it) return '';
+  const B = BK[x.livro], fav = ehFav(x.k);
+  return `<article class="res" style="--i:${Math.min(n, 6)};--cor:${B.cor}" data-k="${esc(x.k)}" data-bid="${x.livro}">
+    <div class="res-t"><span class="tg">${B.sig}</span><b class="rf">${esc(rotulo(it))}</b>${x.nivel ? `<span class="rel n${x.nivel}"><i></i><i></i><i></i><span>${x.nivel === 9 ? 'Número exato' : NIVEL[x.nivel]}</span></span>` : ''}</div>
+    <p class="loc">${esc(B.titulo)} · ${esc(localDe(it, x.livro).join(' · '))}</p>
+    <div class="corpo">${corpoResultado(it, mk)}</div>
+    <div class="acoes"><button class="ac" data-a="abrir">${SVGABRIR}Abrir no livro</button><button class="ac fav" data-a="fav" aria-pressed="${fav}">${SVGEST}<span>${fav ? 'Favorita' : 'Favoritar'}</span></button><button class="ac" data-a="comp" aria-label="Compartilhar" title="Compartilhar">${SVGCOMP}</button></div>
+  </article>`;
+}
+function ligarCartoes(alvo, deOnde) {
+  alvo.querySelectorAll('.res').forEach(c => {
+    const k = c.dataset.k, bid = c.dataset.bid;
+    c.onclick = e => {
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      const a = b.dataset.a, it = LIB[bid].itens.find(i => i.k === k);
+      if (a === 'tudo') { $('.txt', c).classList.remove('corta'); b.remove(); }
+      else if (a === 'abrir') {
+        if (deOnde) voltaBusca = deOnde();
+        if (estado.tela === 'livro' && estado.bid === bid) { estado.k = k; trocarAba('ler'); }
+        else abrirLivro(bid, null, k, c);
+      }
+      else if (a === 'fav') {
+        const on = !ehFav(k);
+        favoritas = on ? [{k, bid, t: Date.now()}, ...favoritas] : favoritas.filter(f => f.k !== k); grava('pv-favoritas', favoritas);
+        b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Favorita' : 'Favoritar';
+        anim(b, [{transform: 'scale(.92)'}, {transform: 'scale(1.06)', offset: .6}, {transform: 'none'}], {duration: 340, fill: 'none'});
+        avisar(on ? `${rotulo(it)} guardada nas Favoritas.` : 'Tirada das Favoritas.');
+        if (!on && estado.tela === 'favoritas') { anim(c, [{opacity: 1}, {opacity: 0, transform: 'translateX(-20px)'}], {duration: 260}).then(() => { c.remove(); if (!favoritas.length) mostrarFavoritas(true); }); }
+      }
+      else if (a === 'comp') compartilhar(it, bid);
+    };
+  });
+}
+async function compartilhar(it, bid) {
+  const B = BK[bid];
+  const texto = `${B.titulo} — ${rotulo(it)}\n\n` + it.b.map(([t, x]) => t === 'k' ? `Comentário de Kardec: ${x}` : x).join('\n\n') + '\n\nAllan Kardec · lido na Cepa';
+  const url = 'https://joaoluisdiditri26-lab.github.io/livro-dos-espiritos/';
+  try { if (navigator.share) { await navigator.share({title: `${B.sig} · ${rotulo(it)}`, text: texto, url}); return; } }
+  catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(texto + '\n' + url); avisar('Texto copiado. É só colar onde quiser.'); }
+  catch (_) { avisar('Não consegui compartilhar deste aparelho.'); }
+}
+
+/* ---------- tela da pesquisa ---------- */
+function abrirBusca() {
+  Motor.preparar();
+  if (estado.tela === 'busca') return;
+  estado = {tela: 'busca'};
+  voltaBusca = null;
+  // a saudação recolhe e o campo sobe: a pesquisa ganha a tela
+  const sai = [...topo.querySelectorAll('.ola,.ola-sub')];
+  sai.forEach(el => { const cs = getComputedStyle(el); anim(el, [{height: el.offsetHeight + 'px', marginTop: cs.marginTop, opacity: 1}, {height: '0px', marginTop: '0px', opacity: 0}], {duration: 420, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'none'}); });
+  topo.classList.add('buscando');
+  const cc = $('.cancelar', topo); if (cc) anim(cc, [{opacity: 0, transform: 'translateX(12px)'}, {opacity: 1, transform: 'none'}], {duration: 380, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'none'});
+  const inp = $('.busca input', topo);
+  if (inp) inp.placeholder = 'Escreva sua pergunta';
+  pintarBusca(inp ? inp.value : '');
+}
+function fecharBusca() {
+  B$ = {q: '', r: null, filtro: '', mostrar: 8, vez: B$.vez + 1, numero: null};
+  trocar(() => { mostrarInicio(true); scrollTo(0, 0); }, true);
+}
+/* chamado a cada letra (com pausa) e no Enter */
+async function pintarBusca(q, confirmou) {
+  q = q.trim(); const vez = ++B$.vez;
+  const limpa = $('.busca .limpa', topo); if (limpa) limpa.hidden = !q;
+  if (!q) { B$.q = ''; B$.r = null; return painelSugestoes(); }
+  // número de questão: mostra o trecho na hora; o Enter abre direto no livro
+  const nb = numeroNaBusca(q);
+  if (nb) {
+    await carregar(nb.bid); if (vez !== B$.vez) return;
+    const k = achar(nb.bid, nb.v);
+    if (k && confirmou) { voltaBusca = {q}; lembrar(q); return abrirLivro(nb.bid, null, k); }
+    B$ = {...B$, q, r: null, numero: k ? {k, bid: nb.bid} : {erro: nb}};
+    return painelNumero();
+  }
+  if (q.length < 3) return painelSugestoes(q);
+  if (!Motor.pronto) painelCarregando();
+  const r = await Motor.consultar(q, {limite: 40});
+  if (vez !== B$.vez) return;   // a pessoa já digitou outra coisa
+  await Promise.all([...new Set((r.resultados || []).map(x => x.livro))].map(carregar));
+  if (vez !== B$.vez) return;
+  const mudou = B$.q !== q;
+  B$ = {...B$, q, r, numero: null, filtro: mudou ? '' : B$.filtro, mostrar: mudou ? 8 : B$.mostrar};
+  if (confirmou) lembrar(q);
+  else { clearTimeout(pintarBusca.t); pintarBusca.t = setTimeout(() => { if (B$.q === q && B$.r && !B$.r.vazio) lembrar(q); }, 2500); }
+  painelResultados(mudou);
+}
+function painelSugestoes(curto) {
+  tela.className = 'band';
+  tela.innerHTML = `<div class="sug entra">
+    ${curto ? '<p class="dica-b" style="--i:0">Continue escrevendo… ou escolha uma sugestão.</p>' : ''}
+    ${recentes.length ? `<div class="sg-cab" style="--i:0"><h2 class="sec">Pesquisas recentes</h2><button class="lk-b" data-a="limpar">Limpar</button></div>
+      <div class="recentes" style="--i:1">${recentes.map(q => `<button class="rc" data-q="${esc(q)}">${SVGREL}<span>${esc(q)}</span></button>`).join('')}</div>` : ''}
+    <h2 class="sec" style="--i:2">Pergunte do seu jeito</h2>
+    <div class="exemplos" style="--i:3">${EXEMPLOS.map(q => `<button class="ex" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+    <h2 class="sec" style="--i:4">Assuntos</h2>
+    <div class="temas" style="--i:5">${TEMAS.map(q => `<button class="tema" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+    <p class="dica-b" style="--i:6">Também dá para ir direto a um número: <b>886</b>, <b>lm 52</b>, <b>ese 10 4</b>.</p>
+    <p class="dica-b fonte" style="--i:7">A pesquisa procura nas 5 obras de Allan Kardec e mostra sempre o texto original, com a referência.</p></div>`;
+  tela.querySelectorAll('[data-q]').forEach(b => b.onclick = () => usarSugestao(b.dataset.q));
+  const l = $('[data-a=limpar]', tela); if (l) l.onclick = () => { recentes = []; grava('pv-recentes', recentes); painelSugestoes(); };
+}
+function usarSugestao(q) {
+  const inp = $('.busca input', topo); if (inp) { inp.value = q; inp.blur(); }
+  pintarBusca(q, true);
+}
+function painelCarregando() {
+  tela.className = 'band';
+  tela.innerHTML = `<div class="carregando" role="status"><p class="rs-top"><span class="gira"></span>Preparando a pesquisa nas 5 obras… só na primeira vez.</p>
+    ${[0, 1, 2].map(i => `<div class="res esq" style="--i:${i}"><i style="width:30%"></i><i style="width:85%"></i><i style="width:70%"></i><i style="width:92%;height:54px"></i></div>`).join('')}</div>`;
+}
+function painelNumero() {
+  const n = B$.numero;
+  tela.className = 'band';
+  if (n.erro) {
+    tela.innerHTML = `<div class="nada entra"><p class="vazio" style="--i:0">Não achei “${esc(B$.q)}”. ${esc(LIMITE[n.erro.bid] || 'Para A Gênese, O Evangelho e O Céu e o Inferno, digite o capítulo e o item, por exemplo: ese 10 4.')}</p></div>`;
+    return;
+  }
+  const mk = marcador([]);
+  tela.innerHTML = `<div class="lista entra"><p class="rs-top" style="--i:0">Toque em <b>Abrir no livro</b> ou aperte Enter para ler no contexto.</p>${cartaoResultado({k: n.k, livro: n.bid, nivel: 9}, 1, mk)}</div>`;
+  ligarCartoes(tela, () => ({q: B$.q}));
+}
+function painelResultados(animar) {
+  const r = B$.r, q = B$.q;
+  tela.className = 'band';
+  if (!r || r.vazio || !r.resultados.length) {
+    tela.innerHTML = `<div class="nada${animar ? ' entra' : ''}">
+      <h2 class="nada-t" style="--i:0">Não encontrei um ensinamento que responda bem a “${esc(q)}”.</h2>
+      <p class="vazio" style="--i:1">Prefiro não mostrar algo que não tenha a ver. Tente com outras palavras ou escolha um assunto:</p>
+      <div class="temas" style="--i:2">${TEMAS.slice(0, 8).map(t => `<button class="tema" data-q="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>`;
+    tela.querySelectorAll('[data-q]').forEach(b => b.onclick = () => usarSugestao(b.dataset.q));
+    return;
+  }
+  const todos = r.resultados, cont = {};
+  todos.forEach(x => cont[x.livro] = (cont[x.livro] || 0) + 1);
+  const lista = B$.filtro ? todos.filter(x => x.livro === B$.filtro) : todos;
+  const mk = marcador(r.destaque);
+  const corr = r.correcoes && r.correcoes.length ? `<p class="corr" style="--i:0">Procurei por ${r.correcoes.map(([, c]) => `<b>${esc(c)}</b>`).join(', ')} <span>(você escreveu ${r.correcoes.map(([w]) => `“${esc(w)}”`).join(', ')})</span></p>` : '';
+  tela.innerHTML = `<div class="lista${animar ? ' entra' : ''}">
+    ${corr}
+    <p class="rs-top" style="--i:0"><b>${todos.length} ${todos.length === 1 ? 'trecho' : 'trechos'}</b> das obras de Kardec, do mais ao menos relacionado</p>
+    ${r.assuntos.length ? `<p class="entendi" style="--i:0"><span>Assuntos:</span> ${r.assuntos.map(a => `<span class="ass">${esc(a)}</span>`).join('')}</p>` : ''}
+    ${Object.keys(cont).length > 1 ? `<div class="filtros" role="group" aria-label="Filtrar por obra" style="--i:1"><button data-f="" aria-pressed="${!B$.filtro}">Todas <span>${todos.length}</span></button>${LIVROS.filter(b => cont[b.id]).map(b => `<button data-f="${b.id}" style="--cor:${b.cor}" aria-pressed="${B$.filtro === b.id}">${b.sig} <span>${cont[b.id]}</span></button>`).join('')}</div>` : ''}
+    <div class="cartoes">${lista.slice(0, B$.mostrar).map((x, n) => cartaoResultado(x, n + 2, mk)).join('')}</div>
+    ${lista.length > B$.mostrar ? `<button class="b ver-mais" data-a="mais">Ver mais ${Math.min(8, lista.length - B$.mostrar)} trechos</button>` : ''}
+  </div>`;
+  ligarCartoes(tela, () => ({q, filtro: B$.filtro, mostrar: B$.mostrar, y: scrollY}));
+  tela.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { B$.filtro = b.dataset.f; B$.mostrar = 8; painelResultados(false); });
+  const vm = $('[data-a=mais]', tela);
+  if (vm) vm.onclick = () => {
+    const antes = B$.mostrar; B$.mostrar += 8;
+    const novos = lista.slice(antes, B$.mostrar).map((x, n) => cartaoResultado(x, n, mk)).join('');
+    const box = $('.cartoes', tela), tmp = document.createElement('div'); tmp.className = 'entra'; tmp.innerHTML = novos;
+    box.append(...tmp.children); [...box.children].slice(antes).forEach((c, n) => c.animate([{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}], {duration: 520, delay: n * 60, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'}));
+    ligarCartoes(box, () => ({q, filtro: B$.filtro, mostrar: B$.mostrar, y: scrollY}));
+    if (lista.length > B$.mostrar) vm.textContent = `Ver mais ${Math.min(8, lista.length - B$.mostrar)} trechos`; else vm.remove();
+  };
+}
+/* voltar do livro para a pesquisa, do jeito que estava */
+function voltarParaBusca() {
+  const v = voltaBusca; voltaBusca = null;
+  limpaNomes();
+  trocar(() => {
+    mostrarInicio(true);
+    estado = {tela: 'busca'}; topo.classList.add('buscando');
+    const inp = $('.busca input', topo); inp.value = v.q; inp.placeholder = 'Escreva sua pergunta'; $('.busca .limpa', topo).hidden = false;
+    if (B$.q === v.q && (B$.r || B$.numero)) { B$.filtro = v.filtro || ''; B$.mostrar = v.mostrar || 8; if (B$.numero) painelNumero(); else painelResultados(false); }
+    else pintarBusca(v.q, !numeroNaBusca(v.q));
+    scrollTo(0, v.y || 0);
+  }, true);
+}
+
+/* busca dentro de um livro (aba Buscar): o mesmo motor, só nesta obra */
 function buscaLivro() {
   const bid = estado.bid, B = BK[bid], num = numerado(bid);
   tela.innerHTML = `<div class="ir">
       <label class="campo">${num ? (bid === 'le' ? 'Ir para a questão' : 'Ir para o item') : 'Ir para capítulo e item'}
         <span class="ir-l"><input id="irn" ${num ? 'inputmode="numeric" pattern="[0-9]*"' : ''} placeholder="${num ? (bid === 'le' ? 'Ex.: 886' : 'Ex.: 52') : 'Ex.: 10 4 (capítulo 10, item 4)'}" enterkeyhint="go"><button class="b cta" id="irb">Ir</button></span></label>
       <p class="ir-msg" id="irm" aria-live="polite"></p>
-      <label class="campo">Procurar palavra neste livro
-        <span class="ir-l"><input id="irp" placeholder="Ex.: caridade" enterkeyhint="search"><button class="b" id="irpb">Buscar</button></span></label>
-      <div id="irr"></div></div>`;
+      <label class="campo">Pesquisar neste livro
+        <span class="ir-l"><input id="irp" placeholder="Palavra ou pergunta" enterkeyhint="search"><button class="b" id="irpb">Buscar</button></span></label>
+      <div id="irr" aria-live="polite"></div></div>`;
   const n = $('#irn'), msg = $('#irm');
   const ir = () => {
     const k = achar(bid, n.value);
@@ -919,53 +1261,41 @@ function buscaLivro() {
     n.blur(); estado.k = k; trocarAba('ler');
   };
   $('#irb').onclick = ir; n.onkeydown = e => { if (e.key === 'Enter') ir(); };
-  const w = $('#irp'), procura = () => { w.blur(); resultados(w.value, [B], $('#irr')); };
+  const w = $('#irp'), alvo = $('#irr');
+  const procura = async () => {
+    const q = w.value.trim(); w.blur(); if (q.length < 2) { alvo.innerHTML = ''; return; }
+    if (!Motor.pronto) alvo.innerHTML = '<p class="rs-top"><span class="gira"></span>Preparando a pesquisa…</p>';
+    const r = await Motor.consultar(q, {livro: bid, limite: 30});
+    if (estado.tela !== 'livro' || estado.bid !== bid || w.value.trim() !== q) return;
+    if (r.vazio || !r.resultados.length) { alvo.innerHTML = `<p class="vazio">Não encontrei em ${esc(B.titulo)} um trecho que responda bem a “${esc(q)}”. Tente outras palavras.</p>`; return; }
+    const mk = marcador(r.destaque);
+    alvo.className = 'entra';
+    alvo.innerHTML = `<p class="rs-top" style="--i:0"><b>${r.resultados.length} ${r.resultados.length === 1 ? 'trecho' : 'trechos'}</b> neste livro</p>` + r.resultados.slice(0, 12).map((x, i) => cartaoResultado(x, i + 1, mk)).join('');
+    ligarCartoes(alvo);
+  };
   $('#irpb').onclick = procura; w.onkeydown = e => { if (e.key === 'Enter') procura(); };
+  Motor.preparar();
   setTimeout(() => n.focus({preventScroll: true}), 350);
 }
 
-async function buscar(q, confirmou) {
-  q = q.trim();
-  const nb = numeroNaBusca(q);
-  if (nb && !confirmou) return;
-  if (nb) {
-    await carregar(nb.bid);
-    const k = achar(nb.bid, nb.v), inp = $('.busca input', topo);
-    if (k) { if (inp) inp.blur(); return abrirLivro(nb.bid, null, k); }
-  }
-  if (q.length < 3) { if (estado.tela === 'busca') trocar(() => mostrarInicioMantendoBusca(q)); return; }
-  await Promise.all(LIVROS.map(b => carregar(b.id)));
-  const termos = semAcento(q).split(/\s+/).filter(t => t.length > 2);
-  const res = coletar(q, LIVROS);
+/* ---------- favoritas ---------- */
+async function mostrarFavoritas(semAnimar) {
+  await Promise.all([...new Set(favoritas.map(f => f.bid))].map(carregar));
   const desenha = () => {
-    estado = {tela: 'busca', q};
-    tela.className = 'band entra';
-    tela.innerHTML = '<div id="irr"></div>';
-    listar(q, res, $('#irr'), nb);
+    estado = {tela: 'favoritas'};
+    topo.className = 'band'; topo.style.removeProperty('--cor');
+    topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button></div><p class="ltit">Favoritas</p><p class="lsub">${favoritas.length ? `${favoritas.length} ${favoritas.length === 1 ? 'trecho guardado' : 'trechos guardados'}` : 'Nenhum trecho guardado ainda'}</p>`;
+    $('#vt').onclick = () => trocar(() => { mostrarInicio(true); scrollTo(0, 0); }, true);
+    tela.className = 'band';
+    const mk = marcador([]);
+    tela.innerHTML = favoritas.length ? `<div class="lista entra">${favoritas.map((f, i) => cartaoResultado({k: f.k, livro: f.bid}, i, mk)).join('')}</div>`
+      : `<div class="nada entra"><p class="vazio" style="--i:0">Na pesquisa, toque em <b>Favoritar</b> num trecho para guardá-lo aqui.</p><button class="b cta" style="--i:1" id="irbusca">Pesquisar nas obras</button></div>`;
+    ligarCartoes(tela);
+    const ib = $('#irbusca'); if (ib) ib.onclick = () => trocar(() => { mostrarInicio(true); const i = $('.busca input', topo); i.focus(); abrirBusca(); });
+    scrollTo(0, 0);
   };
-  if (estado.tela === 'busca') desenha(); else trocar(desenha);
+  if (semAnimar) desenha(); else trocar(desenha);
 }
-function coletar(q, livros) {
-  const termos = semAcento(q).split(/\s+/).filter(t => t.length > 2);
-  const res = []; if (!termos.length) return res;
-  for (const b of livros) for (const it of LIB[b.id].itens) {
-    const txt = semAcento(it.b.map(x => x[1]).join(' '));
-    let s = 0; for (const t of termos) { let n = 0, i = txt.indexOf(t); while (i > -1 && n < 20) { n++; i = txt.indexOf(t, i + t.length); } if (!n) { s = 0; break; } s += n; }
-    if (s) res.push({b, it, s});
-  }
-  res.sort((a, b) => b.s - a.s);
-  return res;
-}
-async function resultados(q, livros, alvo) { await Promise.all(livros.map(b => carregar(b.id))); listar(q, coletar(q, livros), alvo); }
-function listar(q, res, alvo, nb) {
-  const termos = semAcento(q).split(/\s+/).filter(t => t.length > 2);
-  const marca = s => { const n = semAcento(s); let o = '', k = 0; const re = new RegExp(termos.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g'); let m; while ((m = re.exec(n))) { o += esc(s.slice(k, m.index)) + '<mark>' + esc(s.slice(m.index, m.index + m[0].length)) + '</mark>'; k = m.index + m[0].length; } return o + esc(s.slice(k)); };
-  const trecho = it => { const t = it.b.map(x => x[1]).join(' '), n = semAcento(t), i = Math.max(0, n.indexOf(termos[0]) - 60); return (i ? '…' : '') + t.slice(i, i + 260); };
-  alvo.className = 'entra';
-  alvo.innerHTML = (nb ? `<p class="vazio" style="padding:0 0 10px">Não achei esse número. ${LIMITE[nb.bid] || ''}</p>` : '') + `<p class="rs-top" style="--i:0">${res.length ? `${res.length} trechos falam de <b>${esc(q)}</b>` : ''}</p>` + (res.length ? res.slice(0, 40).map((x, n) => `<a class="rs" style="--i:${Math.min(n + 1, 8)};--cor:${x.b.cor}" data-bid="${x.b.id}" data-k="${esc(x.it.k)}"><span class="tg">${x.b.sig}</span><span class="rf">${esc(x.it.ref.replace(/^[^,]+,\s*/, ''))}</span><p>${marca(trecho(x.it))}</p></a>`).join('') : (q.trim().length > 2 ? `<p class="vazio">Não achei nada com “${esc(q)}”. Tente outra palavra.</p>` : ''));
-  alvo.querySelectorAll('[data-k]').forEach(a => a.onclick = () => { if (estado.tela === 'livro' && estado.bid === a.dataset.bid) { estado.k = a.dataset.k; trocarAba('ler'); } else abrirLivro(a.dataset.bid, null, a.dataset.k, a); });
-}
-function mostrarInicioMantendoBusca(q) { mostrarInicio(true); const i = $('.busca input', topo); if (i) { i.value = q; i.focus(); } }
 
 /* ---------- menu da prévia ---------- */
 $('#pvb').onclick = () => { $('#pvm').hidden = !$('#pvm').hidden; };
