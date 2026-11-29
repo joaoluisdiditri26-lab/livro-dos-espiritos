@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#6e1834">
 <meta name="description" content="O Livro dos Espíritos, de Allan Kardec, para consultar no celular: busca por número e por assunto, marcador, favoritas e montagem de aulas. Funciona sem internet.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icones/favicon-48.png">
-<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icones/logo-favicon-48.png">
+<link rel="apple-touch-icon" href="icones/logo-apple-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Livro dos Espíritos">
 <title>O Livro dos Espíritos</title>
@@ -33,7 +33,7 @@ header{background:var(--wine);color:#fff;margin-top:calc(-1*env(safe-area-inset-
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
 h1{font-weight:600;font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0}
 .sub{font:15px/1.4 Inter,system-ui,sans-serif;opacity:.85;margin:8px 0 0}
-.vine{width:150px;height:118px;display:block}
+.vine{width:120px;height:120px;display:block;border-radius:27px;box-shadow:0 8px 22px rgba(30,0,10,.35)}
 .search{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:stretch}
 .seg{display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px}
 .seg button{font:500 15px Inter,system-ui,sans-serif;color:#fff;background:none;border:0;border-radius:9px;padding:0 16px;min-height:44px;cursor:pointer}
@@ -129,7 +129,7 @@ footer{border-top:1px solid var(--line);padding-block:26px calc(30px + env(safe-
 footer p{margin:0 0 8px;max-width:76ch}
 footer b{color:var(--ink);font-weight:600}
 .opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
-@media(max-width:640px){.vine{width:96px;height:76px}.search{grid-template-columns:minmax(0,1fr) auto}.seg{grid-column:1/-1}.seg button{flex:1}.item{grid-template-columns:minmax(0,1fr);gap:4px}.num{text-align:left;font-size:56px}.num small{display:inline;margin-left:8px}.res .item{grid-template-columns:minmax(0,1fr)}.r{font-size:18px;padding:10px 14px}.k{padding-left:0}}
+@media(max-width:640px){.vine{width:84px;height:84px;border-radius:19px}.search{grid-template-columns:minmax(0,1fr) auto}.seg{grid-column:1/-1}.seg button{flex:1}.item{grid-template-columns:minmax(0,1fr);gap:4px}.num{text-align:left;font-size:56px}.num small{display:inline;margin-left:8px}.res .item{grid-template-columns:minmax(0,1fr)}.r{font-size:18px;padding:10px 14px}.k{padding-left:0}}
 </style>
 
 </head>
@@ -143,15 +143,7 @@ footer b{color:var(--ink);font-weight:600}
         <button class="inst" id="inst" hidden>Instalar app</button>
         <p class="sub" id="instmsg" hidden aria-live="polite"></p>
       </div>
-      <svg class="vine" viewBox="0 0 150 118" aria-label="Cepa de vinha, emblema dos Prolegômenos" role="img">
-        <path d="M78 118 C74 96 86 84 78 66 C72 52 60 50 56 36" fill="none" stroke="#c9a3a9" stroke-width="7" stroke-linecap="round"/>
-        <path d="M78 70 C96 62 108 66 118 52" fill="none" stroke="#c9a3a9" stroke-width="4" stroke-linecap="round"/>
-        <path d="M118 52 c6 -6 14 -4 14 4 c0 6 -8 6 -6 0" fill="none" stroke="#9fc47e" stroke-width="2" stroke-linecap="round"/>
-        <g id="lf" fill="#7fae5a"><path d="M0 0 C-14 -4 -22 -18 -14 -30 C-8 -24 -4 -34 2 -40 C6 -32 14 -34 18 -26 C24 -16 14 -4 0 0Z"/><path d="M0 0 L2 -30" stroke="#4e7a33" stroke-width="1.5" fill="none"/></g>
-        <use href="#lf" transform="translate(58 38) rotate(-28) scale(.9)"/>
-        <use href="#lf" transform="translate(104 60) rotate(34) scale(.75)" opacity=".9"/>
-        <g fill="#e9c46a" id="gr"></g>
-      </svg>
+      <img class="vine" src="icones/logo-header-240.png" width="120" height="120" alt="Logo: cepa de vinha brotando de um livro aberto">
     </div>
     <form class="search" id="f" autocomplete="off">
       <div class="seg" role="group" aria-label="Tipo de busca">
@@ -183,7 +175,6 @@ const norm=s=>s.split('').map(nc).join('');
 const STOP=new Set('a o e de da do das dos os as em um uma que para por com no na nos nas se ao aos sobre como mais'.split(' '));
 const TOPICS=['Reencarnação','Perispírito','Livre-arbítrio','Caridade','Prece','Anjo de guarda','Sono e sonhos','Família','Trabalho','Morte','Suicídio','Felicidade'];
 let D=[],byN=new Map(),mode='N',lastQ='',sortRel=false,withK=true,shown=60;
-{let g='',s=7;const cx=[88,94,100,91,97,94,103,88,100];const cy=[78,76,78,85,85,92,85,92,92];cx.forEach((x,i)=>{g+=`<circle cx="${x}" cy="${cy[i]+4}" r="4.6"/>`});$('#gr').innerHTML=g+'<path d="M95 72 l0 8" stroke="#9fc47e" stroke-width="2"/>'}
 const out=$('#out'),q=$('#q');
 function setMode(m,keep){mode=m;$('#mN').setAttribute('aria-pressed',m==='N');$('#mA').setAttribute('aria-pressed',m==='A');$('#mF').setAttribute('aria-pressed',m==='F');$('#mL').setAttribute('aria-pressed',m==='L');$('#chips').hidden=m!=='A';if(m==='F'||m==='L'){q.placeholder='Digite o número da questão (1 a 1019)';q.inputMode='numeric';q.value='';return}
   q.placeholder=m==='N'?'Digite o número da questão (1 a 1019)':'Digite um assunto: perdão, reencarnação, prece…';q.inputMode=m==='N'?'numeric':'text';

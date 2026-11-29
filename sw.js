@@ -1,11 +1,11 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'lde-v2';
+const VERSAO = 'lde-v3';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
   './', './index.html', './livro.json', './manifest.webmanifest',
-  './icones/icone-192.png', './icones/icone-512.png', './icones/icone-maskable-512.png',
-  './icones/apple-touch-icon.png', './icones/favicon-48.png'
+  './icones/logo-192.png', './icones/logo-512.png', './icones/logo-maskable-512.png',
+  './icones/logo-apple-180.png', './icones/logo-favicon-48.png', './icones/logo-header-240.png'
 ];
 
 self.addEventListener('install', e => {
