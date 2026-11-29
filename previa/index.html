@@ -164,6 +164,18 @@ mark{background:#f6e3a1;color:inherit;border-radius:3px;padding:0 2px}
 .ir-l .b{width:auto;margin:0;padding:0 22px;flex:none}
 .ir-msg{font:16px/1.45 Inter,system-ui,sans-serif;color:#b3261e;margin:-8px 0 16px;min-height:0}
 .vazio{font:18px/1.5 Inter,system-ui,sans-serif;color:var(--soft);padding:30px 0}
+.mk svg{width:13px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.mk[aria-pressed=true]{background:var(--cor,var(--capa));border-color:var(--cor,var(--capa));color:#fff}
+.mk[aria-pressed=true] svg{fill:currentColor}
+.mk-info{flex-basis:100%;font:15px/1.45 Inter,system-ui,sans-serif;color:var(--soft);margin:0}
+.mk-info:empty{display:none}
+.fitap{position:absolute;top:-22px;right:8px;width:26px;height:56px;background:var(--cor);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);display:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2))}
+.pager.marcado .fitap{display:block}
+.pager{padding-top:22px;margin-top:-22px}
+.livro-c .fita{position:absolute;top:-2px;right:18px;width:18px;height:34px;background:#fff3d6;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);z-index:1}
+.livro-c .fita svg{display:none}
+.livro-c .mm{display:inline-flex;align-items:center;gap:6px;font-weight:600;background:rgba(0,0,0,.18);border-radius:99px;padding:2px 10px}
+.livro-c .mm svg{width:9px;height:13px;fill:#fff3d6}
 .num{font:500 74px/.9 Literata,Georgia,serif;color:var(--cor);font-variant-numeric:lining-nums}
 .num small{font:600 15px Inter,system-ui,sans-serif;color:var(--soft);margin-left:8px}
 .crumb{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--soft);margin:10px 0 14px}
@@ -246,7 +258,12 @@ const carregar = id => LIB[id] ? Promise.resolve(LIB[id]) : fetch(`../livros/${i
 let perfil = (() => { try { return JSON.parse(sessionStorage.getItem('pv-perfil')) || null; } catch (_) { return null; } })();
 const salvarPerfil = () => { try { sessionStorage.setItem('pv-perfil', JSON.stringify(perfil)); } catch (_) {} };
 const fotoHTML = (p, cls = '') => p && p.foto && p.foto.startsWith('data:') ? `<img class="${cls}" src="${p.foto}" alt="">` : avatarSVG(p && p.foto ? p.foto.replace('av:', '') : 'videira', cls);
-const marcador = 'le:886';
+/* um marcador por livro: {le: {k, t}, lm: {k, t}, ...} */
+let marcas = (() => { try { return JSON.parse(sessionStorage.getItem('pv-marcas')) || {le: {k: 'le:886', t: 1}}; } catch (_) { return {le: {k: 'le:886', t: 1}}; } })();
+const salvarMarcas = () => { try { sessionStorage.setItem('pv-marcas', JSON.stringify(marcas)); } catch (_) {} };
+const ultimaMarca = () => Object.entries(marcas).filter(([, m]) => m && m.k).sort((a, b) => b[1].t - a[1].t)[0];
+const rotulo = it => { const s = it.ref.replace(/^[^,]+,\s*/, ''); return s[0].toUpperCase() + s.slice(1); };
+const FITA = '<svg viewBox="0 0 12 17" aria-hidden="true"><path d="M1 1h10v15l-5-4-5 4z"/></svg>';
 
 /* ================= palco ================= */
 const palco = $('#palco'), logo = $('.logo', palco);
@@ -427,25 +444,32 @@ function mostrarInicio(semAnimar) {
     <p class="ola">${nome ? `Olá, ${esc(nome)}` : 'Olá!'}</p><p class="ola-sub">O que vamos estudar hoje?</p>
     <label class="busca">${SVGBUSCA}<input placeholder="Palavra ou número da questão" enterkeyhint="search"></label>`;
   tela.className = 'band' + (semAnimar ? '' : ' entra');
-  const le = LIB.le, it = le && le.itens.find(x => x.k === marcador);
+  const um = ultimaMarca(), ub = um && BK[um[0]], ui = um && LIB[um[0]] && LIB[um[0]].itens.find(x => x.k === um[1].k);
+  const marcaDe = id => { const m = marcas[id], it = m && LIB[id] && LIB[id].itens.find(x => x.k === m.k); return it ? rotulo(it) : m ? '…' : ''; };
   tela.innerHTML = `
-    <div style="--i:0"><a class="continuar" id="cont" style="--cor:${BK.le.cor}"><span class="lomb">LE</span>
-      <div><small>Continuar de onde parou</small><b>Questão 886</b><span class="ct">${it ? esc(it.b[0][1]) : 'Qual o verdadeiro sentido da palavra caridade, como a entendia Jesus?'}</span></div></a>
+    <div style="--i:0">${um ? `<a class="continuar" id="cont" style="--cor:${ub.cor}"><span class="lomb">${ub.sig}</span>
+      <div><small>Continuar de onde parou · ${esc(ub.titulo)}</small><b>${ui ? esc(rotulo(ui)) : '…'}</b><span class="ct">${ui ? esc(ui.b[0][1]) : ''}</span></div></a>` : ''}
     <a class="dia" id="dia"><small>Questão do dia · LE 908</small><p>Como se poderá determinar o limite onde as paixões deixam de ser boas para se tornarem más?</p><em>Ler a resposta →</em></a></div>
     <h2 class="sec" style="--i:1">Estante</h2>
-    <div class="estante" style="--i:2">${LIVROS.map((b, i) => `<a class="livro-c${i ? '' : ' larga'}" data-b="${b.id}" style="--cor:${b.cor}"><span class="t">${esc(b.titulo)}</span><span class="m">${b.ano} · ${b.info}</span></a>`).join('')}</div>
+    <div class="estante" style="--i:2">${LIVROS.map((b, i) => `<a class="livro-c${i ? '' : ' larga'}${marcas[b.id] ? ' marcado' : ''}" data-b="${b.id}" style="--cor:${b.cor}">${marcas[b.id] ? `<span class="fita">${FITA}</span>` : ''}<span class="t">${esc(b.titulo)}</span><span class="m">${marcas[b.id] ? `<span class="mm">${FITA}${esc(marcaDe(b.id))}</span>` : `${b.ano} · ${b.info}`}</span></a>`).join('')}</div>
     <h2 class="sec" style="--i:3">Meus estudos</h2>
     <div class="estudos" style="--i:4"><a class="est"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a><a class="est"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM6 8h8M6 11h8M6 14h5"/></svg>Aulas</a></div>`;
   ligarTopoInicio();
   tela.querySelectorAll('[data-b]').forEach(a => a.onclick = () => abrirLivro(a.dataset.b, a));
-  $('#cont').onclick = e => abrirLivro('le', null, marcador, e.currentTarget);
+  if (um) $('#cont').onclick = e => abrirLivro(um[0], null, um[1].k, e.currentTarget);
+  // os rótulos dos marcadores dos outros livros aparecem assim que os livros carregam
+  Object.keys(marcas).filter(id => !LIB[id]).forEach(id => carregar(id).then(() => {
+    const it = LIB[id].itens.find(x => x.k === marcas[id].k), e = tela.querySelector(`[data-b="${id}"] .mm`);
+    if (it && e) e.lastChild.textContent = rotulo(it);
+    if (um && um[0] === id && it) { const c = $('#cont'); if (c) { $('b', c).textContent = rotulo(it); $('.ct', c).textContent = it.b[0][1]; } }
+  }));
   $('#dia').onclick = e => abrirLivro('le', null, 'le:908', e.currentTarget);
   if (!semAnimar) scrollTo(0, 0);
 }
 
 async function abrirLivro(bid, cartao, chave, origem) {
   const d = await carregar(bid);
-  const k = chave || d.itens.find(x => x.n)?.k || d.itens[0].k;
+  const k = chave || (marcas[bid] && marcas[bid].k) || d.itens.find(x => x.n)?.k || d.itens[0].k;
   limpaNomes();
   if (cartao) cartao.style.viewTransitionName = 'capa';
   if (origem) origem.style.viewTransitionName = 'pagina';
@@ -469,7 +493,7 @@ function desenharLivro(bid, aba, k) {
   $('#vt').onclick = () => voltarInicio(bid);
   posPilula(false);
   topo.querySelectorAll('[data-t]').forEach(b => b.onclick = () => trocarAba(b.dataset.t));
-  tela.className = 'band';
+  tela.className = 'band'; tela.style.setProperty('--cor', B.cor);
   if (aba === 'ler') leitura(k); else if (aba === 'busca') buscaLivro(); else sumario();
 }
 function posPilula(animar) {
@@ -541,9 +565,24 @@ const quadroLuz = (p, d) => ({transform: `translateX(${d > 0 ? (190 - 270 * p) :
 function leitura(k) {
   const d = LIB[estado.bid], i = Math.max(0, d.itens.findIndex(x => x.k === k)), it = d.itens[i];
   estado.k = it.k;
-  tela.innerHTML = `<div class="barra"><button class="btn" id="pv"${i ? '' : ' disabled'}>← Anterior</button><button class="btn" id="nx"${d.itens[i + 1] ? '' : ' disabled'}>Próximo →</button></div>
-    <div class="pager"><div class="page atual">${cartaoItem(it)}</div></div>`;
+  const marcada = () => marcas[estado.bid] && marcas[estado.bid].k === it.k;
+  tela.innerHTML = `<div class="barra"><button class="btn" id="pv"${i ? '' : ' disabled'}>← Anterior</button><button class="btn" id="nx"${d.itens[i + 1] ? '' : ' disabled'}>Próximo →</button>
+      <button class="btn mk" id="mk" aria-pressed="${marcada()}">${FITA}<span>${marcada() ? 'Página marcada' : 'Marcar página'}</span></button><p class="mk-info" id="mki" aria-live="polite"></p></div>
+    <div class="pager${marcada() ? ' marcado' : ''}"><div class="page atual">${cartaoItem(it)}<span class="fitap" aria-hidden="true"></span></div></div>
+`;
   const pg = $('.page.atual'), pager = $('.pager');
+  $('#mk').onclick = () => {
+    const B = BK[estado.bid], antes = marcas[estado.bid];
+    if (marcada()) delete marcas[estado.bid]; else marcas[estado.bid] = {k: it.k, t: Date.now()};
+    salvarMarcas();
+    const on = marcada(), b = $('#mk');
+    b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Página marcada' : 'Marcar página';
+    pager.classList.toggle('marcado', on);
+    if (on) anim($('.fitap', pg), [{transform: 'translateY(-110%)'}, {transform: 'translateY(6%)', offset: .7}, {transform: 'none'}], {duration: 520, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'none'});
+    anim(b, [{transform: 'scale(.94)'}, {transform: 'scale(1.04)', offset: .6}, {transform: 'none'}], {duration: 360, fill: 'none'});
+    const it0 = antes && LIB[estado.bid].itens.find(x => x.k === antes.k);
+    $('#mki').textContent = on ? (it0 && it0.k !== it.k ? `Marcador de ${B.titulo} movido: ${rotulo(it0).toLowerCase()} → ${rotulo(it).toLowerCase()}.` : `Marcador de ${B.titulo} nesta página.`) : 'Marcador tirado.';
+  };
   let vem = null, luz = null, dirVem = 0;
   const prepara = d1 => {
     if (dirVem === d1 && vem) return true;
