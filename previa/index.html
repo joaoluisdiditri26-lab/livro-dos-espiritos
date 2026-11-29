@@ -158,6 +158,11 @@ html.so-perfil::view-transition-old(root),html.so-perfil::view-transition-new(ro
 .rs p{margin:8px 0 0;font:17px/1.5 Literata,Georgia,serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 mark{background:#f6e3a1;color:inherit;border-radius:3px;padding:0 2px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) mark{background:#5b4a12}}
+.ir .campo{margin-bottom:18px}
+.ir-l{display:flex;gap:10px;margin-top:6px}
+.ir-l input{margin-top:0!important;flex:1}
+.ir-l .b{width:auto;margin:0;padding:0 22px;flex:none}
+.ir-msg{font:16px/1.45 Inter,system-ui,sans-serif;color:#b3261e;margin:-8px 0 16px;min-height:0}
 .vazio{font:18px/1.5 Inter,system-ui,sans-serif;color:var(--soft);padding:30px 0}
 .num{font:500 74px/.9 Literata,Georgia,serif;color:var(--cor);font-variant-numeric:lining-nums}
 .num small{font:600 15px Inter,system-ui,sans-serif;color:var(--soft);margin-left:8px}
@@ -420,7 +425,7 @@ function mostrarInicio(semAnimar) {
   topo.innerHTML = `<div class="linha"><a class="marca"><img src="../icones/logo-splash-192.png" alt="">Cepa</a>
       <button class="circ" title="Tamanho da letra">Aa</button><button class="circ eu" title="Meu perfil">${fotoHTML(perfil)}</button></div>
     <p class="ola">${nome ? `Olá, ${esc(nome)}` : 'Olá!'}</p><p class="ola-sub">O que vamos estudar hoje?</p>
-    <label class="busca">${SVGBUSCA}<input placeholder="Buscar em todos os livros" enterkeyhint="search"></label>`;
+    <label class="busca">${SVGBUSCA}<input placeholder="Palavra ou número da questão" enterkeyhint="search"></label>`;
   tela.className = 'band' + (semAnimar ? '' : ' entra');
   const le = LIB.le, it = le && le.itens.find(x => x.k === marcador);
   tela.innerHTML = `
@@ -465,7 +470,7 @@ function desenharLivro(bid, aba, k) {
   posPilula(false);
   topo.querySelectorAll('[data-t]').forEach(b => b.onclick = () => trocarAba(b.dataset.t));
   tela.className = 'band';
-  if (aba === 'ler') leitura(k); else sumario();
+  if (aba === 'ler') leitura(k); else if (aba === 'busca') buscaLivro(); else sumario();
 }
 function posPilula(animar) {
   const p = $('.pilula'), b = $('#abas [aria-pressed=true]'); if (!p || !b) return;
@@ -473,15 +478,17 @@ function posPilula(animar) {
   p.style.left = b.offsetLeft + 'px'; p.style.width = b.offsetWidth + 'px';
   if (!animar) { void p.offsetWidth; p.style.transition = ''; }
 }
-function trocarAba(t) {
-  if (t === 'busca' || t === estado.aba) return;
-  const dir = t === 'sumario' ? 1 : -1;
+const ORDEM = ['ler', 'sumario', 'busca'];
+function trocarAba(t, depois) {
+  if (t === estado.aba) { if (depois) depois(); return; }
+  const dir = ORDEM.indexOf(t) > ORDEM.indexOf(estado.aba) ? 1 : -1;
   topo.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
   posPilula(true);
   estado.aba = t;
   const velho = tela.firstElementChild;
   anim(tela, [{opacity: 1, transform: 'none'}, {opacity: 0, transform: `translateX(${-dir * 24}px)`}], {duration: 180, easing: 'ease-in', fill: 'none'}).then(() => {
-    if (t === 'ler') leitura(estado.k); else sumario();
+    if (t === 'ler') leitura(estado.k); else if (t === 'busca') buscaLivro(); else sumario();
+    if (depois) depois();
     anim(tela, [{opacity: 0, transform: `translateX(${dir * 30}px)`}, {opacity: 1, transform: 'none'}], {duration: 420, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'none'});
   });
 }
@@ -589,8 +596,9 @@ function ligarTopoInicio() {
   if (eu) eu.onclick = abrirPerfil;
   if (inp) {
     let t = null;
-    inp.oninput = () => { clearTimeout(t); t = setTimeout(() => buscar(inp.value), 350); };
-    inp.onkeydown = e => { if (e.key === 'Enter') { clearTimeout(t); buscar(inp.value); inp.blur(); } };
+    // número só vai quando a pessoa confirma (senão "886" abriria a questão 8 no meio da digitação)
+    inp.oninput = () => { clearTimeout(t); if (numeroNaBusca(inp.value)) return; t = setTimeout(() => buscar(inp.value), 450); };
+    inp.onkeydown = e => { if (e.key === 'Enter') { clearTimeout(t); buscar(inp.value, true); inp.blur(); } };
   }
 }
 function abrirPerfil() {
@@ -624,27 +632,87 @@ function vt(fn) {
 
 /* ---------- busca em todos os livros ---------- */
 const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-async function buscar(q) {
+/* ---------- ir direto para um número ---------- */
+const ROMANO = n => { let s = ''; for (const [v, l] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]) while (n >= v) { s += l; n -= v; } return s; };
+const numerado = bid => bid === 'le' || bid === 'lm';
+function achar(bid, v) {
+  const d = LIB[bid], t = String(v).trim().toUpperCase().split(/[\s.,:;/-]+/).filter(Boolean);
+  if (!t.length) return null;
+  if (numerado(bid)) { const n = parseInt(t[0], 10); const it = d.itens.find(x => x.n === String(n)); return it ? it.k : null; }
+  const cap = /^\d+$/.test(t[0]) ? ROMANO(+t[0]) : t[0], item = t[1] ? String(parseInt(t[1], 10)) : null;
+  const ci = d.caps.map((c, i) => c.num === cap ? i : -1).filter(i => i > -1);
+  for (const c of ci) { const it = d.itens.find(x => x.c === c && (!item || x.n === item)); if (it) return it.k; }
+  return null;
+}
+const LIMITE = {le: 'O Livro dos Espíritos vai da questão 1 à 1019.', lm: 'O Livro dos Médiuns vai do item 1 ao 350.'};
+/* "886", "le 886", "lm 52", "ese 10 4", "gen 11 10" */
+function numeroNaBusca(q) {
+  const m = q.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/^(le|lm|ese|ci|gen)?\s*(\d+|[ivxlc]+)(?:[\s.,:]+(\d+))?$/);
+  if (!m || (!m[1] && !/^\d+$/.test(m[2]))) return null;
+  return {bid: m[1] || 'le', v: m[2] + (m[3] ? ' ' + m[3] : '')};
+}
+
+function buscaLivro() {
+  const bid = estado.bid, B = BK[bid], num = numerado(bid);
+  tela.innerHTML = `<div class="ir">
+      <label class="campo">${num ? (bid === 'le' ? 'Ir para a questão' : 'Ir para o item') : 'Ir para capítulo e item'}
+        <span class="ir-l"><input id="irn" ${num ? 'inputmode="numeric" pattern="[0-9]*"' : ''} placeholder="${num ? (bid === 'le' ? 'Ex.: 886' : 'Ex.: 52') : 'Ex.: 10 4 (capítulo 10, item 4)'}" enterkeyhint="go"><button class="b cta" id="irb">Ir</button></span></label>
+      <p class="ir-msg" id="irm" aria-live="polite"></p>
+      <label class="campo">Procurar palavra neste livro
+        <span class="ir-l"><input id="irp" placeholder="Ex.: caridade" enterkeyhint="search"><button class="b" id="irpb">Buscar</button></span></label>
+      <div id="irr"></div></div>`;
+  const n = $('#irn'), msg = $('#irm');
+  const ir = () => {
+    const k = achar(bid, n.value);
+    if (!k) { msg.textContent = n.value.trim() ? `Não achei “${n.value.trim()}”. ${LIMITE[bid] || 'Digite o número do capítulo e o do item, por exemplo 10 4.'}` : ''; anim(n, [{transform: 'translateX(0)'}, {transform: 'translateX(-8px)'}, {transform: 'translateX(8px)'}, {transform: 'none'}], {duration: 300, fill: 'none'}); return; }
+    n.blur(); estado.k = k; trocarAba('ler');
+  };
+  $('#irb').onclick = ir; n.onkeydown = e => { if (e.key === 'Enter') ir(); };
+  const w = $('#irp'), procura = () => { w.blur(); resultados(w.value, [B], $('#irr')); };
+  $('#irpb').onclick = procura; w.onkeydown = e => { if (e.key === 'Enter') procura(); };
+  setTimeout(() => n.focus({preventScroll: true}), 350);
+}
+
+async function buscar(q, confirmou) {
   q = q.trim();
+  const nb = numeroNaBusca(q);
+  if (nb && !confirmou) return;
+  if (nb) {
+    await carregar(nb.bid);
+    const k = achar(nb.bid, nb.v), inp = $('.busca input', topo);
+    if (k) { if (inp) inp.blur(); return abrirLivro(nb.bid, null, k); }
+  }
   if (q.length < 3) { if (estado.tela === 'busca') trocar(() => mostrarInicioMantendoBusca(q)); return; }
   await Promise.all(LIVROS.map(b => carregar(b.id)));
   const termos = semAcento(q).split(/\s+/).filter(t => t.length > 2);
-  const res = [];
-  for (const b of LIVROS) for (const it of LIB[b.id].itens) {
+  const res = coletar(q, LIVROS);
+  const desenha = () => {
+    estado = {tela: 'busca', q};
+    tela.className = 'band entra';
+    tela.innerHTML = '<div id="irr"></div>';
+    listar(q, res, $('#irr'), nb);
+  };
+  if (estado.tela === 'busca') desenha(); else trocar(desenha);
+}
+function coletar(q, livros) {
+  const termos = semAcento(q).split(/\s+/).filter(t => t.length > 2);
+  const res = []; if (!termos.length) return res;
+  for (const b of livros) for (const it of LIB[b.id].itens) {
     const txt = semAcento(it.b.map(x => x[1]).join(' '));
     let s = 0; for (const t of termos) { let n = 0, i = txt.indexOf(t); while (i > -1 && n < 20) { n++; i = txt.indexOf(t, i + t.length); } if (!n) { s = 0; break; } s += n; }
     if (s) res.push({b, it, s});
   }
   res.sort((a, b) => b.s - a.s);
+  return res;
+}
+async function resultados(q, livros, alvo) { await Promise.all(livros.map(b => carregar(b.id))); listar(q, coletar(q, livros), alvo); }
+function listar(q, res, alvo, nb) {
+  const termos = semAcento(q).split(/\s+/).filter(t => t.length > 2);
   const marca = s => { const n = semAcento(s); let o = '', k = 0; const re = new RegExp(termos.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g'); let m; while ((m = re.exec(n))) { o += esc(s.slice(k, m.index)) + '<mark>' + esc(s.slice(m.index, m.index + m[0].length)) + '</mark>'; k = m.index + m[0].length; } return o + esc(s.slice(k)); };
   const trecho = it => { const t = it.b.map(x => x[1]).join(' '), n = semAcento(t), i = Math.max(0, n.indexOf(termos[0]) - 60); return (i ? '…' : '') + t.slice(i, i + 260); };
-  const desenha = () => {
-    estado = {tela: 'busca', q};
-    tela.className = 'band entra';
-    tela.innerHTML = `<p class="rs-top" style="--i:0">${res.length ? `${res.length} trechos falam de <b>${esc(q)}</b>` : ''}</p>` + (res.length ? res.slice(0, 40).map((x, n) => `<a class="rs" style="--i:${Math.min(n + 1, 8)};--cor:${x.b.cor}" data-bid="${x.b.id}" data-k="${esc(x.it.k)}"><span class="tg">${x.b.sig}</span><span class="rf">${esc(x.it.ref.replace(/^[^,]+,\s*/, ''))}</span><p>${marca(trecho(x.it))}</p></a>`).join('') : `<p class="vazio">Não achei nada com “${esc(q)}”. Tente outra palavra.</p>`);
-    tela.querySelectorAll('[data-k]').forEach(a => a.onclick = () => abrirLivro(a.dataset.bid, null, a.dataset.k, a));
-  };
-  if (estado.tela === 'busca') desenha(); else trocar(desenha);
+  alvo.className = 'entra';
+  alvo.innerHTML = (nb ? `<p class="vazio" style="padding:0 0 10px">Não achei esse número. ${LIMITE[nb.bid] || ''}</p>` : '') + `<p class="rs-top" style="--i:0">${res.length ? `${res.length} trechos falam de <b>${esc(q)}</b>` : ''}</p>` + (res.length ? res.slice(0, 40).map((x, n) => `<a class="rs" style="--i:${Math.min(n + 1, 8)};--cor:${x.b.cor}" data-bid="${x.b.id}" data-k="${esc(x.it.k)}"><span class="tg">${x.b.sig}</span><span class="rf">${esc(x.it.ref.replace(/^[^,]+,\s*/, ''))}</span><p>${marca(trecho(x.it))}</p></a>`).join('') : (q.trim().length > 2 ? `<p class="vazio">Não achei nada com “${esc(q)}”. Tente outra palavra.</p>` : ''));
+  alvo.querySelectorAll('[data-k]').forEach(a => a.onclick = () => { if (estado.tela === 'livro' && estado.bid === a.dataset.bid) { estado.k = a.dataset.k; trocarAba('ler'); } else abrirLivro(a.dataset.bid, null, a.dataset.k, a); });
 }
 function mostrarInicioMantendoBusca(q) { mostrarInicio(true); const i = $('.busca input', topo); if (i) { i.value = q; i.focus(); } }
 
