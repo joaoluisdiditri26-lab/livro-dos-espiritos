@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6e1834">
+<meta name="description" content="O Livro dos Espíritos, de Allan Kardec, para consultar no celular: busca por número e por assunto, marcador, favoritas e montagem de aulas. Funciona sem internet.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icones/favicon-48.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Livro dos Espíritos">
+<title>O Livro dos Espíritos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: estudo pessoal, calmo, devocional sem ser solene
+   IDEA o próprio livro impresso: itens numerados com o número pendurado na margem, e a cepa de vinha que Kardec pôs nos Prolegômenos
+   PICTURE a questão aberta em tamanho grande, número gigante na margem; a cepa desenhada no cabeçalho
+   COLOUR branco puro, tinta quase preta, vinho da uva dominante, verde de folha de apoio, dourado de grão como marca
+   TYPE EB Garamond (título, perguntas, respostas) + Inter (controles)
+   LAYOUT faixa vinho com título, cepa e busca; abaixo a questão ou a lista de resultados em coluna de leitura; no celular tudo empilha */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1a1c,#efe8e4);--soft:light-dark(#5d5559,#b3a8a4);--line:light-dark(#e6dfe1,#3a2f2d);--wine:light-dark(#6e1834,#5a1129);--wine2:light-dark(#8d2447,#7d2140);--leaf:light-dark(#3f6b26,#8fbf68);--leafbg:light-dark(#f2f6ee,#1c2316);--mark:light-dark(#f6e3a1,#5b4a12);--panel:light-dark(#faf7f8,#1f1816)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip;margin:0}
+.wrap{max-width:1100px;margin:0 auto}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--wine);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:26px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+h1{font-weight:600;font-size:clamp(34px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.sub{font:15px/1.4 Inter,system-ui,sans-serif;opacity:.85;margin:8px 0 0}
+.vine{width:150px;height:118px;display:block}
+.search{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:stretch}
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px}
+.seg button{font:500 15px Inter,system-ui,sans-serif;color:#fff;background:none;border:0;border-radius:9px;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--wine)}
+.seg button{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:640px){.seg button{padding:0 8px;font-size:14px}}
+#q{font:20px/1.2 "EB Garamond",Georgia,serif;width:100%;border:0;border-radius:12px;padding:12px 16px;min-height:52px;background:#fff;color:#1d1a1c}
+#q:focus{outline:3px solid #e9c46a;outline-offset:2px}
+.go{font:600 15px Inter,system-ui,sans-serif;background:#e9c46a;color:#3a1020;border:0;border-radius:12px;padding:0 22px;cursor:pointer;min-height:52px}
+.go:hover{background:#f1d283}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font:14px Inter,system-ui,sans-serif}
+.chips button{font:inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chips button:hover{background:rgba(255,255,255,.22)}
+main{padding-block:28px 64px}
+.ui{font-family:Inter,system-ui,sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:18px;font:14px Inter,system-ui,sans-serif;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:500 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:40px;cursor:pointer}
+.btn:hover{border-color:var(--wine2)}
+.item{display:grid;grid-template-columns:clamp(70px,13vw,150px) minmax(0,1fr);gap:clamp(14px,3vw,36px);padding-block:22px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:4px}
+.num{font-weight:500;font-size:clamp(46px,9vw,104px);line-height:.9;color:var(--wine2);text-align:right;font-variant-numeric:lining-nums;white-space:nowrap}
+.num small{font:500 13px Inter,system-ui,sans-serif;display:block;color:var(--soft);margin-top:10px}
+.crumb{font:13px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 8px}
+.qt{font-weight:600;font-size:clamp(21px,2.4vw,26px);line-height:1.25;margin:0 0 14px;max-width:68ch}
+.sq{border-top:1px dashed var(--line);margin-top:20px;padding-top:16px}
+.sq .qt{font-size:20px}
+.sq .tag{font:600 13px Inter,system-ui,sans-serif;color:var(--wine2);margin-right:6px}
+.r{background:var(--leafbg);border-left:3px solid var(--leaf);padding:12px 18px;border-radius:0 10px 10px 0;margin:0 0 12px;max-width:70ch;font-size:19px}
+.lab{display:block;font:600 12px/1.3 Inter,system-ui,sans-serif;color:var(--leaf);margin-bottom:4px}
+.k{color:var(--soft);max-width:70ch;margin:0 0 10px;padding-left:21px}
+.k .lab{color:var(--soft)}
+.sig{font-style:italic;color:var(--leaf);text-align:right;max-width:70ch;margin:-4px 0 12px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.empty{padding:40px 0;color:var(--soft);font-size:19px}
+.grp{font:600 13px Inter,system-ui,sans-serif;color:var(--wine2);margin:28px 0 0;padding-bottom:6px;border-bottom:2px solid var(--wine2)}
+.res .item{grid-template-columns:clamp(56px,9vw,96px) minmax(0,1fr)}
+.res .num{font-size:clamp(34px,5vw,54px)}
+.res .r{font-size:18px}
+details{max-width:70ch}
+summary{font:500 14px Inter,system-ui,sans-serif;color:var(--soft);cursor:pointer;padding:6px 0;min-height:32px}
+.idx{columns:3 260px;column-gap:36px;margin-top:8px}
+.idx section{break-inside:avoid;margin-bottom:22px}
+.idx h3{font-size:19px;font-weight:600;margin:0 0 6px;line-height:1.2}
+.idx a{display:block;color:var(--ink);text-decoration:none;font-size:16px;line-height:1.35;padding:3px 0}
+.idx a:hover{color:var(--wine2);text-decoration:underline}
+.idx a span{font:12px Inter,system-ui,sans-serif;color:var(--soft);margin-left:6px;white-space:nowrap}
+.note{font:13px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+.pager{position:relative;touch-action:pan-y;overflow:hidden;margin-inline:-8px;padding-inline:8px}
+.page{position:relative;z-index:1;background:var(--bg);will-change:transform}
+.peek{position:absolute;top:10px;z-index:0;font-weight:500;font-size:clamp(40px,9vw,80px);line-height:1;color:var(--wine2);opacity:0;pointer-events:none}
+.peek small{display:block;font:500 13px Inter,system-ui,sans-serif;color:var(--soft);margin-top:6px}
+.pl{left:12px}.pr{right:12px;text-align:right}
+.mk{display:inline-flex;align-items:center;gap:7px}
+.mk svg{width:12px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
+.mk[aria-pressed=true]{background:var(--wine2);border-color:var(--wine2);color:#fff}
+.mk[aria-pressed=true] svg{fill:currentColor}
+.gm{border-style:dashed}
+.fv{display:inline-flex;align-items:center;gap:7px}
+.fv svg,.star svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.fv[aria-pressed=true]{background:#e9c46a;border-color:#d9ae3f;color:#3a1020}
+.fv[aria-pressed=true] svg,.star[aria-pressed=true] svg{fill:currentColor}
+.star{float:right;margin:0 0 6px 12px;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--soft);cursor:pointer}
+.star[aria-pressed=true]{color:#c99a1e;border-color:#e9c46a}
+.star svg{width:20px;height:20px}
+.seg #fc{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:#e9c46a;color:#3a1020;font-size:12px;line-height:20px}
+.seg #fc:empty{display:none}
+.rm{font:500 13px Inter,system-ui,sans-serif;color:var(--soft);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline}
+.pager.marked .page::after{content:"";position:absolute;top:-10px;right:6px;width:22px;height:46px;background:var(--wine2);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.pager.marked .crumb{padding-right:34px}
+.hint{display:none}
+@media(pointer:coarse){.hint{display:block;font:13px Inter,system-ui,sans-serif;color:var(--soft);margin:-8px 0 14px}}
+.aula-f{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}
+#rt{width:100%;min-height:230px;font:18px/1.5 "EB Garamond",Georgia,serif;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);resize:vertical}
+#rt:focus{outline:2px solid var(--wine2);outline-offset:1px}
+.side label{display:block;font:500 13px Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 14px}
+.side select{display:block;width:100%;margin-top:6px;font:16px Inter,system-ui,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:0 10px}
+.cta{width:100%;font:600 15px Inter,system-ui,sans-serif;background:var(--wine2);color:#fff;border:0;border-radius:12px;min-height:52px;cursor:pointer}
+.cta:disabled{opacity:.6;cursor:default}
+.status{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin:12px 0}
+.why{background:color-mix(in srgb,#e9c46a 24%,var(--bg));border-radius:10px;padding:10px 14px;margin:0 0 4px;font:15px/1.5 Inter,system-ui,sans-serif;max-width:76ch}
+.why b{font-weight:600}
+.mom{font-size:clamp(24px,3vw,30px);font-weight:600;margin:36px 0 10px;line-height:1.15;color:var(--wine2)}
+.lsn{border-top:1px solid var(--line);padding-top:16px}
+.lsn .item{border-top:0}
+.svrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.svrow b{font-size:19px;font-weight:600}
+.svrow span{font:13px Inter,system-ui,sans-serif;color:var(--soft);margin-left:8px}
+@media(max-width:640px){.aula-f{grid-template-columns:minmax(0,1fr)}.seg button{padding:0 4px;font-size:13px}.seg #fc{margin-left:4px;padding:0 5px}}
+.opts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.inst{font:600 14px Inter,system-ui,sans-serif;background:#e9c46a;color:#3a1020;border:0;border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer;margin-top:12px}
+footer{border-top:1px solid var(--line);padding-block:26px calc(30px + env(safe-area-inset-bottom,0px));font:14px/1.6 Inter,system-ui,sans-serif;color:var(--soft)}
+footer p{margin:0 0 8px;max-width:76ch}
+footer b{color:var(--ink);font-weight:600}
+.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+@media(max-width:640px){.vine{width:96px;height:76px}.search{grid-template-columns:minmax(0,1fr) auto}.seg{grid-column:1/-1}.seg button{flex:1}.item{grid-template-columns:minmax(0,1fr);gap:4px}.num{text-align:left;font-size:56px}.num small{display:inline;margin-left:8px}.res .item{grid-template-columns:minmax(0,1fr)}.r{font-size:18px;padding:10px 14px}.k{padding-left:0}}
+</style>
+
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>O Livro dos Espíritos</h1>
+        <p class="sub">Allan Kardec · tradução de Guillon Ribeiro · 1.019 questões</p>
+        <button class="inst" id="inst" hidden>Instalar app</button>
+      </div>
+      <svg class="vine" viewBox="0 0 150 118" aria-label="Cepa de vinha, emblema dos Prolegômenos" role="img">
+        <path d="M78 118 C74 96 86 84 78 66 C72 52 60 50 56 36" fill="none" stroke="#c9a3a9" stroke-width="7" stroke-linecap="round"/>
+        <path d="M78 70 C96 62 108 66 118 52" fill="none" stroke="#c9a3a9" stroke-width="4" stroke-linecap="round"/>
+        <path d="M118 52 c6 -6 14 -4 14 4 c0 6 -8 6 -6 0" fill="none" stroke="#9fc47e" stroke-width="2" stroke-linecap="round"/>
+        <g id="lf" fill="#7fae5a"><path d="M0 0 C-14 -4 -22 -18 -14 -30 C-8 -24 -4 -34 2 -40 C6 -32 14 -34 18 -26 C24 -16 14 -4 0 0Z"/><path d="M0 0 L2 -30" stroke="#4e7a33" stroke-width="1.5" fill="none"/></g>
+        <use href="#lf" transform="translate(58 38) rotate(-28) scale(.9)"/>
+        <use href="#lf" transform="translate(104 60) rotate(34) scale(.75)" opacity=".9"/>
+        <g fill="#e9c46a" id="gr"></g>
+      </svg>
+    </div>
+    <form class="search" id="f" autocomplete="off">
+      <div class="seg" role="group" aria-label="Tipo de busca">
+        <button type="button" id="mN" aria-pressed="true">Número</button>
+        <button type="button" id="mA" aria-pressed="false">Assunto</button>
+        <button type="button" id="mF" aria-pressed="false">Favoritas<span id="fc"></span></button>
+        <button type="button" id="mL" aria-pressed="false">Aula</button>
+      </div>
+      <input id="q" inputmode="numeric" placeholder="Digite o número da questão (1 a 1019)" aria-label="Busca">
+      <button class="go" type="submit">Buscar</button>
+    </form>
+    <div class="chips" id="chips" hidden></div>
+  </div>
+</header>
+
+<main class="band"><div class="wrap" id="out"><p class="empty">Abrindo o livro…</p></div></main>
+<footer class="band"><div class="wrap">
+<p><b>Sobre</b></p>
+<p>Allan Kardec, <i>O Livro dos Espíritos</i> (1857). Tradução de Guillon Ribeiro, em domínio público. Texto a partir da edição digital da Federação Espírita Brasileira, sem as notas da editora.</p>
+<p>App gratuito e sem anúncios. Marcador, favoritas e aulas ficam guardados só neste aparelho. Depois de aberto uma vez, funciona sem internet.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nc=c=>{const n=c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return n.length===1?n:c.toLowerCase()};
+const norm=s=>s.split('').map(nc).join('');
+const STOP=new Set('a o e de da do das dos os as em um uma que para por com no na nos nas se ao aos sobre como mais'.split(' '));
+const TOPICS=['Reencarnação','Perispírito','Livre-arbítrio','Caridade','Prece','Anjo de guarda','Sono e sonhos','Família','Trabalho','Morte','Suicídio','Felicidade'];
+let D=[],byN=new Map(),mode='N',lastQ='',sortRel=false,withK=true,shown=60;
+{let g='',s=7;const cx=[88,94,100,91,97,94,103,88,100];const cy=[78,76,78,85,85,92,85,92,92];cx.forEach((x,i)=>{g+=`<circle cx="${x}" cy="${cy[i]+4}" r="4.6"/>`});$('#gr').innerHTML=g+'<path d="M95 72 l0 8" stroke="#9fc47e" stroke-width="2"/>'}
+const out=$('#out'),q=$('#q');
+function setMode(m,keep){mode=m;$('#mN').setAttribute('aria-pressed',m==='N');$('#mA').setAttribute('aria-pressed',m==='A');$('#mF').setAttribute('aria-pressed',m==='F');$('#mL').setAttribute('aria-pressed',m==='L');$('#chips').hidden=m!=='A';if(m==='F'||m==='L'){q.placeholder='Digite o número da questão (1 a 1019)';q.inputMode='numeric';q.value='';return}
+  q.placeholder=m==='N'?'Digite o número da questão (1 a 1019)':'Digite um assunto: perdão, reencarnação, prece…';q.inputMode=m==='N'?'numeric':'text';
+  if(!keep){q.value='';m==='A'?showIndex():null;q.focus()}}
+$('#mN').onclick=()=>{setMode('N');if(!location.hash)openNum(1)};
+$('#mA').onclick=()=>setMode('A');
+$('#mF').onclick=()=>showFavs();
+$('#mL').onclick=()=>showAula();
+$('#chips').innerHTML=TOPICS.map(t=>`<button type="button">${esc(t)}</button>`).join('');
+$('#chips').onclick=e=>{if(e.target.tagName==='BUTTON'){q.value=e.target.textContent;search(q.value)}};
+$('#f').onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(mode!=='A'){const m=v.match(/^(\d{1,4})\s*([a-z])?/i);if(m&&!/^\d+\s*[a-z]{2,}/i.test(v))openNum(+m[1]);else if(v){setMode('A',true);search(v)}}else search(v)};
+function blocks(it,hl){return it.b.map(([t,x])=>t==='r'?`<div class="r"><span class="lab">Resposta dos Espíritos</span>“${hl(x)}”</div>`:t==='s'?`<p class="sig">${esc(x)}</p>`:`<p class="k">${hl(x)}</p>`).join('').replace('<p class="k">','<p class="k"><span class="lab">Comentário de Kardec</span>')}
+function crumb(it){return `<p class="crumb">${esc(['','Parte 1','Parte 2','Parte 3','Parte 4'][it.p]||'')} · ${esc(it.cap)}${it.sec?' · '+esc(it.sec):''}</p>`}
+function card(n,hl=esc,res){const its=byN.get(n)||[];if(!its.length)return '';const [m,...subs]=its;
+  return `<article class="item"><div class="num">${n}${res?'':'<small>questão</small>'}</div><div>${res?`<button class="star" data-fav="${n}" aria-pressed="${isFav(n)}" title="${isFav(n)?'Tirar das favoritas':'Favoritar'}"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg></button>`:''}${crumb(m)}<h2 class="qt">${hl(m.q)}</h2>${blocks(m,hl)}${subs.map(s=>`<div class="sq"><h3 class="qt"><span class="tag">${n}${esc(s.l)}</span>${hl(s.q)}</h3>${blocks(s,hl)}</div>`).join('')}</div></article>`}
+function plain(n){const its=byN.get(n)||[];return `O Livro dos Espíritos — questão ${n}\n\n`+its.map(i=>(i.l?n+i.l+') ':'')+i.q+'\n'+i.b.map(([t,x])=>t==='r'?'“'+x+'”':t==='s'?'— '+x:x).join('\n')).join('\n\n')}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const startHash=location.hash;let cur=null,booted=false,userMoved=false,dbRef=null;
+const lsGet=()=>{try{const v=+localStorage.getItem('le-marcador');return v>=1&&v<=1019?v:null}catch(_){return null}};
+const lsSet=v=>{try{v?localStorage.setItem('le-marcador',String(v)):localStorage.removeItem('le-marcador')}catch(_){}};
+let mark=lsGet();
+function refreshMark(){const b=$('#mk'),g=$('#gm'),pg=$('.pager');if(!b||cur===null)return;const on=mark===cur;b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Página marcada':'Marcar página';b.title=on?'Toque de novo para tirar o marcador':'Guardar esta questão para continuar daqui';
+  if(pg)pg.classList.toggle('marked',on);g.hidden=!mark||on;if(mark&&!on)g.textContent=`Ir ao marcador: ${mark}`}
+let favs=(()=>{try{const a=JSON.parse(localStorage.getItem('le-favoritas')||'[]');return Array.isArray(a)?a.filter(x=>x&&x.n>=1&&x.n<=1019):[]}catch(_){return[]}})(),favRef=null,favOrder='rec';
+const isFav=n=>favs.some(f=>f.n===n);
+function storeFavs(){try{localStorage.setItem('le-favoritas',JSON.stringify(favs))}catch(_){}if(favRef)favRef.set({lista:favs,quando:Date.now()}).catch(()=>{});$('#fc').textContent=favs.length||''}
+function toggleFav(n){favs=isFav(n)?favs.filter(f=>f.n!==n):[{n,t:Date.now()},...favs];storeFavs();refreshFav();document.querySelectorAll(`[data-fav="${n}"]`).forEach(b=>{b.setAttribute('aria-pressed',isFav(n));b.title=isFav(n)?'Tirar das favoritas':'Favoritar'})}
+function refreshFav(){const b=$('#fv');if(!b||cur===null)return;const on=isFav(cur);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Favorita':'Favoritar'}
+function showFavs(){setMode('F');history.replaceState(null,'',location.pathname+location.search);
+  const list=[...favs].sort(favOrder==='rec'?(a,b)=>b.t-a.t:(a,b)=>a.n-b.n);
+  out.innerHTML=list.length?`<div class="bar"><span><b style="color:var(--ink)">${list.length}</b> ${list.length===1?'questão favorita':'questões favoritas'}</span><div class="btns"><button class="btn" id="fo">${favOrder==='rec'?'Ordem do livro':'Mais recentes primeiro'}</button><button class="btn" id="fcp">Copiar todas</button></div></div><div class="res">${list.map(f=>card(f.n,esc,1)).join('')}</div>`
+    :`<div class="empty"><p style="margin:0 0 6px;color:var(--ink);font-size:24px;font-weight:600">Nenhuma favorita ainda</p><p style="margin:0">Abra uma questão e toque em “Favoritar”. Ela aparece aqui, guardada na sua conta.</p></div>`;
+  const fo=$('#fo');if(fo)fo.onclick=()=>{favOrder=favOrder==='rec'?'livro':'rec';showFavs()};
+  const fcp=$('#fcp');if(fcp)fcp.onclick=async e=>{try{await navigator.clipboard.writeText(list.map(f=>plain(f.n)).join('\n\n———\n\n'));e.target.textContent='Copiado'}catch(_){e.target.textContent='Não deu para copiar'}setTimeout(()=>e.target.textContent='Copiar todas',1800)};
+  out.querySelectorAll('.res .num').forEach(el=>{el.style.cursor='pointer';el.title='Abrir esta questão';el.onclick=()=>openNum(+el.textContent)});scrollTo(0,0)}
+out.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;const n=+b.dataset.fav;toggleFav(n);if(mode==='F'&&!isFav(n)){const art=b.closest('.item');if(art)art.remove();const s=out.querySelector('.bar b');if(s)s.textContent=favs.length;if(!favs.length)showFavs()}});
+function saveMark(v){mark=v;lsSet(v);refreshMark();if(dbRef)dbRef.set({n:v||0,quando:Date.now()}).catch(()=>{})}
+async function initDb(){try{const c=window.claude;if(!c||!c.use)return;const [user,db]=await Promise.all([c.use('user'),c.use('db')]);if(!user||!db)return;const id=await user.id();if(!id)return;
+  aulasRef=db.collection('data/users/'+id).doc('aulas');
+  aulasRef.get().then(as=>{const ad=as.data&&as.data();const remote=ad&&Array.isArray(ad.lista)?ad.lista.filter(a=>a&&a.id&&Array.isArray(a.momentos)):[];const m=new Map();[...remote,...aulas].forEach(a=>{if(!m.has(a.id))m.set(a.id,a)});const merged=[...m.values()].sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,30);
+    const changed=merged.length!==remote.length;aulas=merged;if(changed)storeAulas();else{try{localStorage.setItem('le-aulas',JSON.stringify(aulas))}catch(_){}}renderSaved()}).catch(()=>{});
+  favRef=db.collection('data/users/'+id).doc('favoritas');
+  favRef.get().then(fs=>{const fd=fs.data&&fs.data();const remote=fd&&Array.isArray(fd.lista)?fd.lista.filter(x=>x&&x.n>=1&&x.n<=1019):[];const m=new Map();[...remote,...favs].forEach(f=>{if(!m.has(f.n))m.set(f.n,f)});const merged=[...m.values()];
+    const changed=merged.length!==remote.length;favs=merged;if(changed)storeFavs();else{try{localStorage.setItem('le-favoritas',JSON.stringify(favs))}catch(_){}$('#fc').textContent=favs.length||''}refreshFav();if(mode==='F')showFavs();else out.querySelectorAll('[data-fav]').forEach(b=>b.setAttribute('aria-pressed',isFav(+b.dataset.fav)))}).catch(()=>{});
+  dbRef=db.collection('data/users/'+id).doc('marcador');const s=await dbRef.get();const d=s.data&&s.data();const v=d&&typeof d.n==='number'?d.n:null;
+  if(v===null){if(mark)dbRef.set({n:mark,quando:Date.now()}).catch(()=>{});return}
+  const was=mark;mark=v>=1&&v<=1019?v:null;lsSet(mark);if(mark&&mark!==was&&!userMoved&&!startHash)openNum(mark);else refreshMark()}catch(_){}}
+let busy=false;
+function turn(n,dir){if(busy||!byN.has(n+dir))return;const pg=$('.page');if(!pg){openNum(n+dir,dir);return}busy=true;const W=pg.offsetWidth;
+  const a=pg.animate([{transform:getComputedStyle(pg).transform==='none'?'none':getComputedStyle(pg).transform,opacity:getComputedStyle(pg).opacity},{transform:`translateX(${-dir*W}px) rotate(${-dir*4}deg)`,opacity:0}],{duration:RM?0:200,easing:'ease-in',fill:'forwards'});
+  a.onfinish=()=>{busy=false;openNum(n+dir,dir)}}
+function openNum(n,dir){if(!byN.has(n)){out.innerHTML=`<p class="empty">Não encontrei a questão ${esc(n)}. O livro vai da 1 à 1019.</p>`;return}
+  setMode('N',true);q.value=n;history.replaceState(null,'','#q'+n);
+  out.innerHTML=`<div class="bar"><span>${esc(byN.get(n)[0].parte)}</span><div class="btns"><button class="btn" id="pv"${n<=1?' disabled':''}>← ${n-1||''}</button><button class="btn" id="nx"${n>=1019?' disabled':''}>${n+1} →</button><button class="btn mk" id="mk" aria-pressed="false"><svg viewBox="0 0 12 17"><path d="M1 1h10v15l-5-4-5 4z"/></svg><span>Marcar página</span></button><button class="btn fv" id="fv" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg><span>Favoritar</span></button><button class="btn gm" id="gm" hidden></button><button class="btn" id="rd">Aleatória</button><button class="btn" id="cp">Copiar texto</button></div></div><p class="hint">Arraste para os lados para virar a página.</p><div class="pager">${n>1?`<div class="peek pl">${n-1}<small>anterior</small></div>`:''}${n<1019?`<div class="peek pr">${n+1}<small>próxima</small></div>`:''}<div class="page">${card(n)}</div></div><p class="note">Texto da tradução de Guillon Ribeiro, que é de domínio público. No celular, arraste para os lados; no computador, use as setas do teclado.</p>`;
+  if(booted)userMoved=true;cur=n;
+  $('#pv').onclick=()=>turn(n,-1);$('#nx').onclick=()=>turn(n,1);$('#rd').onclick=()=>openNum(1+Math.floor(Math.random()*1019));
+  $('#mk').onclick=()=>saveMark(mark===n?null:n);$('#gm').onclick=()=>{if(mark)openNum(mark,mark>n?1:-1)};refreshMark();$('#fv').onclick=()=>toggleFav(n);refreshFav();
+  $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(plain(n));e.target.textContent='Copiado'}catch(_){e.target.textContent='Não deu para copiar'}setTimeout(()=>e.target.textContent='Copiar texto',1800)};
+  const pg=$('.page'),pager=$('.pager'),pl=$('.pl'),pr=$('.pr');
+  if(dir){const top=out.getBoundingClientRect().top+scrollY-12;if(scrollY>top)scrollTo(0,top);if(!RM)pg.animate([{transform:`translateX(${dir*32}%)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}else scrollTo(0,0);
+  let x0=null,y0=0,t0=0,dx=0,lock=null;
+  const reset=()=>{x0=null;lock=null};
+  pager.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||busy)return;x0=e.clientX;y0=e.clientY;t0=performance.now();dx=0;lock=null});
+  pager.addEventListener('pointermove',e=>{if(x0===null)return;const ax=e.clientX-x0,ay=e.clientY-y0;
+    if(!lock&&(Math.abs(ax)>10||Math.abs(ay)>10)){lock=Math.abs(ax)>Math.abs(ay)*1.2?'x':'y';if(lock==='x')try{pager.setPointerCapture(e.pointerId)}catch(_){}}
+    if(lock!=='x')return;dx=ax;if((n<=1&&dx>0)||(n>=1019&&dx<0))dx*=.25;const W=pg.offsetWidth;
+    pg.style.transform=`translateX(${dx}px) rotate(${dx/W*4}deg)`;pg.style.opacity=1-Math.min(Math.abs(dx)/W,1)*.5;
+    if(pl)pl.style.opacity=dx>0?Math.min(dx/(W*.3),1):0;if(pr)pr.style.opacity=dx<0?Math.min(-dx/(W*.3),1):0});
+  const end=()=>{if(x0===null)return;if(lock!=='x'){reset();return}const W=pg.offsetWidth,v=dx/(performance.now()-t0),d=dx<0?1:-1;
+    if((Math.abs(dx)>W*.22||(Math.abs(v)>.45&&Math.abs(dx)>50))&&byN.has(n+d))turn(n,d);
+    else{const from=pg.style.transform;pg.style.transform='';pg.style.opacity='';if(pl)pl.style.opacity=0;if(pr)pr.style.opacity=0;if(!RM&&from)pg.animate([{transform:from},{transform:'none'}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}
+    reset()};
+  pager.addEventListener('pointerup',end);pager.addEventListener('pointercancel',end)}
+function vars(t){if(t.length>4&&t.endsWith('s')&&!t.endsWith('oes'))t=t.slice(0,-1);const v=[t];let m;if(m=t.match(/^(.{5,})c(ao|oes)$/))v.push(m[1]);else if(m=t.match(/^(.{3,})(ao|oes)$/))v.push(m[1]+'o');if(m=t.match(/^(.{4,})[aei]r$/))v.push(m[1]);return v}
+function terms(v){return norm(v).replace(/[^a-z0-9\s-]/g,' ').split(/\s+/).filter(t=>t&&!STOP.has(t)).map(vars)}
+function mkHl(ts){return s=>{const n=norm(s);const marks=new Array(s.length).fill(0);ts.flat().forEach(t=>{let i=n.indexOf(t);while(i>-1){for(let j=i;j<i+t.length;j++)marks[j]=1;i=n.indexOf(t,i+t.length)}});let o='',on=0;for(let i=0;i<s.length;i++){if(marks[i]&&!on){o+='<mark>';on=1}if(!marks[i]&&on){o+='</mark>';on=0}o+=esc(s[i])}return o+(on?'</mark>':'')}}
+function search(v){v=(v||'').trim();if(!v){showIndex();return}if(v!==lastQ)shown=60;lastQ=v;const ts=terms(v);if(!ts.length){showIndex();return}
+  const hits=new Map();
+  D.forEach(it=>{let sc=0,ok=true;for(const vs of ts){let s=0;const has=f=>vs.some(t=>f.includes(t));if(has(it._t))s+=6;if(has(it._q))s+=4;if(has(it._r))s+=2;if(withK&&has(it._k))s+=1;if(!s){ok=false;break}sc+=s}
+    if(ok){const h=hits.get(it.n)||0;hits.set(it.n,h+sc)}});
+  let ns=[...hits.keys()];if(sortRel)ns.sort((a,b)=>hits.get(b)-hits.get(a)||a-b);else ns.sort((a,b)=>a-b);
+  const hl=mkHl(ts);let html=`<div class="bar"><span><b style="color:var(--ink)">${ns.length}</b> ${ns.length===1?'questão fala':'questões falam'} sobre “${esc(v)}”${ns.length?': '+esc(ns.slice(0,40).join(', '))+(ns.length>40?'…':''):''}</span><div class="opts ui"><label><input type="checkbox" id="wk"${withK?' checked':''}> Incluir comentários de Kardec</label><button class="btn" id="so">${sortRel?'Ordenar pela ordem do livro':'Mais relevantes primeiro'}</button></div></div><div class="res">`;
+  if(!ns.length)html+=`<p class="empty">Nada encontrado. Tente uma palavra mais simples, como “perdão” em vez de “perdoar os outros”.</p>`;
+  let cap='';ns.slice(0,shown).forEach(n=>{const c=byN.get(n)[0].cap;if(!sortRel&&c!==cap){cap=c;html+=`<h2 class="grp">${esc(c)}</h2>`}html+=card(n,hl,1)});
+  html+='</div>'+(ns.length>shown?`<p><button class="btn" id="more">Mostrar mais ${Math.min(60,ns.length-shown)} de ${ns.length-shown} restantes</button></p>`:'');
+  out.innerHTML=html;history.replaceState(null,'',location.pathname+location.search);
+  out.querySelectorAll('.res .num').forEach(el=>{el.style.cursor='pointer';el.title='Abrir só esta questão';el.onclick=()=>openNum(+el.textContent)});
+  $('#wk').onchange=e=>{withK=e.target.checked;search(lastQ)};$('#so').onclick=()=>{sortRel=!sortRel;search(lastQ)};
+  const mo=$('#more');if(mo)mo.onclick=()=>{shown+=60;const y=scrollY;search(lastQ);scrollTo(0,y)}}
+function showIndex(){const caps=[];D.forEach(it=>{let c=caps[caps.length-1];if(!c||c.t!==it.cap){c={t:it.cap,s:[]};caps.push(c)}const k=it.sec||it.cap;let s=c.s[c.s.length-1];if(!s||s.t!==k)c.s.push({t:k,a:it.n,b:it.n});else s.b=it.n});
+  out.innerHTML=`<div class="bar"><span>Escolha um assunto acima, digite o seu, ou abra um tema do próprio índice do livro.</span></div><div class="idx">${caps.map(c=>`<section><h3>${esc(c.t)}</h3>${c.s.map(s=>`<a href="#" data-t="${esc(s.t)}">${esc(s.t)}<span>${s.a===s.b?s.a:s.a+'–'+s.b}</span></a>`).join('')}</section>`).join('')}</div>`;
+  out.querySelectorAll('.idx a').forEach(a=>a.onclick=e=>{e.preventDefault();q.value=a.dataset.t;showSec(a.dataset.t)})}
+function showSec(t){const ns=[...new Set(D.filter(i=>(i.sec||i.cap)===t).map(i=>i.n))];out.innerHTML=`<div class="bar"><span><b style="color:var(--ink)">${ns.length}</b> questões em “${esc(t)}”: ${ns[0]} a ${ns[ns.length-1]}</span><button class="btn" id="bk">← Voltar ao índice</button></div><div class="res">${ns.map(n=>card(n,esc,1)).join('')}</div>`;$('#bk').onclick=showIndex;out.querySelectorAll('.res .num').forEach(el=>{el.style.cursor='pointer';el.onclick=()=>openNum(+el.textContent)});scrollTo(0,0)}
+addEventListener('keydown',e=>{if(mode!=='N'||document.activeElement===q)return;const n=+q.value;if(e.key==='ArrowRight'&&n<1019)turn(n,1);if(e.key==='ArrowLeft'&&n>1)turn(n,-1)});
+function route(){if(location.hash==='#aula'){showAula();return}const m=location.hash.match(/^#q(\d+)$/);if(m)openNum(+m[1])}
+/* ---------- Aula ---------- */
+const PUB=['Qualquer público','Crianças de 4 a 7 anos','Crianças de 8 a 12 anos','Jovens','Adultos'];
+const STOP2=new Set('para pelo pela pelos pelas como mais quando onde isso esse essa este esta estes estas esses essas aquele aquela muito muita sobre depois antes entre tambem porque ainda seus suas pode podem fazer cada todo toda todos todas qual quais tema aula vamos ser sera sao esta estao tem temos nossa nosso nossas nossos voce voces eles elas dele dela fala falar falamos atividade crianca criancas perguntar historia abertura fechamento conversa momento depois agora entao assim tudo nada outro outra outros outras alguns algumas mesmo mesma seja ter tinha foram feito'.split(' '));
+let aula=null,aulas=(()=>{try{const a=JSON.parse(localStorage.getItem('le-aulas')||'[]');return Array.isArray(a)?a:[]}catch(_){return[]}})(),aulasRef=null,ctl=null,sampleFn,draft={r:'',p:PUB[0],k:'8'};
+const st=t=>{const e=$('#st');if(e)e.textContent=t};
+function storeAulas(){try{localStorage.setItem('le-aulas',JSON.stringify(aulas))}catch(_){}if(aulasRef)aulasRef.set({lista:aulas,quando:Date.now()}).catch(()=>{})}
+async function getSample(){if(sampleFn!==undefined)return sampleFn;try{sampleFn=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(_){sampleFn=null}return sampleFn}
+const ans=n=>{const it=byN.get(n)[0];const r=it.b.find(b=>b[0]==='r')||it.b[0];return r?r[1]:''};
+function scoreTerms(tl){const sc=new Map();for(const it of D){let s=0;for(const {vs,w} of tl){const has=f=>vs.some(t=>f.includes(t));let x=0;if(has(it._t))x+=1.5;if(has(it._q))x+=2;if(has(it._r))x+=1;s+=x*w}if(s>0)sc.set(it.n,(sc.get(it.n)||0)+s)}return [...sc.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+function candidatos(r,lim){const tf=new Map();norm(r).replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>=4&&!STOP2.has(w)&&!STOP.has(w)).forEach(w=>tf.set(w,(tf.get(w)||0)+1));const N=D.length;
+  const tl=[...tf.entries()].map(([w,c])=>{const vs=vars(w);let df=0;for(const it of D)if(vs.some(t=>it._q.includes(t)||it._r.includes(t)))df++;return {vs,df,w:df?Math.min(c,3)*Math.log(N/df):0}}).filter(x=>x.w>0&&x.df<N*.25).sort((a,b)=>b.w-a.w).slice(0,40);
+  return scoreTerms(tl).slice(0,lim)}
+const buscarTool={name:'buscar',description:'Busca questões d’O Livro dos Espíritos por palavras-chave em português. Retorna até 12 questões com número, pergunta e começo da resposta. Use quando as candidatas não cobrirem algum ponto do roteiro.',inputSchema:{type:'object',properties:{termos:{type:'string',description:'1 a 4 palavras, por exemplo "perdão inimigos"'}},required:['termos']},
+  execute:i=>{const t=String(i.termos||'').slice(0,80);st('Procurando no livro: '+t+'…');return scoreTerms(terms(t).map(vs=>({vs,w:1}))).slice(0,12).map(n=>({n,pergunta:byN.get(n)[0].q,resposta:ans(n).slice(0,240)}))}};
+function validar(res){const used=new Set();const o={titulo:String(res&&res.titulo||'Aula').slice(0,120),dica:String(res&&res.dica||'').slice(0,400),momentos:[]};
+  for(const m of (res&&Array.isArray(res.momentos)?res.momentos:[])){const qs=[];for(const x of (Array.isArray(m&&m.questoes)?m.questoes:[])){const n=parseInt(x&&x.n,10);if(byN.has(n)&&!used.has(n)){used.add(n);qs.push({n,porque:String(x.porque||'').slice(0,320)})}}if(qs.length)o.momentos.push({nome:String(m.nome||'Momento').slice(0,80),questoes:qs})}return o}
+function showAula(){setMode('L');history.replaceState(null,'','#aula');
+  out.innerHTML=`<div class="aula-f"><div><h2 class="qt" style="margin-bottom:4px">Montar uma aula</h2><p class="status" style="margin-top:0">Cole o roteiro da aula. O app procura no livro as questões ligadas às palavras do roteiro e junta tudo para você revisar, tirar o que não servir e salvar.</p><textarea id="rt" placeholder="Ex.: Tema: o perdão. Abertura com a história do filho pródigo. Depois, conversa sobre por que é difícil perdoar. Fechamento com uma prece.">${esc(draft.r)}</textarea></div>
+  <div class="side"><label>Quantas questões, mais ou menos<select id="qn">${['5','8','12'].map(k=>`<option${k===draft.k?' selected':''}>${k}</option>`).join('')}</select></label><button class="cta" id="go"${ctl?' disabled':''}>Buscar questões</button><p class="status" id="st" aria-live="polite"></p><button class="btn" id="stop"${ctl?'':' hidden'}>Parar</button></div></div><div id="ar"></div><div id="sv"></div>`;
+  const rt=$('#rt');rt.oninput=()=>{draft.r=rt.value};$('#qn').onchange=e=>draft.k=e.target.value;
+  $('#go').onclick=montar;$('#stop').onclick=()=>{if(ctl)ctl.abort()};renderAula();renderSaved();scrollTo(0,0)}
+async function montar(){const r=draft.r.trim();if(r.length<20){st('Escreva um pouco mais do roteiro para eu ter o que analisar.');return}if(ctl)return;
+  const k=+draft.k,cands=candidatos(r,60);ctl=new AbortController();const my=ctl;const g=$('#go');if(g)g.disabled=true;const sp=$('#stop');if(sp)sp.hidden=false;st('Procurando no livro…');
+  const done=()=>{ctl=null;const g=$('#go');if(g)g.disabled=false;const sp=$('#stop');if(sp)sp.hidden=true};
+  const fb=msg=>{aula={titulo:(r.split('\n')[0].replace(/^\s*tema\s*:\s*/i,'').split(/[.!?]/)[0].trim().slice(0,70))||'Aula',dica:'',aviso:msg,roteiro:r,publico:draft.p,momentos:[{nome:'Questões ligadas ao roteiro',questoes:cands.slice(0,k).sort((a,b)=>a-b).map(n=>({n,porque:''}))}]}};
+  const sm=await getSample();
+  if(!sm){fb('');done();st('');if(mode==='L')renderAula();return}
+  const lim=await sm.limits().catch(()=>null);const tools=!!(lim&&lim.tools);const kids=/Crianças/.test(draft.p);
+  const prompt=`Você está ajudando um evangelizador espírita a preparar uma aula com O Livro dos Espíritos (Allan Kardec, tradução de Guillon Ribeiro).
+
+Roteiro da aula:
+"""
+${r.slice(0,12000)}
+"""
+
+Público: ${draft.p===PUB[0]?'não informado':draft.p}.
+
+Escolha cerca de ${k} questões do livro que melhor sustentam este roteiro, na ordem em que seriam usadas. Prefira respostas claras e marcantes, boas para ler em voz alta.${kids?' O público é infantil: prefira respostas curtas e concretas e, no "porque", sugira como explicar com palavras simples ou uma pergunta para fazer às crianças.':''}
+Agrupe as questões nos momentos da aula. Use os momentos que o próprio roteiro tiver (abertura, história, conversa, atividade, fechamento etc.); se não tiver, crie de 2 a 4 momentos com nomes curtos.
+Para cada questão, escreva em "porque" uma frase prática de até 25 palavras dizendo como usá-la naquele momento.
+Use apenas números de questões que aparecem nas candidatas abaixo${tools?' ou nos resultados da ferramenta buscar (use-a se algum ponto do roteiro não estiver coberto pelas candidatas)':''}. Nunca invente texto do livro.
+
+Candidatas (número | pergunta | começo da resposta):
+${cands.map(n=>`${n} | ${byN.get(n)[0].q} | ${ans(n).replace(/\s+/g,' ').slice(0,260)}`).join('\n')}
+
+Responda apenas com JSON neste formato:
+{"titulo":"título curto da aula","momentos":[{"nome":"Abertura","questoes":[{"n":886,"porque":"..."}]}],"dica":"uma dica curta para conduzir a aula"}`;
+  try{const res=await sm.json(prompt,{signal:my.signal,effort:'medium',...(tools?{tools:[buscarTool]}:{cache:false}),onText:()=>st('Organizando a aula…')});
+    const v=validar(res);if(!v.momentos.length)throw {code:'empty_completion'};aula={...v,roteiro:r,publico:draft.p};st('')}
+  catch(e){const c=e&&e.code;
+    if(c==='cancelled')st('Parado. Pode tentar de novo quando quiser.');
+    else if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){fb('Montei pela busca de palavras do roteiro, porque o Claude não foi liberado nesta página. As questões vêm sem a dica de uso.');st('')}
+    else st(c==='rate_limited'?'Muitos pedidos seguidos. Espere um pouco e tente de novo.':c==='prompt_too_large'?'O roteiro ficou longo demais. Tente mandar um resumo.':c==='refused'?'Não deu para montar com esse roteiro. Tente reescrever de outro jeito.':'Não consegui montar desta vez. Tente de novo.')}
+  done();if(mode==='L'){renderAula();const ar=$('#ar');if(ar&&aula&&ar.firstChild)ar.scrollIntoView({behavior:RM?'auto':'smooth'})}}
+function aulaTexto(a){return `${a.titulo}\n\n`+(a.dica?`Dica: ${a.dica}\n\n`:'')+a.momentos.map(m=>`== ${m.nome} ==\n\n`+m.questoes.map(x=>plain(x.n)+(x.porque?`\n\nComo usar: ${x.porque}`:'')).join('\n\n———\n\n')).join('\n\n')}
+function syncSaved(){if(aula&&aula.id){aulas=aulas.map(a=>a.id===aula.id?aula:a);storeAulas();renderSaved()}}
+function renderAula(){const ar=$('#ar');if(!ar)return;if(!aula){ar.innerHTML='';return}const tot=aula.momentos.reduce((s,m)=>s+m.questoes.length,0);
+  ar.innerHTML=`<div class="bar" style="margin-top:36px;border-top:2px solid var(--wine2);padding-top:14px"><span><b style="color:var(--ink);font:600 24px 'EB Garamond',Georgia,serif">${esc(aula.titulo)}</b><br>${tot} ${tot===1?'questão':'questões'} em ${aula.momentos.length} ${aula.momentos.length===1?'momento':'momentos'}</span><div class="btns"><button class="btn" id="acp">Copiar aula</button><button class="btn" id="afv">Favoritar todas</button><button class="btn" id="asv">${aula.id?'Salva':'Salvar aula'}</button></div></div>${aula.aviso?`<p class="status">${esc(aula.aviso)}</p>`:''}${aula.dica?`<p class="why"><b>Dica para conduzir:</b> ${esc(aula.dica)}</p>`:''}`
+   +aula.momentos.map((m,mi)=>`<h2 class="mom">${esc(m.nome)}</h2>${m.questoes.map((x,qi)=>`<div class="lsn res">${x.porque?`<p class="why"><b>Como usar:</b> ${esc(x.porque)}</p>`:''}${card(x.n,esc,1)}<button class="rm" data-rm="${mi}-${qi}">Tirar da aula</button></div>`).join('')}`).join('');
+  ar.querySelectorAll('.res .num').forEach(el=>{el.style.cursor='pointer';el.title='Abrir esta questão';el.onclick=()=>openNum(+el.textContent)});
+  ar.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [mi,qi]=b.dataset.rm.split('-').map(Number);aula.momentos[mi].questoes.splice(qi,1);aula.momentos=aula.momentos.filter(m=>m.questoes.length);syncSaved();renderAula()});
+  $('#acp').onclick=async e=>{try{await navigator.clipboard.writeText(aulaTexto(aula));e.target.textContent='Copiada'}catch(_){e.target.textContent='Não deu para copiar'}setTimeout(()=>e.target.textContent='Copiar aula',1800)};
+  $('#afv').onclick=e=>{aula.momentos.forEach(m=>m.questoes.forEach(x=>{if(!isFav(x.n))toggleFav(x.n)}));e.target.textContent='Favoritadas'};
+  $('#asv').onclick=()=>{if(aula.id)return;aula.id=Date.now().toString(36);aula.t=Date.now();aulas=[aula,...aulas].slice(0,30);storeAulas();renderAula();renderSaved()}}
+function renderSaved(){const sv=$('#sv');if(!sv)return;if(!aulas.length){sv.innerHTML='';return}
+  sv.innerHTML=`<h2 class="grp" style="margin-top:48px">Aulas salvas</h2>`+aulas.map(a=>`<div class="svrow"><div><b>${esc(a.titulo)}</b><span>${esc(new Date(a.t).toLocaleDateString('pt-BR'))} · ${a.momentos.reduce((s,m)=>s+m.questoes.length,0)} questões</span></div><div class="btns"><button class="btn" data-op="${esc(a.id)}">Abrir</button><button class="btn" data-del="${esc(a.id)}">Apagar</button></div></div>`).join('');
+  sv.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{const a=aulas.find(x=>x.id===b.dataset.op);if(!a)return;aula=a;draft.r=a.roteiro||'';draft.p=a.publico||PUB[0];showAula();const ar=$('#ar');if(ar)ar.scrollIntoView()});
+  sv.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Confirmar';setTimeout(()=>{b.dataset.ok='';b.textContent='Apagar'},3000);return}aulas=aulas.filter(x=>x.id!==b.dataset.del);if(aula&&aula.id===b.dataset.del)aula={...aula,id:undefined};storeAulas();renderSaved();renderAula()})}
+addEventListener('hashchange',route);
+fetch('livro.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;d.forEach(it=>{it._t=norm(it.sec+' '+it.cap);it._q=norm(it.q);it._r=norm(it.b.filter(b=>b[0]==='r').map(b=>b[1]).join(' '));it._k=norm(it.b.filter(b=>b[0]==='k').map(b=>b[1]).join(' '));if(!byN.has(it.n))byN.set(it.n,[]);byN.get(it.n).push(it)});
+  $('#fc').textContent=favs.length||'';if(location.hash)route();else openNum(mark||1);booted=true}).catch(()=>{out.innerHTML='<p class="empty">Não consegui abrir o texto do livro. Recarregue a página para tentar de novo.</p>'});
+}
+{let dp=null;const ib=document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.hidden=false});
+ib.onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(_){}dp=null;ib.hidden=true};
+addEventListener('appinstalled',()=>{ib.hidden=true});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
