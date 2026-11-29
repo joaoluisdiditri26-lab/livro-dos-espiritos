@@ -7,7 +7,7 @@ import admin from 'firebase-admin';
 import webpush from 'web-push';
 
 const conta = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || 'null');
-if (!conta) { console.log('::error::Falta o segredo FIREBASE_SERVICE_ACCOUNT no repositório.'); process.exit(1); }
+if (!conta) { console.log('::notice::Lembretes ainda desligados: falta o segredo FIREBASE_SERVICE_ACCOUNT no repositório.'); process.exit(0); }
 admin.initializeApp({credential: admin.credential.cert(conta)});
 const db = admin.firestore();
 

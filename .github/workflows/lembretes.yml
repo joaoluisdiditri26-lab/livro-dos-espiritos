@@ -24,16 +24,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Ver se o segredo existe
+        id: seg
+        env:
+          S: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -n "$S" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::notice::Lembretes ainda desligados - falta o segredo FIREBASE_SERVICE_ACCOUNT."; fi
       - uses: actions/checkout@v4
+        if: steps.seg.outputs.ok == '1'
         with:
           sparse-checkout: .github/lembretes
       - uses: actions/setup-node@v4
+        if: steps.seg.outputs.ok == '1'
         with:
           node-version: 20
       - name: Instalar
+        if: steps.seg.outputs.ok == '1'
         working-directory: .github/lembretes
         run: npm install --no-audit --no-fund --loglevel=error
       - name: Enviar lembretes
+        if: steps.seg.outputs.ok == '1'
         working-directory: .github/lembretes
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
