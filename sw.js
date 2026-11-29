@@ -1,23 +1,35 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'cepa-v6';
+const VERSAO = 'cepa-v7';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
   './', './index.html', './app.js', './manifest.webmanifest', './conta.js', './firebase-config.js', './privacidade.html',
   './fontes/literata.woff', './fontes/literata-italico.woff', './fontes/inter.woff',
-  './livros/le.json', './livros/lm.json', './livros/ese.json', './livros/ci.json', './livros/gen.json',
   './icones/logo-192.png', './icones/logo-512.png', './icones/logo-maskable-512.png',
   './icones/logo-apple-180.png', './icones/logo-favicon-48.png', './icones/logo-header-240.png'
 ];
 
+// Os livros (uns 4 MB) são guardados em seguida, sem segurar a instalação: assim o app fica pronto na hora
+// (o que também deixa as notificações funcionarem logo) e os livros chegam logo depois.
+const LIVROS = ['./livros/le.json', './livros/lm.json', './livros/ese.json', './livros/ci.json', './livros/gen.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
 });
+const guardarLivros = () => caches.open(VERSAO).then(c => Promise.all(LIVROS.map(u => c.match(u).then(h => h || c.add(u).catch(() => {})))));
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(
-    ks.filter(k => k !== VERSAO && k !== FONTES).map(k => caches.delete(k))
-  )).then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const novo = await caches.open(VERSAO);
+    for (const k of await caches.keys()) {
+      if (k === VERSAO || k === FONTES) continue;
+      // os livros já baixados passam para a versão nova (continuam funcionando sem internet)
+      const velho = await caches.open(k);
+      for (const u of LIVROS) { const h = await velho.match(u); if (h && !(await novo.match(u))) await novo.put(u, h); }
+      await caches.delete(k);
+    }
+    await self.clients.claim();
+    guardarLivros();
+  })());
 });
 
 self.addEventListener('fetch', e => {

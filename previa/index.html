@@ -470,7 +470,7 @@ html.volta::view-transition-new(root){animation-name:vtEntraV}
 <div class="pv"><button type="button" id="pvb">Prévia ▾</button>
   <div class="m" id="pvm" hidden>
     <p>Esta é só uma prévia. O login é simulado e nada é salvo de verdade.</p>
-    <p><b>Versão de 29/11, 20h55</b> · botão “Adicionar lembrete”</p>
+    <p><b>Versão de 29/11, 21h00</b> · lembrete sem travar</p>
     <button data-pv="novo">Ver de novo como quem acabou de instalar</button>
     <button data-pv="volta">Ver como quem já usa (abertura do dia a dia)</button>
 
@@ -1862,25 +1862,37 @@ function suportePush() {
 }
 const b64url = s => { const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
 async function idDoAparelho(endpoint) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint)); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''); }
-async function registroSW() { await navigator.serviceWorker.register('../sw.js', {scope: '../'}); return navigator.serviceWorker.ready; }
-async function ativarLembrete(hora, minuto) {
+// cada etapa tem um prazo: se algo travar no celular, a pessoa vê o motivo em vez de ficar carregando
+const prazo = (pr, ms, cod) => Promise.race([pr, new Promise((_, nao) => setTimeout(() => nao(new Error(cod)), ms))]);
+async function registroSW() {
+  const reg = await navigator.serviceWorker.register('../sw.js', {scope: '../'});
+  if (reg.active) return reg;
+  return prazo(navigator.serviceWorker.ready, 45000, 'sw');
+}
+async function ativarLembrete(hora, minuto, etapa = () => {}) {
   const sup = suportePush(); if (sup !== 'ok') throw new Error(sup);
-  const perm = await Notification.requestPermission(); if (perm !== 'granted') throw new Error('negado');
+  etapa('Pedindo permissão…');
+  const perm = Notification.permission === 'granted' ? 'granted' : await prazo(Notification.requestPermission(), 60000, 'permissao');
+  if (perm !== 'granted') throw new Error('negado');
+  etapa('Preparando o celular…');
   const reg = await registroSW();
-  const r = await fetch(FS + 'publico/vapid?key=' + FB.chave).catch(() => null);
-  if (!r || !r.ok) throw new Error(r ? 'servidor' : 'rede');
+  etapa('Conectando…');
+  const r = await prazo(fetch(FS + 'publico/vapid?key=' + FB.chave), 20000, 'rede').catch(e => { throw new Error(e.message === 'rede' ? 'rede' : 'rede'); });
+  if (!r.ok) throw new Error('servidor');
   const chave = (await r.json()).fields.chave.stringValue;
-  let sub = await reg.pushManager.getSubscription();
-  const nova = () => reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64url(chave)});
-  try { sub = sub || await nova(); } catch (_) { if (sub) await sub.unsubscribe(); sub = await nova(); }
+  etapa('Ativando as notificações…');
+  let sub = await prazo(reg.pushManager.getSubscription(), 15000, 'push');
+  const nova = () => prazo(reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64url(chave)}), 30000, 'push');
+  try { sub = sub || await nova(); } catch (e) { if (e.message === 'push' && !sub) throw e; if (sub) await sub.unsubscribe().catch(() => {}); sub = await nova(); }
+  etapa('Salvando o horário…');
   const j = sub.toJSON(), id = await idDoAparelho(j.endpoint);
   const fields = {
     sub: {mapValue: {fields: {endpoint: {stringValue: j.endpoint}, keys: {mapValue: {fields: {p256dh: {stringValue: j.keys.p256dh}, auth: {stringValue: j.keys.auth}}}}}}},
     hora: {integerValue: String(hora)}, minuto: {integerValue: String(minuto)}, fuso: {stringValue: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo'},
     abrir: {stringValue: './previa/'}, atualizado: {timestampValue: new Date().toISOString()}
   };
-  const w = await fetch(FS + 'lembretes/' + id + '?key=' + FB.chave, {method: 'PATCH', headers: {'content-type': 'application/json'}, body: JSON.stringify({fields})}).catch(() => null);
-  if (!w || !w.ok) throw new Error(w ? 'servidor' : 'rede');
+  const w = await prazo(fetch(FS + 'lembretes/' + id + '?key=' + FB.chave, {method: 'PATCH', headers: {'content-type': 'application/json'}, body: JSON.stringify({fields})}), 20000, 'rede').catch(() => { throw new Error('rede'); });
+  if (!w.ok) { const e = new Error('servidor'); e.cod = w.status; throw e; }
   lembrete = {hora, minuto, id}; gravaLembrete();
 }
 async function desativarLembrete() {
@@ -1894,7 +1906,10 @@ const ERRO_LEMBRETE = {
   nao: 'Este navegador não aceita notificações. Abra a Cepa pelo Chrome e tente de novo.',
   negado: 'As notificações estão bloqueadas para a Cepa. Toque no cadeado ao lado do endereço (ou em Configurações do site), libere as Notificações e tente de novo.',
   servidor: 'Os lembretes ainda estão sendo preparados. Tente de novo mais tarde.',
-  rede: 'Sem internet agora. Conecte e tente de novo.'
+  rede: 'Sem internet agora (ou a conexão está lenta). Conecte e tente de novo.',
+  sw: 'O app ainda está se preparando neste celular. Espere um minutinho com a internet ligada e tente de novo.',
+  permissao: 'O celular não respondeu ao pedido de permissão. Feche este aviso, abra de novo e toque em Permitir.',
+  push: 'Este navegador não conseguiu ativar as notificações. Tente pelo Google Chrome, com a internet ligada.'
 };
 const dois = n => String(n).padStart(2, '0');
 const nomeHora = (h, m = 0) => `${dois(h)}:${dois(m || 0)}`;
@@ -1941,8 +1956,8 @@ function abrirLembrete() {
     const at = $('[data-a=ativar]', bx);
     if (at) at.onclick = async () => {
       at.disabled = true; at.innerHTML = '<span class="spin"></span>Ativando…'; msg.textContent = ''; msg.classList.remove('erro');
-      try { await ativarLembrete(hora, minuto); pintarSino(); botoes(); msg.textContent = `Pronto! Todo dia às ${nomeHora(hora, minuto)} você recebe o lembrete.`; }
-      catch (e) { botoes(); msg.textContent = ERRO_LEMBRETE[e.message] || 'Não deu certo agora. Tente de novo.'; msg.classList.add('erro'); }
+      try { await ativarLembrete(hora, minuto, t => { at.innerHTML = `<span class="spin"></span>${t}`; }); pintarSino(); botoes(); msg.textContent = `Pronto! Todo dia às ${nomeHora(hora, minuto)} você recebe o lembrete.`; }
+      catch (e) { botoes(); msg.textContent = (ERRO_LEMBRETE[e.message] || 'Não deu certo agora. Tente de novo.') + ` (código: ${e.message}${e.cod ? ' ' + e.cod : ''})`; msg.classList.add('erro'); }
     };
     const de = $('[data-a=desligar]', bx); if (de) de.onclick = async () => { await desativarLembrete(); pintarSino(); botoes(); msg.classList.remove('erro'); msg.textContent = 'Lembrete desativado. Pode ativar de novo quando quiser.'; };
   };
