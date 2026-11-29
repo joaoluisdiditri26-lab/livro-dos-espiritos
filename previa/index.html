@@ -77,6 +77,47 @@ a{color:inherit}
 .av.gal svg{width:26px;height:26px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.8}
 .rot{font:600 14px Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 8px}
 
+
+/* ---------- estante de madeira ---------- */
+.armario{--w:clamp(50px,13.2vw,74px);margin-inline:calc(-1*max(5vw,18px,env(safe-area-inset-left,0px)));padding:16px max(5vw,18px) 12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.12)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.09' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.08 0 0 0 0 0.03 0 0 0 1.25 -0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23855a37'/%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");background-size:auto,420px 420px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.4)}
+.nicho{position:relative;border-radius:4px;padding:26px 12px 0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.2) 40%,rgba(0,0,0,.35)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.09' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.04 0 0 0 0 0.02 0 0 0 1.3 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23452a17'/%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");background-size:auto,420px 420px;
+  box-shadow:inset 0 14px 26px rgba(0,0,0,.6),inset 10px 0 18px rgba(0,0,0,.35),inset -10px 0 18px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.12)}
+.fileira{display:flex;align-items:flex-end;justify-content:center;gap:3px;min-height:calc(var(--w)*4.25)}
+.prateleira{height:16px;margin:0 -12px;background:linear-gradient(180deg,#a8794c 0,#8a5f3a 30%,#6b4527 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.09' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.08 0 0 0 0 0.03 0 0 0 1.25 -0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23855a37'/%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");background-blend-mode:multiply;box-shadow:0 6px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,230,190,.35)}
+.apoio{width:12px;height:calc(var(--w)*1.4);margin-left:4px;border-radius:2px 2px 0 0;background:linear-gradient(90deg,#3a2414,#6b4527 40%,#2e1c10)}
+.dica{font:600 14px Inter,system-ui,sans-serif;color:#f3e2c8;text-align:center;margin:10px 0 0;opacity:.9}
+.lombada{position:relative;flex:none;width:var(--w);height:calc(var(--w)*var(--a,3.9));border:0;padding:0;cursor:pointer;border-radius:3px 3px 1px 1px;color:#e9c97e;
+  background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.06) 16%,rgba(255,255,255,.2) 36%,rgba(255,255,255,.05) 52%,rgba(0,0,0,.16) 78%,rgba(0,0,0,.55)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),var(--cor);
+  box-shadow:3px 0 6px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.4);transition:transform .35s var(--e-entra),filter .35s;transform-origin:50% 100%}
+.lombada:active{transform:translateY(6px) scale(1.03);filter:brightness(1.12)}
+.lombada .fx{position:absolute;left:4px;right:4px;height:7px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;opacity:.85}
+.lombada .fx.fa{top:9%}.lombada .fx.fb{bottom:9%}
+.lombada .tt{position:absolute;top:calc(9% + 14px);bottom:calc(9% + 14px);left:0;right:0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;
+  font:600 calc(var(--w)*.2)/1.15 Literata,Georgia,serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.lombada .fit{position:absolute;top:-8px;right:22%;width:9px;height:30px;background:#f3e2c8;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);box-shadow:0 0 2px rgba(0,0,0,.4)}
+/* o livro em 3D que sai da estante */
+.teatro{position:fixed;inset:0;z-index:45;perspective:1500px;perspective-origin:50% 45%;pointer-events:none}
+.teatro .escuro{position:absolute;inset:0;background:#120804;opacity:0}
+.b3{position:absolute;transform-style:preserve-3d;transform-origin:50% 50%;will-change:transform}
+.b3 .f{position:absolute;top:0;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.b3 .lomb{width:var(--D);left:calc(50% - var(--D)/2);transform:rotateY(-90deg) translateZ(calc(var(--C)/2));border-radius:3px}
+.b3 .costas{inset:0;width:100%;transform:rotateY(180deg) translateZ(calc(var(--D)/2));background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,.1)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),var(--cor);border-radius:2px 6px 6px 2px}
+.b3 .bloco{width:calc(var(--D) - 6px);left:calc(50% - var(--D)/2 + 3px);top:3px;height:calc(100% - 6px);transform:rotateY(90deg) translateZ(calc(var(--C)/2 - 3px));background:repeating-linear-gradient(90deg,#efe4cc 0 1px,#d9ccb0 1px 2px)}
+.b3 .miolo{inset:3px 4px 3px 0;width:auto;height:auto;transform:translateZ(calc(var(--D)/2 - 2px));background:linear-gradient(90deg,rgba(80,50,20,.22),rgba(80,50,20,0) 9%),#fbf5e8;border-radius:0 4px 4px 0;overflow:hidden}
+.b3 .pgin{position:absolute;left:0;top:0;transform-origin:0 0;color:#1d1a1c;--cor:var(--corlivro)}
+.b3 .capa{inset:0;width:100%;transform-style:preserve-3d;transform-origin:0 50%;transform:translateZ(calc(var(--D)/2))}
+.b3 .capa>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 6px 6px 2px}
+.b3 .frente{background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 7%,rgba(255,255,255,.06) 40%,rgba(0,0,0,.12)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),var(--cor);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e9c97e;text-align:center;padding:12%}
+.b3 .frente::before{content:"";position:absolute;inset:7%;border:1.5px solid rgba(233,201,126,.85);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4.5px rgba(233,201,126,.5)}
+.b3 .frente b{font:600 calc(var(--C)*.085)/1.25 Literata,Georgia,serif;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+.b3 .frente i{display:block;width:44%;height:1px;margin:10% auto 0;background:linear-gradient(90deg,transparent,rgba(233,201,126,.9),transparent);position:relative}
+.b3 .frente i::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;background:#e9c97e;transform:translate(-50%,-50%) rotate(45deg)}
+.b3 .frente small{position:absolute;bottom:13%;left:0;right:0;font:600 calc(var(--C)*.045)/1 Inter,system-ui,sans-serif;letter-spacing:.18em;opacity:.85}
+.b3 .verso{transform:rotateY(180deg);background:linear-gradient(270deg,rgba(80,50,20,.22),rgba(80,50,20,0) 10%),#f7efdd;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#6a5a48;text-align:center;padding:14%;border-radius:6px 2px 2px 6px}
+.b3 .verso b{font:600 calc(var(--C)*.075)/1.25 Literata,Georgia,serif}
+.b3 .verso small{font:500 calc(var(--C)*.045)/1.4 Inter,system-ui,sans-serif;margin-top:8%;letter-spacing:.12em;text-transform:uppercase}
+
 /* ---------- app ---------- */
 #topo{background:var(--capa);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:22px;position:relative;view-transition-name:topo;--cor:var(--capa)}
 #topo.livro{background:var(--cor)}
@@ -451,16 +492,15 @@ function mostrarInicio(semAnimar) {
       <div><small>Continuar de onde parou · ${esc(ub.titulo)}</small><b>${ui ? esc(rotulo(ui)) : '…'}</b><span class="ct">${ui ? esc(ui.b[0][1]) : ''}</span></div></a>` : ''}
     <a class="dia" id="dia"><small>Questão do dia · LE 908</small><p>Como se poderá determinar o limite onde as paixões deixam de ser boas para se tornarem más?</p><em>Ler a resposta →</em></a></div>
     <h2 class="sec" style="--i:1">Estante</h2>
-    <div class="estante" style="--i:2">${LIVROS.map((b, i) => `<a class="livro-c${i ? '' : ' larga'}${marcas[b.id] ? ' marcado' : ''}" data-b="${b.id}" style="--cor:${b.cor}">${marcas[b.id] ? `<span class="fita">${FITA}</span>` : ''}<span class="t">${esc(b.titulo)}</span><span class="m">${marcas[b.id] ? `<span class="mm">${FITA}${esc(marcaDe(b.id))}</span>` : `${b.ano} · ${b.info}`}</span></a>`).join('')}</div>
+    <div class="armario" id="armario" style="--i:2"><div class="nicho"><div class="fileira">${LIVROS.map(lombadaHTML).join('')}<span class="apoio"></span></div></div><div class="prateleira"></div><p class="dica">Toque num livro para tirar da estante</p></div>
     <h2 class="sec" style="--i:3">Meus estudos</h2>
     <div class="estudos" style="--i:4"><a class="est"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a><a class="est"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM6 8h8M6 11h8M6 14h5"/></svg>Aulas</a></div>`;
   ligarTopoInicio();
-  tela.querySelectorAll('[data-b]').forEach(a => a.onclick = () => abrirLivro(a.dataset.b, a));
+  tela.querySelectorAll('.lombada').forEach(a => a.onclick = () => puxarLivro(a));
   if (um) $('#cont').onclick = e => abrirLivro(um[0], null, um[1].k, e.currentTarget);
   // os rótulos dos marcadores dos outros livros aparecem assim que os livros carregam
   Object.keys(marcas).filter(id => !LIB[id]).forEach(id => carregar(id).then(() => {
-    const it = LIB[id].itens.find(x => x.k === marcas[id].k), e = tela.querySelector(`[data-b="${id}"] .mm`);
-    if (it && e) e.lastChild.textContent = rotulo(it);
+    const it = LIB[id].itens.find(x => x.k === marcas[id].k);
     if (um && um[0] === id && it) { const c = $('#cont'); if (c) { $('b', c).textContent = rotulo(it); $('.ct', c).textContent = it.b[0][1]; } }
   }));
   $('#dia').onclick = e => abrirLivro('le', null, 'le:908', e.currentTarget);
@@ -468,6 +508,7 @@ function mostrarInicio(semAnimar) {
 }
 
 async function abrirLivro(bid, cartao, chave, origem) {
+  viaEstante = null;
   const d = await carregar(bid);
   const k = chave || (marcas[bid] && marcas[bid].k) || d.itens.find(x => x.n)?.k || d.itens[0].k;
   limpaNomes();
@@ -483,6 +524,89 @@ async function abrirLivro(bid, cartao, chave, origem) {
   });
 }
 
+const ALT = {le: 4.05, lm: 3.85, ese: 4.15, ci: 3.75, gen: 3.95};
+const lombadaHTML = b => `<button class="lombada" data-b="${b.id}" style="--cor:${b.cor};--a:${ALT[b.id]}" aria-label="${esc(b.titulo)}${marcas[b.id] ? ', com marcador' : ''}">${marcas[b.id] ? '<span class="fit"></span>' : ''}<span class="fx fa"></span><span class="tt">${esc(b.titulo)}</span><span class="fx fb"></span></button>`;
+const T3 = (x, y, z, s, a) => `translate3d(${x}px,${y}px,${z}px) scale(${s}) rotateY(${a}deg)`;
+let viaEstante = null;
+
+/* monta o livro 3D sobre a lombada e calcula as posições de cada momento */
+function montarLivro3D(bid, k, lomb) {
+  const B = BK[bid], r = lomb.getBoundingClientRect(), D = r.width, H = r.height, C = Math.round(H * .68);
+  const it = LIB[bid].itens.find(x => x.k === k);
+  const t = document.createElement('div'); t.className = 'teatro';
+  const W0 = Math.min(innerWidth, 760) - 2 * Math.max(innerWidth * .05, 18);
+  t.innerHTML = `<div class="escuro"></div><div class="b3" style="--cor:${B.cor};--corlivro:${B.cor};--C:${C}px;--D:${D}px;width:${C}px;height:${H}px;left:${r.left + D / 2 - C / 2}px;top:${r.top}px">
+      <div class="f lomb">${lomb.innerHTML.replace(/<span class="fit"><\/span>/, '')}</div>
+      <div class="f costas"></div><div class="f bloco"></div>
+      <div class="f miolo"><div class="pgin" style="width:${W0}px;padding:18px 0">${it ? cartaoItem(it, bid) : ''}</div></div>
+      <div class="f capa"><div class="frente"><b>${esc(B.titulo)}</b><i></i><small>ALLAN KARDEC</small></div><div class="verso"><b>${esc(B.titulo)}</b><small>Allan Kardec · ${B.ano}</small></div></div></div>`;
+  const lombEl = t.querySelector('.lomb'); lombEl.className = 'f lomb lombada'; lombEl.style.cssText = `--cor:${B.cor};--w:${D}px;height:100%;color:#e9c97e`;
+  document.body.append(t);
+  const pin = t.querySelector('.pgin'); pin.style.transform = `scale(${(C - 4) / (W0 + 28)})`; pin.style.left = '12px';
+  // momentos: na estante (lombada de frente) -> puxado -> capa de frente no centro -> aberto -> página em tela cheia
+  const sx = r.left + D / 2, sy = r.top + H / 2, cx = innerWidth / 2, cy = innerHeight * .47;
+  const S = Math.min(innerHeight * .46 / H, innerWidth * .45 / C), Sz = Math.min(innerWidth, 760) / C;
+  const topoLeitura = 290;
+  const M = {
+    estante: T3(0, 0, -C / 2, 1, 90),
+    puxado: T3(0, 16, -C / 2 + 70, 1.05, 90),
+    capa: T3(cx - sx, cy - sy, -D / 2, S, 0),
+    aberto: T3(cx - sx + C * S / 2, cy - sy, -D / 2, S, 0),
+    pagina: T3(cx - sx, topoLeitura + Sz * H / 2 - sy, -D / 2, Sz, 0)
+  };
+  return {t, b3: t.querySelector('.b3'), capa: t.querySelector('.capa'), escuro: t.querySelector('.escuro'), M, z: `translateZ(${D / 2}px)`};
+}
+
+async function puxarLivro(lomb) {
+  const bid = lomb.dataset.b;
+  await carregar(bid);
+  const d = LIB[bid], k = (marcas[bid] && marcas[bid].k) || d.itens.find(x => x.n)?.k || d.itens[0].k;
+  if (RM) return abrirLivro(bid, null, k);
+  try { navigator.vibrate && navigator.vibrate(8); } catch (_) {}
+  const L = montarLivro3D(bid, k, lomb); lomb.style.visibility = 'hidden';
+  const dur = 2300, ease = 'cubic-bezier(.65,0,.25,1)';
+  L.b3.animate([
+    {transform: L.M.estante, offset: 0, easing: 'cubic-bezier(.16,1,.3,1)'},
+    {transform: L.M.puxado, offset: .12, easing: ease},
+    {transform: L.M.capa, offset: .42},
+    {transform: L.M.capa, offset: .48, easing: ease},
+    {transform: L.M.aberto, offset: .72},
+    {transform: L.M.aberto, offset: .78, easing: 'cubic-bezier(.55,0,.2,1)'},
+    {transform: L.M.pagina, offset: 1}], {duration: dur, fill: 'forwards'});
+  L.capa.animate([{transform: `${L.z} rotateY(0deg)`, offset: 0}, {transform: `${L.z} rotateY(0deg)`, offset: .48, easing: 'cubic-bezier(.45,0,.2,1)'}, {transform: `${L.z} rotateY(-178deg)`, offset: .74}, {transform: `${L.z} rotateY(-178deg)`, offset: 1}], {duration: dur, fill: 'forwards'});
+  L.escuro.animate([{opacity: 0}, {opacity: .78, offset: .4}, {opacity: .86, offset: .8}, {opacity: 1, offset: 1}], {duration: dur, fill: 'forwards'});
+  await espera(dur * .86);
+  viaEstante = bid;
+  desenharLivro(bid, 'ler', k); scrollTo(0, 0);
+  await espera(dur * .14);
+  await anim(L.t, [{opacity: 1}, {opacity: 0}], {duration: 380, easing: 'ease-out'});
+  L.t.remove();
+}
+
+/* o caminho de volta: a página encolhe, o livro fecha, gira e volta para o lugar na estante */
+async function guardarLivro(bid) {
+  const k = estado.k;
+  mostrarInicio(true);
+  const arm = $('#armario'); if (arm) scrollTo(0, Math.max(0, arm.getBoundingClientRect().top + scrollY - innerHeight * .28));
+  const lomb = tela.querySelector(`.lombada[data-b="${bid}"]`);
+  if (!lomb || RM) return;
+  const L = montarLivro3D(bid, k, lomb); lomb.style.visibility = 'hidden';
+  const dur = 1800, ease = 'cubic-bezier(.65,0,.25,1)';
+  L.b3.animate([
+    {transform: L.M.pagina, offset: 0, easing: 'cubic-bezier(.45,0,.2,1)'},
+    {transform: L.M.aberto, offset: .3},
+    {transform: L.M.aberto, offset: .34, easing: ease},
+    {transform: L.M.capa, offset: .56, easing: ease},
+    {transform: L.M.puxado, offset: .86, easing: 'cubic-bezier(.16,1,.3,1)'},
+    {transform: L.M.estante, offset: 1}], {duration: dur, fill: 'forwards'});
+  L.capa.animate([{transform: `${L.z} rotateY(-178deg)`, offset: 0}, {transform: `${L.z} rotateY(-178deg)`, offset: .3, easing: 'cubic-bezier(.45,0,.2,1)'}, {transform: `${L.z} rotateY(0deg)`, offset: .52}, {transform: `${L.z} rotateY(0deg)`, offset: 1}], {duration: dur, fill: 'forwards'});
+  L.escuro.animate([{opacity: 1}, {opacity: .8, offset: .3}, {opacity: .7, offset: .56}, {opacity: 0, offset: .95}], {duration: dur, fill: 'forwards'});
+  await espera(dur);
+  lomb.style.visibility = '';
+  anim(lomb, [{transform: 'translateY(6px)'}, {transform: 'none'}], {duration: 300, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'none'});
+  L.t.remove();
+}
+
 function desenharLivro(bid, aba, k) {
   const B = BK[bid]; estado = {tela: 'livro', bid, aba, k};
   topo.className = 'band livro'; topo.style.setProperty('--cor', B.cor);
@@ -490,7 +614,7 @@ function desenharLivro(bid, aba, k) {
   topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button><span style="margin-left:auto"></span><button class="circ" title="Tamanho da letra">Aa</button></div>
     <p class="ltit">${esc(B.titulo)}</p><p class="lsub">Allan Kardec · ${B.ano}</p>
     <div class="abas" id="abas"><span class="pilula"></span>${['ler', 'sumario'].map(t => `<button data-t="${t}" aria-pressed="${t === aba}">${t === 'ler' ? 'Ler' : 'Sumário'}</button>`).join('')}<button data-t="busca" aria-pressed="false">Buscar</button></div>`;
-  $('#vt').onclick = () => voltarInicio(bid);
+  $('#vt').onclick = () => { if (viaEstante === bid && !RM) { viaEstante = null; guardarLivro(bid); } else voltarInicio(bid); };
   posPilula(false);
   topo.querySelectorAll('[data-t]').forEach(b => b.onclick = () => trocarAba(b.dataset.t));
   tela.className = 'band'; tela.style.setProperty('--cor', B.cor);
@@ -550,9 +674,9 @@ function blocos(it) {
     return `<p class="tx">${esc(x)}</p>`;
   }).join('');
 }
-function cartaoItem(it) {
-  const d = LIB[estado.bid], c = d.caps[it.c];
-  return `<div class="num" style="--cor:${BK[estado.bid].cor}">${esc(it.n || '•')}${it.n ? `<small>${estado.bid === 'le' ? 'questão' : 'item'}</small>` : ''}</div>
+function cartaoItem(it, bid = estado.bid) {
+  const d = LIB[bid], c = d.caps[it.c];
+  return `<div class="num" style="--cor:${BK[bid].cor}">${esc(it.n || '•')}${it.n ? `<small>${bid === 'le' ? 'questão' : 'item'}</small>` : ''}</div>
     <p class="crumb">${esc([c && c.t, it.s].filter(Boolean).join(' · '))}</p>${blocos(it)}`;
 }
 let ocupado = false;
