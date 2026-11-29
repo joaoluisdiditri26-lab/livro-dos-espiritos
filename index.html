@@ -141,6 +141,7 @@ footer b{color:var(--ink);font-weight:600}
         <h1>O Livro dos Espíritos</h1>
         <p class="sub">Allan Kardec · tradução de Guillon Ribeiro · 1.019 questões</p>
         <button class="inst" id="inst" hidden>Instalar app</button>
+        <p class="sub" id="instmsg" hidden aria-live="polite"></p>
       </div>
       <svg class="vine" viewBox="0 0 150 118" aria-label="Cepa de vinha, emblema dos Prolegômenos" role="img">
         <path d="M78 118 C74 96 86 84 78 66 C72 52 60 50 56 36" fill="none" stroke="#c9a3a9" stroke-width="7" stroke-linecap="round"/>
@@ -352,8 +353,9 @@ fetch('livro.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;d.f
 }
 {let dp=null;const ib=document.getElementById('inst');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.hidden=false});
-ib.onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(_){}dp=null;ib.hidden=true};
-addEventListener('appinstalled',()=>{ib.hidden=true});
+const im=document.getElementById('instmsg');const say=t=>{im.textContent=t;im.hidden=false};
+ib.onclick=async()=>{if(!dp)return;dp.prompt();let ok=false;try{ok=(await dp.userChoice).outcome==='accepted'}catch(_){}dp=null;ib.hidden=true;if(ok)say('Instalando… Em alguns segundos o ícone “Livro dos Espíritos” aparece na tela inicial ou na lista de apps.');else say('Instalação cancelada. Para instalar depois, use o menu ⋮ do navegador e toque em “Instalar app”.')};
+addEventListener('appinstalled',()=>{ib.hidden=true;say('App instalado! Procure o ícone “Livro dos Espíritos” na tela inicial ou na lista de apps.')});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>

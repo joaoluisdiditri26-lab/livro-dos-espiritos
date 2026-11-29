@@ -1,6 +1,6 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'lde-v1';
+const VERSAO = 'lde-v2';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
   './', './index.html', './livro.json', './manifest.webmanifest',
