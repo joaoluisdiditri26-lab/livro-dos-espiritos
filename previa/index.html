@@ -298,10 +298,7 @@ html.volta::view-transition-new(root){animation-name:vtEntraV}
     <p>Esta é só uma prévia. O login é simulado e nada é salvo de verdade.</p>
     <button data-pv="novo">Ver de novo como quem acabou de instalar</button>
     <button data-pv="volta">Ver como quem já usa (abertura do dia a dia)</button>
-    <p style="margin-top:10px">Estante: qual versão?</p>
-    <button data-var="exato">A · Exatamente como pedi</button>
-    <button data-var="rotulo">B · Com rótulo atrás do título</button>
-    <button data-var="escuro">C · Livros mais escuros</button>
+
   </div>
 </div>
 
@@ -558,7 +555,7 @@ async function abrirLivro(bid, cartao, chave, origem) {
 const CORES_ESTANTE = {le: '#8C1F3F', lm: '#1F6F8C', ese: '#B5782A', ci: '#2C4FA6', gen: '#2F7D48'};
 const CORES_ESCURAS = {le: '#64162D', lm: '#0E3341', ese: '#3F2A0F', ci: '#192D5F', gen: '#14351E'};
 const ROTULO = {le: '#8C1F3F', lm: '#1A5D76', ese: '#764E1B', ci: '#2C4FA6', gen: '#256339'};
-let VARIANTE = (() => { try { return sessionStorage.getItem('pv-var') || 'exato'; } catch (_) { return 'exato'; } })();
+let VARIANTE = 'rotulo';   // versão B escolhida: rótulo de couro atrás do título
 const corEstante = id => (VARIANTE === 'escuro' ? CORES_ESCURAS : CORES_ESTANTE)[id];
 const ALT = {le: 4.1, lm: 3.85, ese: 4.25, ci: 3.7, gen: 3.95}, LARG = {le: 1, lm: .9, ese: 1.1, ci: .92, gen: .96};
 let cordaNova = null;   // livro cujo marcador acabou de mudar: o cordão sobe na próxima vez que a estante aparecer
