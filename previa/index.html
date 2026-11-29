@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5f0321">
+<meta name="robots" content="noindex">
+<title>Cepa · prévia do novo layout</title>
+<link rel="icon" type="image/png" href="../icones/logo-favicon-48.png">
+<style>
+/* VOICE everyday, calmo: estudo espírita, público mais velho
+   IDEA o livro que se abre: o vinho da Cepa é a capa, cada tela é uma página que já sabe qual vem depois
+   PICTURE a logo da Cepa, que sai do centro e vira o topo do app; dentro do livro, a folha que vira
+   COLOUR vinho #5f0321 como capa, papel branco quente, tinta quase preta, cor própria de cada obra
+   TYPE Literata (títulos e leitura) + Inter (controles)
+   LAYOUT celular: faixa vinho com saudação e busca; abaixo, continuar, questão do dia, estante; no livro, topo na cor da obra */
+@font-face{font-family:Literata;src:url(../fontes/literata.woff) format('woff');font-weight:200 900;font-display:swap}
+@font-face{font-family:Literata;src:url(../fontes/literata-italico.woff) format('woff');font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(../fontes/inter.woff) format('woff');font-weight:100 900;font-display:swap}
+:root{--fs:20px;color-scheme:light dark;--capa:#5f0321;--capa2:#7a0d36;--ouro:#e9c46a;--creme:#fbe9cf;
+  --bg:light-dark(#fffdfa,#15100f);--ink:light-dark(#1d1a1c,#efe8e4);--soft:light-dark(#4d4549,#c9bfbb);--line:light-dark(#eadfe0,#3a2f2d);
+  --panel:light-dark(#faf5f2,#1f1816);--leaf:light-dark(#3f6b26,#8fbf68);--leafbg:light-dark(#f1f6ec,#1b2216);
+  --e-sai:cubic-bezier(.55,0,.75,.2);--e-entra:cubic-bezier(.16,1,.3,1);--e-move:cubic-bezier(.65,0,.25,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--capa)}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Literata,Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.band{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+
+/* ---------- palco: carregamento, olá e primeira experiência ---------- */
+#palco{position:fixed;inset:0;z-index:50;background:var(--capa);color:var(--creme);overflow:hidden;touch-action:manipulation}
+#palco .luz{position:absolute;left:50%;top:50%;width:150vmax;aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle,rgba(160,18,70,.9) 0,rgba(120,8,50,.55) 22%,rgba(95,3,33,0) 46%);opacity:0;pointer-events:none}
+#palco .brilho{position:absolute;left:50%;top:50%;width:min(110vw,520px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,120,.30),rgba(255,214,120,0) 60%);opacity:0;pointer-events:none}
+#palco .logo{position:absolute;left:50%;top:50%;width:168px;height:168px;margin:-84px 0 0 -84px;will-change:transform}
+#palco .nomeapp{position:absolute;left:0;right:0;top:calc(50% + 120px);text-align:center;font:500 30px/1.2 Inter,system-ui,sans-serif;color:#fff;margin:0}
+#palco .saud{position:absolute;left:0;right:0;top:calc(50% + 104px);text-align:center;padding:0 24px}
+#palco .oi{margin:0;font:600 clamp(36px,10vw,52px)/1.1 Literata,Georgia,serif;letter-spacing:-.015em;opacity:0}
+#palco .sub{margin:8px 0 0;font:500 clamp(18px,4.8vw,22px)/1.4 Inter,system-ui,sans-serif;opacity:0}
+#palco .pular{position:absolute;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));font:500 15px Inter,system-ui,sans-serif;color:rgba(251,233,207,.75);background:none;border:0;padding:12px;opacity:0}
+
+/* painel que sobe (login e perfil) */
+.ob{position:absolute;left:0;right:0;bottom:0;background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;
+  padding:10px 0 calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -20px 60px rgba(20,0,8,.35);transform:translateY(105%);overflow:hidden}
+.ob .alca{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.ob .passos{position:relative;overflow:hidden}
+.passo{padding:0 max(6vw,22px)}
+.passo h2{font:600 28px/1.15 Literata,Georgia,serif;margin:4px 0 8px;letter-spacing:-.01em}
+.passo p.t{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 18px}
+.b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:16px;border:1.5px solid var(--line);
+  background:var(--panel);font:600 17px Inter,system-ui,sans-serif;cursor:pointer;margin:0 0 10px;transition:transform .15s var(--e-entra),background .2s}
+.b:active{transform:scale(.97)}
+.b.g{background:#fff;color:#1f1f1f;border-color:#dadce0}
+.b.cta{background:var(--capa);border-color:var(--capa);color:#fff}
+.b.cta:disabled{opacity:.5}
+.b .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:gira .7s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.lk{display:block;margin:6px auto 0;background:none;border:0;font:600 16px Inter,system-ui,sans-serif;color:var(--capa2);padding:12px;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lk{color:#e58aa8}}
+.nota{font:13.5px/1.45 Inter,system-ui,sans-serif;color:var(--soft);text-align:center;margin:8px 0 0}
+.campo{display:block;font:600 14px Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 12px}
+.campo input{display:block;width:100%;margin-top:6px;font:18px Inter,system-ui,sans-serif;min-height:56px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;background:var(--panel);color:var(--ink)}
+.campo input:focus{outline:none;border-color:var(--capa2);box-shadow:0 0 0 4px color-mix(in srgb,var(--capa2) 18%,transparent)}
+.perfil-top{display:flex;align-items:center;gap:16px;margin:0 0 14px}
+.foto{width:84px;height:84px;border-radius:50%;flex:none;overflow:hidden;background:var(--panel);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ouro)}
+.foto svg,.foto img{width:100%;height:100%;display:block;object-fit:cover}
+.perfil-top h2{margin:0}
+.grade{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:4px 0 18px}
+.av{aspect-ratio:1;border-radius:50%;border:0;padding:0;background:none;cursor:pointer;position:relative;transition:transform .2s var(--e-entra)}
+.av svg,.av img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
+.av[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ouro);transform:scale(1.04)}
+.av.gal{background:var(--panel);border:1.5px dashed color-mix(in srgb,var(--soft) 60%,transparent);display:grid;place-items:center;font:600 11px/1.2 Inter,system-ui,sans-serif;color:var(--soft);text-align:center}
+.av.gal svg{width:26px;height:26px;margin:0 auto 2px;fill:none;stroke:currentColor;stroke-width:1.8}
+.rot{font:600 14px Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 8px}
+
+/* ---------- app ---------- */
+#topo{background:var(--capa);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:22px;position:relative;view-transition-name:topo;--cor:var(--capa)}
+#topo.livro{background:var(--cor)}
+.linha{display:flex;align-items:center;gap:12px;min-height:48px}
+.marca{display:flex;align-items:center;gap:10px;font:600 22px Literata,Georgia,serif;text-decoration:none;color:#fff;margin-right:auto}
+.marca img{width:44px;height:44px;border-radius:50%}
+.circ{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;font:700 17px Literata,Georgia,serif;padding:0;overflow:hidden}
+.circ.eu{border:2px solid var(--ouro)}
+.circ.eu svg,.circ.eu img{width:100%;height:100%;object-fit:cover}
+.ola{margin:18px 0 0;font:600 clamp(32px,8.6vw,46px)/1.08 Literata,Georgia,serif;letter-spacing:-.02em}
+.ola-sub{margin:6px 0 0;font:500 17px/1.4 Inter,system-ui,sans-serif;opacity:.85}
+.busca{margin-top:16px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:0 8px 0 16px;min-height:56px;color:#1d1a1c}
+.busca svg{width:22px;height:22px;flex:none;fill:none;stroke:#7a6f73;stroke-width:2}
+.busca input{flex:1;border:0;background:none;font:18px Inter,system-ui,sans-serif;color:#1d1a1c;min-height:52px;outline:none}
+.voltar{display:inline-flex;align-items:center;gap:8px;font:600 16px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:999px;padding:0 16px 0 12px;min-height:44px;cursor:pointer}
+.voltar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2}
+.ltit{margin:14px 0 2px;font:600 clamp(28px,7.6vw,40px)/1.1 Literata,Georgia,serif;letter-spacing:-.015em}
+.lsub{margin:0;font:15px/1.4 Inter,system-ui,sans-serif;opacity:.85}
+.abas{position:relative;display:flex;margin-top:16px;background:rgba(0,0,0,.18);border-radius:14px;padding:4px}
+.abas button{position:relative;z-index:1;flex:1;font:600 16px Inter,system-ui,sans-serif;color:#fff;background:none;border:0;min-height:48px;cursor:pointer;transition:color .3s}
+.abas button[aria-pressed=true]{color:var(--cor)}
+.abas .pilula{position:absolute;z-index:0;top:4px;bottom:4px;border-radius:10px;background:#fff;transition:left .45s var(--e-entra),width .45s var(--e-entra)}
+main{padding-block:22px 90px}
+.sec{font:700 14px Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--soft);margin:28px 0 12px}
+/* entradas em sequência */
+.entra>*{animation:sobe .7s var(--e-entra) both;animation-delay:calc(var(--i,0)*70ms + 60ms)}
+@keyframes sobe{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.continuar{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;padding:16px;border-radius:20px;background:var(--panel);border:1px solid var(--line);text-decoration:none;cursor:pointer;transition:transform .2s var(--e-entra)}
+.continuar:active,.livro-c:active,.dia:active{transform:scale(.98)}
+.continuar .lomb{height:96px;border-radius:6px 12px 12px 6px;background:var(--cor);position:relative;box-shadow:inset 6px 0 0 rgba(0,0,0,.22),0 8px 18px color-mix(in srgb,var(--cor) 35%,transparent);display:grid;place-items:center;color:#fff;font:700 15px Inter,system-ui,sans-serif}
+.continuar small{display:block;font:600 14px Inter,system-ui,sans-serif;color:var(--soft)}
+.continuar b{display:block;font:600 21px/1.2 Literata,Georgia,serif;margin:2px 0 6px}
+.continuar .ct{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:16px/1.45 Literata,Georgia,serif;color:var(--soft)}
+.dia{display:block;margin-top:12px;padding:18px 18px 16px;border-radius:20px;background:linear-gradient(135deg,#fbf1dc,#f6e3c2);color:#3a2410;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s var(--e-entra)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dia{background:linear-gradient(135deg,#3a2a16,#2a1d10);color:#f6e3c2}}
+.dia small{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;opacity:.75}
+.dia p{margin:6px 0 10px;font:600 20px/1.35 Literata,Georgia,serif}
+.dia em{font:600 15px Inter,system-ui,sans-serif;font-style:normal}
+.estante{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.livro-c{position:relative;border-radius:8px 18px 18px 8px;padding:16px 14px 14px 24px;color:#fff;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;background:var(--cor);overflow:hidden;cursor:pointer;transition:transform .2s var(--e-entra);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--cor) 80%,transparent)}
+.livro-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.08))}
+.livro-c::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07)}
+.livro-c .t{font:600 21px/1.15 Literata,Georgia,serif}
+.livro-c .m{font:14px Inter,system-ui,sans-serif;opacity:.88}
+.livro-c.larga{grid-column:1/-1;min-height:118px}
+.estudos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.est{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--panel);font:600 17px Inter,system-ui,sans-serif;cursor:pointer}
+.est svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+/* leitura */
+.barra{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.btn{font:600 16px Inter,system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 16px;min-height:50px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s var(--e-entra)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.4}
+.pager{position:relative;touch-action:pan-y;overflow:hidden;margin-inline:-10px;padding-inline:10px}
+.page{position:relative;z-index:1;background:var(--bg)}
+.page.folha{position:absolute;inset:0 10px auto 10px;z-index:3;overflow:hidden;backface-visibility:hidden;pointer-events:none}
+.folha .sombra{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0) 40%,rgba(0,0,0,.22))}
+.num{font:500 74px/.9 Literata,Georgia,serif;color:var(--cor);font-variant-numeric:lining-nums}
+.num small{font:600 15px Inter,system-ui,sans-serif;color:var(--soft);margin-left:8px}
+.crumb{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--soft);margin:10px 0 14px}
+.qt{font:600 calc(var(--fs)*1.2)/1.28 Literata,Georgia,serif;margin:0 0 16px}
+.r{background:var(--leafbg);border-left:4px solid var(--leaf);padding:14px 18px;border-radius:0 14px 14px 0;margin:0 0 14px}
+.lab{display:block;font:700 13px Inter,system-ui,sans-serif;color:var(--leaf);margin-bottom:4px}
+.k{color:var(--soft);margin:0 0 14px;font-size:calc(var(--fs)*.95)}
+.k .lab{color:var(--soft)}
+.tx{margin:0 0 14px}
+.sum a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font:19px/1.35 Literata,Georgia,serif;cursor:pointer}
+.sum a span{font:14px Inter,system-ui,sans-serif;color:var(--soft);white-space:nowrap}
+.sum .pt{font:700 14px Inter,system-ui,sans-serif;color:var(--cor);margin:22px 0 4px}
+
+/* transições entre telas (View Transitions) */
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:var(--e-move)}
+::view-transition-old(root){animation:vtSai .22s var(--e-sai) both}
+::view-transition-new(root){animation:vtEntra .5s .12s var(--e-entra) both}
+@keyframes vtSai{to{opacity:0;transform:translateY(-10px) scale(.99)}}
+@keyframes vtEntra{from{opacity:0;transform:translateY(18px)}}
+::view-transition-old(capa),::view-transition-new(capa){height:100%;object-fit:cover;overflow:hidden}
+::view-transition-old(topo){animation:vtFade .3s both}
+@keyframes vtFade{to{opacity:0}}
+html.volta::view-transition-new(root){animation-name:vtEntraV}
+@keyframes vtEntraV{from{opacity:0;transform:translateY(-14px)}}
+
+/* menu da prévia */
+.pv{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40}
+.pv>button{font:600 13px Inter,system-ui,sans-serif;background:rgba(29,26,28,.85);color:#fff;border:0;border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;backdrop-filter:blur(6px)}
+.pv .m{position:absolute;left:0;bottom:46px;width:250px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 14px 40px rgba(20,0,8,.25)}
+.pv .m button{display:block;width:100%;text-align:left;font:500 15px/1.35 Inter,system-ui,sans-serif;background:none;border:0;border-radius:10px;padding:12px;cursor:pointer}
+.pv .m button:active{background:var(--panel)}
+.pv .m p{font:12.5px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:6px 12px 8px}
+@media (prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="palco">
+  <div class="luz"></div><div class="brilho"></div>
+  <img class="logo" src="../icones/logo-splash-512.png" alt="">
+  <p class="nomeapp">Cepa</p>
+  <div class="saud"><p class="oi">Olá!</p><p class="sub">Boas-vindas à Cepa.</p></div>
+  <button class="pular" type="button">Pular</button>
+  <section class="ob" aria-live="polite"><div class="alca"></div><div class="passos"></div></section>
+</div>
+
+<div id="app" hidden>
+  <header id="topo" class="band"></header>
+  <main id="tela" class="band"></main>
+</div>
+
+<div class="pv"><button type="button" id="pvb">Prévia ▾</button>
+  <div class="m" id="pvm" hidden>
+    <p>Esta é só uma prévia. O login é simulado e nada é salvo de verdade.</p>
+    <button data-pv="novo">Ver de novo como quem acabou de instalar</button>
+    <button data-pv="volta">Ver como quem já usa (abertura do dia a dia)</button>
+  </div>
+</div>
+
+<script src="avatares.js"></script>
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const espera = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
+const anim = (el, kf, o) => el.animate(kf, Object.assign({fill: 'forwards'}, o, RM ? {duration: 1, delay: 0} : {})).finished.catch(() => {});
+
+const LIVROS = [
+  {id: 'le', titulo: 'O Livro dos Espíritos', sig: 'LE', ano: 1857, cor: '#7a1c3a', info: '1.019 questões'},
+  {id: 'lm', titulo: 'O Livro dos Médiuns', sig: 'LM', ano: 1861, cor: '#1f5560', info: '350 itens'},
+  {id: 'ese', titulo: 'O Evangelho segundo o Espiritismo', sig: 'ESE', ano: 1864, cor: '#9a6a12', info: '28 capítulos'},
+  {id: 'ci', titulo: 'O Céu e o Inferno', sig: 'CI', ano: 1865, cor: '#283a6b', info: '2 partes'},
+  {id: 'gen', titulo: 'A Gênese', sig: 'Gên', ano: 1868, cor: '#3f6b26', info: '18 capítulos'}
+];
+const BK = Object.fromEntries(LIVROS.map(b => [b.id, b]));
+const LIB = {};
+const carregar = id => LIB[id] ? Promise.resolve(LIB[id]) : fetch(`../livros/${id}.json`).then(r => r.json()).then(d => (LIB[id] = d));
+
+/* perfil da prévia (só nesta página) */
+let perfil = (() => { try { return JSON.parse(sessionStorage.getItem('pv-perfil')) || null; } catch (_) { return null; } })();
+const salvarPerfil = () => { try { sessionStorage.setItem('pv-perfil', JSON.stringify(perfil)); } catch (_) {} };
+const fotoHTML = (p, cls = '') => p && p.foto && p.foto.startsWith('data:') ? `<img class="${cls}" src="${p.foto}" alt="">` : avatarSVG(p && p.foto ? p.foto.replace('av:', '') : 'videira', cls);
+const marcador = 'le:886';
+
+/* ================= palco ================= */
+const palco = $('#palco'), logo = $('.logo', palco);
+let pulou = false;
+$('.pular', palco).onclick = () => { pulou = true; };
+
+async function abertura(modo) {
+  // quadro 0 = igual à tela de carregamento do Android: fundo vinho, logo no centro, nome embaixo
+  palco.hidden = false; $('#app').hidden = true; pulou = false;
+  palco.getAnimations({subtree: true}).forEach(a => a.cancel());
+  $('.ob', palco).style.transform = ''; $('.passos', palco).innerHTML = '';
+  $('.nomeapp', palco).style.opacity = 1; logo.style.transform = '';
+  const oi = $('.oi', palco), sub = $('.sub', palco);
+  oi.textContent = modo === 'volta' && perfil && perfil.nome ? `Olá, ${perfil.nome}!` : 'Olá!';
+  sub.textContent = modo === 'volta' ? 'Que bom te ver de novo.' : 'Boas-vindas à Cepa.';
+  await espera(700);
+  // o nome do app dá lugar à luz; a logo cresce e sobe um pouco; a saudação sobe por baixo
+  anim($('.nomeapp', palco), [{opacity: 1}, {opacity: 0, transform: 'translateY(8px)'}], {duration: 260, easing: 'ease-in'});
+  anim($('.luz', palco), [{opacity: 0}, {opacity: 1}], {duration: 1200, easing: 'ease-out'});
+  anim($('.brilho', palco), [{opacity: 0, scale: .6}, {opacity: 1, scale: 1, offset: .5}, {opacity: .55, scale: 1.1}], {duration: 2200, easing: 'ease-out'});
+  await anim(logo, [{transform: 'none'}, {transform: 'translateY(-64px) scale(1.12)'}], {duration: 900, easing: 'cubic-bezier(.16,1,.3,1)'});
+  anim(oi, [{opacity: 0, transform: 'translateY(-40px)'}, {opacity: 1, transform: 'translateY(-56px)'}], {duration: 700, easing: 'cubic-bezier(.16,1,.3,1)'});
+  anim(sub, [{opacity: 0, transform: 'translateY(-40px)'}, {opacity: .9, transform: 'translateY(-56px)'}], {duration: 700, delay: 140, easing: 'cubic-bezier(.16,1,.3,1)'});
+  anim($('.pular', palco), [{opacity: 0}, {opacity: 1}], {duration: 400, delay: 600});
+  if (modo === 'volta') { await esperaOuPula(1700); return entrarNoApp(); }
+  await esperaOuPula(1300);
+  mostrarPainel();
+}
+async function esperaOuPula(ms) { const t0 = Date.now(); while (!pulou && Date.now() - t0 < ms) await espera(50); }
+
+/* ---------- primeira experiência ---------- */
+const G = '<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const PASSOS = {
+  entrar: () => `<h2>Vamos começar?</h2>
+    <p class="t">Com uma conta, seu marcador, suas favoritas e suas aulas ficam guardados, mesmo se você trocar de celular.</p>
+    <button class="b g" data-a="google">${G}Continuar com Google</button>
+    <button class="b" data-a="email">Entrar com e-mail</button>
+    <button class="lk" data-a="semconta">Continuar sem conta</button>`,
+  email: () => `<h2>Entrar com e-mail</h2>
+    <p class="t">Use o mesmo e-mail e senha em qualquer celular.</p>
+    <label class="campo">E-mail<input type="email" inputmode="email" autocomplete="email" id="em"></label>
+    <label class="campo">Senha<input type="password" autocomplete="current-password" id="pw"></label>
+    <button class="b cta" data-a="entrar-email">Entrar</button>
+    <button class="b" data-a="criar">Criar conta nova</button>
+    <button class="lk" data-a="voltar">Voltar</button>`,
+  perfil: semConta => `<div class="perfil-top"><div class="foto" id="fotoP">${fotoHTML(rascunho)}</div><h2>Como posso te chamar?</h2></div>
+    <label class="campo" style="margin-bottom:16px">Seu nome ou apelido<input id="nm" autocomplete="given-name" maxlength="24" value="${esc(rascunho.nome || '')}" placeholder="Ex.: Didi"></label>
+    <p class="rot">Escolha uma foto</p>
+    <div class="grade" id="grade">
+      <label class="av gal" title="Escolher da galeria"><input type="file" accept="image/*" hidden id="arq"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Galeria</span></label>
+      ${AVATARES.map(a => `<button class="av" data-av="${a.id}" aria-pressed="${rascunho.foto === 'av:' + a.id}" title="${a.nome}">${avatarSVG(a.id)}</button>`).join('')}
+    </div>
+    <button class="b cta" data-a="pronto">Começar a ler</button>
+    ${semConta ? '<p class="nota">Sem conta, tudo fica guardado só neste celular. Você pode entrar depois.</p>' : ''}`
+};
+let rascunho = {nome: '', foto: 'av:videira'}, passoAtual = null;
+
+async function mostrarPainel() {
+  const ob = $('.ob', palco);
+  trocarPasso('entrar', 0);
+  // a logo e a saudação abrem espaço para o painel que vem de baixo
+  anim($('.pular', palco), [{opacity: 1}, {opacity: 0}], {duration: 200});
+  // no espaço que sobra acima do painel: logo no terço de cima, saudação logo abaixo
+  const livre = innerHeight - ob.offsetHeight, H2 = innerHeight / 2;
+  const yLogo = Math.max(livre * .34, 70) - H2, yTxt = Math.max(livre * .34, 70) + 62 - (H2 + 104);
+  anim(logo, [{transform: getComputedStyle(logo).transform}, {transform: `translateY(${yLogo}px) scale(.62)`}], {duration: 800, easing: 'cubic-bezier(.65,0,.25,1)'});
+  for (const el of [$('.oi', palco), $('.sub', palco)]) anim(el, [{transform: getComputedStyle(el).transform, opacity: getComputedStyle(el).opacity}, {transform: `translateY(${yTxt}px) scale(.8)`, opacity: livre < 300 ? 0 : 1}], {duration: 800, easing: 'cubic-bezier(.65,0,.25,1)'});
+  anim($('.brilho', palco), [{opacity: .55}, {opacity: .25}], {duration: 800});
+  await anim(ob, [{transform: 'translateY(105%)'}, {transform: 'none'}], {duration: 820, delay: 120, easing: 'cubic-bezier(.16,1,.3,1)'});
+}
+
+function trocarPasso(nome, dir = 1, extra) {
+  const cx = $('.passos', palco), velho = cx.firstElementChild;
+  const novo = document.createElement('div'); novo.className = 'passo'; novo.innerHTML = PASSOS[nome](extra);
+  const h0 = cx.offsetHeight;
+  cx.append(novo); passoAtual = nome; ligarPasso(novo, nome);
+  if (!velho) return;
+  // passo mais alto (perfil): a saudação some para dar lugar ao painel
+  const cabe = innerHeight - ($('.ob', palco).offsetHeight - h0 + novo.offsetHeight) > 300;
+  for (const el of [$('.oi', palco), $('.sub', palco)]) anim(el, [{opacity: getComputedStyle(el).opacity}, {opacity: cabe ? 1 : 0}], {duration: 300});
+  velho.style.cssText = 'position:absolute;inset:0 0 auto 0';
+  const h1 = novo.offsetHeight;
+  anim(cx, [{height: h0 + 'px'}, {height: h1 + 'px'}], {duration: 520, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'none'});
+  anim(velho, [{transform: 'none', opacity: 1}, {transform: `translateX(${-dir * 28}%)`, opacity: 0}], {duration: 300, easing: 'cubic-bezier(.55,0,.75,.2)'}).then(() => velho.remove());
+  anim(novo, [{transform: `translateX(${dir * 36}%)`, opacity: 0}, {transform: 'none', opacity: 1}], {duration: 520, delay: 120, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'});
+}
+
+function ligarPasso(el, nome) {
+  el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => acao(b.dataset.a, b));
+  if (nome !== 'perfil') return;
+  const nm = $('#nm', el), foto = $('#fotoP', el);
+  nm.oninput = () => { rascunho.nome = nm.value.trim(); };
+  const pinta = () => {
+    el.querySelectorAll('[data-av]').forEach(b => b.setAttribute('aria-pressed', rascunho.foto === 'av:' + b.dataset.av));
+    foto.innerHTML = fotoHTML(rascunho);
+    anim(foto, [{transform: 'scale(.85)'}, {transform: 'scale(1.06)', offset: .6}, {transform: 'none'}], {duration: 420, easing: 'ease-out', fill: 'none'});
+  };
+  el.querySelectorAll('[data-av]').forEach(b => b.onclick = () => { rascunho.foto = 'av:' + b.dataset.av; pinta(); });
+  $('#arq', el).onchange = e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const img = new Image(); img.onload = () => {
+      const c = document.createElement('canvas'), S = 192, m = Math.min(img.width, img.height);
+      c.width = c.height = S; c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+      rascunho.foto = c.toDataURL('image/jpeg', .82); URL.revokeObjectURL(img.src); pinta();
+    };
+    img.src = URL.createObjectURL(f);
+  };
+}
+
+async function acao(a, b) {
+  if (a === 'google') {
+    b.innerHTML = '<span class="spin"></span>Abrindo o Google…'; await espera(900);
+    rascunho = {nome: 'Didi', foto: 'av:videira', conta: 'google'}; return trocarPasso('perfil', 1);
+  }
+  if (a === 'email') return trocarPasso('email', 1);
+  if (a === 'voltar') return trocarPasso('entrar', -1);
+  if (a === 'entrar-email' || a === 'criar') {
+    b.innerHTML = `<span class="spin"></span>${a === 'criar' ? 'Criando sua conta…' : 'Entrando…'}`; await espera(800);
+    rascunho = {nome: '', foto: 'av:videira', conta: 'email'}; return trocarPasso('perfil', 1);
+  }
+  if (a === 'semconta') { rascunho = {nome: '', foto: 'av:videira', conta: null}; return trocarPasso('perfil', 1, true); }
+  if (a === 'pronto') {
+    perfil = {...rascunho, nome: (rascunho.nome || '').split(/\s+/)[0]}; salvarPerfil();
+    document.activeElement && document.activeElement.blur();
+    const ob = $('.ob', palco);
+    $('.oi', palco).textContent = perfil.nome ? `Tudo pronto, ${perfil.nome}!` : 'Tudo pronto!';
+    $('.sub', palco).textContent = 'Vamos estudar?';
+    await anim(ob, [{transform: 'none'}, {transform: 'translateY(105%)'}], {duration: 520, easing: 'cubic-bezier(.55,0,.75,.2)'});
+    anim(logo, [{transform: getComputedStyle(logo).transform}, {transform: 'translateY(-60px) scale(1.05)'}], {duration: 700, easing: 'cubic-bezier(.65,0,.25,1)'});
+    for (const el of [$('.oi', palco), $('.sub', palco)]) anim(el, [{transform: getComputedStyle(el).transform, opacity: getComputedStyle(el).opacity}, {transform: 'translateY(-56px)', opacity: 1}], {duration: 700, easing: 'cubic-bezier(.65,0,.25,1)'});
+    await espera(1300);
+    entrarNoApp();
+  }
+}
+
+/* o vinho do palco encolhe e vira o topo do app; a logo voa para o canto */
+async function entrarNoApp() {
+  $('#app').hidden = false; mostrarInicio(true);
+  const topo = $('#topo'), H = topo.getBoundingClientRect().bottom, alvo = $('.marca img', topo).getBoundingClientRect();
+  const a = logo.getBoundingClientRect();
+  const dx = alvo.left + alvo.width / 2 - (a.left + a.width / 2), dy = alvo.top + alvo.height / 2 - (a.top + a.height / 2);
+  const cur = getComputedStyle(logo).transform;
+  for (const el of [$('.oi', palco), $('.sub', palco), $('.pular', palco)]) anim(el, [{opacity: getComputedStyle(el).opacity}, {opacity: 0}], {duration: 260, easing: 'ease-in'});
+  anim($('.brilho', palco), [{opacity: .5}, {opacity: 0}], {duration: 400});
+  anim($('.luz', palco), [{opacity: 1}, {opacity: 0}], {duration: 700});
+  const m = new DOMMatrix(cur);
+  anim(logo, [{transform: cur}, {transform: `translate(${m.e + dx * (1)}px, ${m.f + dy}px) scale(${alvo.width / 168})`}], {duration: 850, delay: 80, easing: 'cubic-bezier(.65,0,.25,1)'});
+  $('#tela').classList.remove('entra'); void $('#tela').offsetWidth;
+  await anim(palco, [{clipPath: 'inset(0 0 0 0)'}, {clipPath: `inset(0 0 ${innerHeight - H}px 0)`}], {duration: 850, delay: 80, easing: 'cubic-bezier(.65,0,.25,1)'});
+  $('#tela').classList.add('entra');
+  palco.hidden = true; palco.style.clipPath = '';
+  topo.querySelectorAll('.circ,.ola,.ola-sub,.busca').forEach((el, i) => anim(el, [{opacity: 0, transform: 'translateY(10px)'}, {opacity: 1, transform: 'none'}], {duration: 520, delay: i * 70, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'}));
+  palco.getAnimations({subtree: true}).forEach(x => x.cancel());
+}
+
+/* ================= app ================= */
+const topo = $('#topo'), tela = $('#tela');
+const SVGBUSCA = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+const SVGVOLTA = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
+let estado = {tela: 'inicio'};
+
+function limpaNomes() { document.querySelectorAll('[style*="view-transition-name"]').forEach(e => { if (e !== topo) e.style.viewTransitionName = ''; }); topo.style.viewTransitionName = 'topo'; }
+function trocar(fn, volta) {
+  if (!document.startViewTransition || RM) { fn(); limpaNomes(); return; }
+  document.documentElement.classList.toggle('volta', !!volta);
+  const t = document.startViewTransition(fn);
+  t.finished.finally(() => { document.documentElement.classList.remove('volta'); limpaNomes(); });
+}
+
+function mostrarInicio(semAnimar) {
+  estado = {tela: 'inicio'};
+  topo.className = 'band'; topo.style.viewTransitionName = 'topo'; topo.style.removeProperty('--cor');
+  document.querySelector('meta[name=theme-color]').content = '#5f0321';
+  const nome = perfil && perfil.nome;
+  topo.innerHTML = `<div class="linha"><a class="marca"><img src="../icones/logo-splash-192.png" alt="">Cepa</a>
+      <button class="circ" title="Tamanho da letra">Aa</button><button class="circ eu" title="Meu perfil">${fotoHTML(perfil)}</button></div>
+    <p class="ola">${nome ? `Olá, ${esc(nome)}` : 'Olá!'}</p><p class="ola-sub">O que vamos estudar hoje?</p>
+    <label class="busca">${SVGBUSCA}<input placeholder="Buscar em todos os livros" enterkeyhint="search"></label>`;
+  tela.className = 'band' + (semAnimar ? '' : ' entra');
+  const le = LIB.le, it = le && le.itens.find(x => x.k === marcador);
+  tela.innerHTML = `
+    <div style="--i:0"><a class="continuar" id="cont" style="--cor:${BK.le.cor}"><span class="lomb">LE</span>
+      <div><small>Continuar de onde parou</small><b>Questão 886</b><span class="ct">${it ? esc(it.b[0][1]) : 'Qual o verdadeiro sentido da palavra caridade, como a entendia Jesus?'}</span></div></a>
+    <a class="dia" id="dia"><small>Questão do dia · LE 908</small><p>Como se poderá determinar o limite onde as paixões deixam de ser boas para se tornarem más?</p><em>Ler a resposta →</em></a></div>
+    <h2 class="sec" style="--i:1">Estante</h2>
+    <div class="estante" style="--i:2">${LIVROS.map((b, i) => `<a class="livro-c${i ? '' : ' larga'}" data-b="${b.id}" style="--cor:${b.cor}"><span class="t">${esc(b.titulo)}</span><span class="m">${b.ano} · ${b.info}</span></a>`).join('')}</div>
+    <h2 class="sec" style="--i:3">Meus estudos</h2>
+    <div class="estudos" style="--i:4"><a class="est"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a><a class="est"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM6 8h8M6 11h8M6 14h5"/></svg>Aulas</a></div>`;
+  tela.querySelectorAll('[data-b]').forEach(a => a.onclick = () => abrirLivro(a.dataset.b, a));
+  $('#cont').onclick = e => abrirLivro('le', null, marcador, e.currentTarget);
+  $('#dia').onclick = e => abrirLivro('le', null, 'le:908', e.currentTarget);
+  if (!semAnimar) scrollTo(0, 0);
+}
+
+async function abrirLivro(bid, cartao, chave, origem) {
+  const d = await carregar(bid);
+  const k = chave || d.itens.find(x => x.n)?.k || d.itens[0].k;
+  limpaNomes();
+  if (cartao) cartao.style.viewTransitionName = 'capa';
+  if (origem) origem.style.viewTransitionName = 'pagina';
+  trocar(() => {
+    if (cartao) cartao.style.viewTransitionName = '';
+    if (origem) origem.style.viewTransitionName = '';
+    desenharLivro(bid, 'ler', k);
+    if (cartao) topo.style.viewTransitionName = 'capa';
+    if (origem) { const p = $('.page'); if (p) p.style.viewTransitionName = 'pagina'; }
+    scrollTo(0, 0);
+  });
+}
+
+function desenharLivro(bid, aba, k) {
+  const B = BK[bid]; estado = {tela: 'livro', bid, aba, k};
+  topo.className = 'band livro'; topo.style.setProperty('--cor', B.cor);
+  document.querySelector('meta[name=theme-color]').content = B.cor;
+  topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button><span style="margin-left:auto"></span><button class="circ" title="Tamanho da letra">Aa</button></div>
+    <p class="ltit">${esc(B.titulo)}</p><p class="lsub">Allan Kardec · ${B.ano}</p>
+    <div class="abas" id="abas"><span class="pilula"></span>${['ler', 'sumario'].map(t => `<button data-t="${t}" aria-pressed="${t === aba}">${t === 'ler' ? 'Ler' : 'Sumário'}</button>`).join('')}<button data-t="busca" aria-pressed="false">Buscar</button></div>`;
+  $('#vt').onclick = () => voltarInicio(bid);
+  posPilula(false);
+  topo.querySelectorAll('[data-t]').forEach(b => b.onclick = () => trocarAba(b.dataset.t));
+  tela.className = 'band';
+  if (aba === 'ler') leitura(k); else sumario();
+}
+function posPilula(animar) {
+  const p = $('.pilula'), b = $('#abas [aria-pressed=true]'); if (!p || !b) return;
+  if (!animar) p.style.transition = 'none';
+  p.style.left = b.offsetLeft + 'px'; p.style.width = b.offsetWidth + 'px';
+  if (!animar) { void p.offsetWidth; p.style.transition = ''; }
+}
+function trocarAba(t) {
+  if (t === 'busca' || t === estado.aba) return;
+  const dir = t === 'sumario' ? 1 : -1;
+  topo.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  posPilula(true);
+  estado.aba = t;
+  const velho = tela.firstElementChild;
+  anim(tela, [{opacity: 1, transform: 'none'}, {opacity: 0, transform: `translateX(${-dir * 24}px)`}], {duration: 180, easing: 'ease-in', fill: 'none'}).then(() => {
+    if (t === 'ler') leitura(estado.k); else sumario();
+    anim(tela, [{opacity: 0, transform: `translateX(${dir * 30}px)`}, {opacity: 1, transform: 'none'}], {duration: 420, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'none'});
+  });
+}
+function voltarInicio(bid) {
+  // o topo do livro é a "capa" que volta para o lugar dela na estante
+  limpaNomes(); topo.style.viewTransitionName = 'capa';
+  trocar(() => {
+    mostrarInicio(true);
+    topo.style.viewTransitionName = 'topo';
+    const c = tela.querySelector(`[data-b="${bid}"]`);
+    if (c) c.style.viewTransitionName = 'capa';
+    scrollTo(0, 0);
+  }, true);
+}
+
+function sumario() {
+  const d = LIB[estado.bid]; let h = '', p = -1;
+  d.caps.forEach((c, i) => {
+    if (c.p !== p) { p = c.p; if (d.partes[p]) h += `<p class="pt">${esc(d.partes[p])}</p>`; }
+    const pri = d.itens.find(x => x.c === i);
+    h += `<a data-k="${pri ? esc(pri.k) : ''}">${c.num ? `${esc(c.num)} – ` : ''}${esc(c.t)}<span>${pri && pri.n ? (BK[estado.bid].id === 'le' ? 'q. ' : 'it. ') + esc(pri.n) : ''}</span></a>`;
+  });
+  tela.innerHTML = `<div class="sum">${h}</div>`;
+  tela.querySelectorAll('[data-k]').forEach(a => a.onclick = () => { if (!a.dataset.k) return; estado.k = a.dataset.k; trocarAba('ler'); });
+}
+
+/* ---------- leitura com a folha que vira ---------- */
+function blocos(it) {
+  let pk = true;
+  return it.b.map(([t, x], i) => {
+    if (t === 'pg') return `<h2 class="qt">${esc(x)}</h2>`;
+    if (t === 'r') return `<div class="r">${i && it.b[i - 1][0] === 'r' ? '' : '<span class="lab">Resposta dos Espíritos</span>'}${esc(x)}</div>`;
+    if (t === 'k') { const l = pk ? '<span class="lab">Comentário de Kardec</span>' : ''; pk = false; return `<div class="k">${l}${esc(x)}</div>`; }
+    if (t === 's') return `<p class="tx" style="text-align:right;font-style:italic">— ${esc(x)}</p>`;
+    return `<p class="tx">${esc(x)}</p>`;
+  }).join('');
+}
+function cartaoItem(it) {
+  const d = LIB[estado.bid], c = d.caps[it.c];
+  return `<div class="num" style="--cor:${BK[estado.bid].cor}">${esc(it.n || '•')}${it.n ? `<small>${estado.bid === 'le' ? 'questão' : 'item'}</small>` : ''}</div>
+    <p class="crumb">${esc([c && c.t, it.s].filter(Boolean).join(' · '))}</p>${blocos(it)}`;
+}
+let ocupado = false;
+function leitura(k, dir, folha) {
+  const d = LIB[estado.bid], i = Math.max(0, d.itens.findIndex(x => x.k === k)), it = d.itens[i];
+  estado.k = it.k;
+  tela.innerHTML = `<div class="barra"><button class="btn" id="pv"${i ? '' : ' disabled'}>← Anterior</button><button class="btn" id="nx"${d.itens[i + 1] ? '' : ' disabled'}>Próximo →</button></div>
+    <div class="pager"><div class="page">${cartaoItem(it)}</div></div>`;
+  const pg = $('.page'), pager = $('.pager');
+  if (folha && !RM) virarFolha(pager, pg, folha, dir);
+  const vira = d1 => {
+    const alvo = d.itens[i + d1]; if (ocupado || !alvo) return;
+    const ang = parseFloat((pg.style.transform.match(/rotateY\((-?[\d.]+)deg\)/) || [])[1]) || 0;
+    const f = {html: pg.innerHTML, h: pg.offsetHeight, ang};
+    const top = tela.getBoundingClientRect().top + scrollY - 12; if (scrollY > top) scrollTo({top, behavior: 'instant'});
+    leitura(alvo.k, d1, f);
+  };
+  $('#pv').onclick = () => vira(-1); $('#nx').onclick = () => vira(1);
+  let x0 = null, y0 = 0, t0 = 0, dx = 0, lock = null;
+  pager.onpointerdown = e => { if (e.pointerType === 'mouse') return; x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); dx = 0; lock = null; };
+  pager.onpointermove = e => {
+    if (x0 === null) return; const ax = e.clientX - x0, ay = e.clientY - y0;
+    if (!lock && (Math.abs(ax) > 10 || Math.abs(ay) > 10)) { lock = Math.abs(ax) > Math.abs(ay) * 1.2 ? 'x' : 'y'; if (lock === 'x') try { pager.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (lock !== 'x') return; dx = ax; if ((!i && dx > 0) || (!d.itens[i + 1] && dx < 0)) dx *= .25;
+    const W = pg.offsetWidth, ang = Math.max(-75, Math.min(75, dx / W * 95));
+    pg.style.transformOrigin = dx < 0 ? 'left center' : 'right center';
+    pg.style.transform = `perspective(1800px) rotateY(${ang}deg)`;
+    pg.style.boxShadow = `${dx < 0 ? 18 : -18}px 0 40px rgba(0,0,0,${Math.min(Math.abs(ang) / 160, .35)})`;
+  };
+  pager.onpointerup = pager.onpointercancel = () => {
+    if (x0 === null) return; if (lock !== 'x') { x0 = null; return; }
+    const W = pg.offsetWidth, v = dx / (performance.now() - t0), d1 = dx < 0 ? 1 : -1;
+    if ((Math.abs(dx) > W * .22 || (Math.abs(v) > .45 && Math.abs(dx) > 50)) && d.itens[i + d1]) vira(d1);
+    else { const from = pg.style.transform; pg.style.transform = ''; pg.style.boxShadow = ''; if (from) anim(pg, [{transform: from}, {transform: 'none'}], {duration: 300, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'none'}); }
+    x0 = null;
+  };
+}
+function virarFolha(pager, pg, f, dir) {
+  const s = document.createElement('div'); s.className = 'page folha'; s.innerHTML = f.html; s.style.height = f.h + 'px';
+  const sh = document.createElement('div'); sh.className = 'sombra'; s.append(sh); pager.append(s); ocupado = true;
+  s.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
+  const fim = dir > 0 ? -100 : 100, ini = f.ang || 0, dur = 680 * (1 - Math.abs(ini) / 140);
+  s.animate([{transform: `perspective(1800px) rotateY(${ini}deg)`}, {transform: `perspective(1800px) rotateY(${fim * .55}deg)`, boxShadow: `${dir * 30}px 0 50px rgba(0,0,0,.26)`, offset: .55}, {transform: `perspective(1800px) rotateY(${fim}deg)`}],
+    {duration: dur, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards'}).onfinish = () => { s.remove(); ocupado = false; };
+  sh.animate([{opacity: 0}, {opacity: .55}], {duration: dur, easing: 'ease-in', fill: 'forwards'});
+  pg.animate([{filter: 'brightness(.85)'}, {filter: 'none'}], {duration: dur, easing: 'ease-out'});
+}
+
+/* ---------- menu da prévia ---------- */
+$('#pvb').onclick = () => { $('#pvm').hidden = !$('#pvm').hidden; };
+document.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => {
+  $('#pvm').hidden = true;
+  if (b.dataset.pv === 'novo') { perfil = null; salvarPerfil(); rascunho = {nome: '', foto: 'av:videira'}; abertura('novo'); }
+  else { if (!perfil) { perfil = {nome: 'Didi', foto: 'av:videira'}; salvarPerfil(); } abertura('volta'); }
+});
+
+carregar('le').catch(() => {});
+abertura(perfil ? 'volta' : 'novo');
+</script>
+</body>
+</html>
