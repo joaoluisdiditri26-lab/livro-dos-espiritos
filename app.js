@@ -185,7 +185,7 @@ function failMsg() { out.innerHTML = `<p class="empty">Não consegui abrir o liv
 
 /* leitura de um item, com arrastar para os lados */
 let busy = false;
-async function openUnit(k, dir) {
+async function openUnit(k, dir, folha) {
   const bid = bookOfKey(k); if (!BK[bid]) return showHome();
   if (!LIB[bid]) { loadingMsg(); try { await loadBook(bid); } catch (_) { return failMsg(); } }
   const it = unitOf(k); if (!it) { out.innerHTML = `<p class="empty">Não encontrei esse trecho.</p>`; return; }
@@ -208,13 +208,15 @@ async function openUnit(k, dir) {
   $('#fv').onclick = () => toggleFav(k);
   $('#cp').onclick = async e => { ev('copiou'); try { await navigator.clipboard.writeText(plain(it)); e.target.textContent = 'Copiado'; } catch (_) { e.target.textContent = 'Não deu'; } setTimeout(() => e.target.textContent = 'Copiar', 1800); };
   const pg = $('.page'), pager = $('.pager'), pl = $('.pl'), pr = $('.pr');
-  if (dir) { const top = out.getBoundingClientRect().top + scrollY - 12; if (scrollY > top) scrollTo(0, top); if (!RM) pg.animate([{transform: `translateX(${dir * 32}%)`, opacity: 0}, {transform: 'none', opacity: 1}], {duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)'}); }
-  else scrollTo(0, 0);
+  if (dir) {
+    const top = out.getBoundingClientRect().top + scrollY - 12; if (scrollY > top) scrollTo(0, top);
+    if (folha && !RM) virarFolha(pager, pg, folha, dir);
+  } else scrollTo(0, 0);
   function turn(d1) {
     const tgt = d.itens[it.i + d1]; if (busy || !tgt) return; ev('virou-pagina'); busy = true;
-    const W = pg.offsetWidth, cs = getComputedStyle(pg);
-    const a = pg.animate([{transform: cs.transform === 'none' ? 'none' : cs.transform, opacity: cs.opacity}, {transform: `translateX(${-d1 * W}px) rotate(${-d1 * 4}deg)`, opacity: 0}], {duration: RM ? 0 : 200, easing: 'ease-in', fill: 'forwards'});
-    a.onfinish = () => { busy = false; openUnit(tgt.k, d1); };
+    const ang = parseFloat((pg.style.transform.match(/rotateY\((-?[\d.]+)deg\)/) || [])[1]) || 0;
+    const folha = {html: pg.innerHTML, h: pg.offsetHeight, ang, marked: pager.classList.contains('marked')};
+    busy = false; openUnit(tgt.k, d1, folha);
   }
   view.turn = turn;
   let x0 = null, y0 = 0, t0 = 0, dx = 0, lock = null;
@@ -223,18 +225,42 @@ async function openUnit(k, dir) {
     if (x0 === null) return; const ax = e.clientX - x0, ay = e.clientY - y0;
     if (!lock && (Math.abs(ax) > 10 || Math.abs(ay) > 10)) { lock = Math.abs(ax) > Math.abs(ay) * 1.2 ? 'x' : 'y'; if (lock === 'x') try { pager.setPointerCapture(e.pointerId); } catch (_) {} }
     if (lock !== 'x') return; dx = ax; if ((!prev && dx > 0) || (!next && dx < 0)) dx *= .25; const W = pg.offsetWidth;
-    pg.style.transform = `translateX(${dx}px) rotate(${dx / W * 4}deg)`; pg.style.opacity = 1 - Math.min(Math.abs(dx) / W, 1) * .5;
+    // a folha levanta pela borda oposta ao dedo
+    const ang = Math.max(-75, Math.min(75, dx / W * 95));
+    pg.style.transformOrigin = dx < 0 ? 'left center' : 'right center';
+    pg.style.transform = RM ? `translateX(${dx}px)` : `perspective(1800px) rotateY(${ang}deg)`;
+    pg.style.boxShadow = RM ? '' : `${dx < 0 ? 18 : -18}px 0 40px rgba(0,0,0,${Math.min(Math.abs(ang) / 160, .35)})`;
     if (pl) pl.style.opacity = dx > 0 ? Math.min(dx / (W * .3), 1) : 0; if (pr) pr.style.opacity = dx < 0 ? Math.min(-dx / (W * .3), 1) : 0;
   });
   const end = () => {
     if (x0 === null) return; if (lock !== 'x') { x0 = null; return; }
     const W = pg.offsetWidth, v = dx / (performance.now() - t0), d1 = dx < 0 ? 1 : -1;
     if ((Math.abs(dx) > W * .22 || (Math.abs(v) > .45 && Math.abs(dx) > 50)) && d.itens[it.i + d1]) turn(d1);
-    else { const from = pg.style.transform; pg.style.transform = ''; pg.style.opacity = ''; if (pl) pl.style.opacity = 0; if (pr) pr.style.opacity = 0; if (!RM && from) pg.animate([{transform: from}, {transform: 'none'}], {duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)'}); }
+    else { const from = pg.style.transform; pg.style.transform = ''; pg.style.boxShadow = ''; if (pl) pl.style.opacity = 0; if (pr) pr.style.opacity = 0; if (!RM && from) pg.animate([{transform: from}, {transform: 'none'}], {duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)'}); }
     x0 = null;
   };
   pager.addEventListener('pointerup', end); pager.addEventListener('pointercancel', end);
 }
+/* a folha antiga vira por cima da página nova, como num livro */
+function virarFolha(pager, pg, f, dir) {
+  const sheet = document.createElement('div');
+  sheet.className = 'page folha'; sheet.setAttribute('aria-hidden', 'true'); sheet.innerHTML = f.html;
+  sheet.style.height = f.h + 'px';
+  const sh = document.createElement('div'); sh.className = 'sombra'; sheet.append(sh);
+  pager.classList.add('virando'); pager.append(sheet);
+  const o = dir > 0 ? 'left center' : 'right center', fim = dir > 0 ? -100 : 100;
+  sheet.style.transformOrigin = o;
+  const ini = f.ang || 0, dur = 620 * (1 - Math.abs(ini) / 140);
+  const a = sheet.animate([
+    {transform: `perspective(1800px) rotateY(${ini}deg)`, boxShadow: '0 0 0 rgba(0,0,0,0)'},
+    {transform: `perspective(1800px) rotateY(${fim * .55}deg)`, boxShadow: `${dir * 30}px 0 50px rgba(0,0,0,.28)`, offset: .55},
+    {transform: `perspective(1800px) rotateY(${fim}deg)`, boxShadow: '0 0 0 rgba(0,0,0,0)'}],
+    {duration: dur, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards'});
+  sh.animate([{opacity: 0}, {opacity: .55}], {duration: dur, easing: 'ease-in', fill: 'forwards'});
+  pg.animate([{filter: 'brightness(.82)'}, {filter: 'none'}], {duration: dur, easing: 'ease-out'});
+  a.onfinish = () => { sheet.remove(); pager.classList.remove('virando'); };
+}
+
 addEventListener('keydown', e => { if (view.name !== 'ler' || document.activeElement === $('#q') || !view.turn) return; if (e.key === 'ArrowRight') view.turn(1); if (e.key === 'ArrowLeft') view.turn(-1); });
 
 /* sumário do livro */

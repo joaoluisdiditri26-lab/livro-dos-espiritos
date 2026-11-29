@@ -122,6 +122,9 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .secs a span{font:14px Inter,system-ui,sans-serif;color:var(--soft);white-space:nowrap}
 .pager{position:relative;touch-action:pan-y;overflow:hidden;margin-inline:-8px;padding-inline:8px}
 .page{position:relative;z-index:1;background:var(--bg);will-change:transform}
+.page.folha{position:absolute;inset:0 8px auto 8px;z-index:3;overflow:hidden;backface-visibility:hidden;pointer-events:none}
+.folha .sombra{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 40%,rgba(0,0,0,.25))}
+.pager.virando .peek{opacity:0!important}
 .peek{position:absolute;top:10px;z-index:0;font-weight:500;font-size:clamp(34px,8vw,70px);line-height:1;color:var(--soft);opacity:0;pointer-events:none}
 .peek small{display:block;font:500 13px Inter,system-ui,sans-serif;margin-top:6px}
 .pl{left:12px}.pr{right:12px;text-align:right}
@@ -178,10 +181,52 @@ footer{border-top:1px solid var(--line);padding-block:26px calc(30px + env(safe-
 footer p{margin:0 0 8px;max-width:76ch}
 footer b{color:var(--ink);font-weight:600}
 @media(max-width:640px){.brand img{width:52px;height:52px;border-radius:12px}.item,.res .item,.mini{grid-template-columns:minmax(0,1fr);gap:4px}.num{text-align:left;font-size:52px}.res .num{font-size:38px}.num small{display:inline;margin-left:8px}.r{padding:10px 14px}.k{padding-left:0}.aula-f{grid-template-columns:minmax(0,1fr)}.bar .btns .btn{padding:0 13px}}
+
+/* abertura */
+#ola{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;background:rgba(95,3,33,1);background-image:radial-gradient(circle at 50% 42%,#8c0b3c 0,#6a0428 38%,#5f0321 70%);color:#fbe9cf;text-align:center;cursor:pointer;overflow:hidden}
+#ola .ola-logo{width:min(58vw,260px);height:auto;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 71%);mask-image:radial-gradient(circle,#000 58%,transparent 71%);animation:olaLogo 1.1s cubic-bezier(.2,.8,.2,1) both}
+#ola .ola-luz{position:absolute;left:50%;top:42%;width:min(90vw,420px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.28),rgba(255,214,120,0) 62%);animation:olaLuz 2.4s ease-out both}
+#ola .ola-oi{margin:10px 0 0;font:600 clamp(34px,9vw,52px)/1.1 Literata,Georgia,serif;letter-spacing:-.01em;animation:olaTxt .8s .55s cubic-bezier(.2,.8,.2,1) both}
+#ola .ola-sub{margin:0;font:500 clamp(18px,4.6vw,22px)/1.4 Inter,system-ui,sans-serif;opacity:.88;animation:olaTxt .8s .85s cubic-bezier(.2,.8,.2,1) both}
+@keyframes olaLogo{from{opacity:0;transform:scale(.82) translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes olaLuz{0%{opacity:0;scale:.6}45%{opacity:1;scale:1}100%{opacity:.7;scale:1.08}}
+@keyframes olaTxt{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.com-ola #out{opacity:0}
+.ola-saindo #out{opacity:1;animation:olaApp .7s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes olaApp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){#ola *{animation:none!important}.ola-saindo #out{animation:none}}
 </style>
 <script>try{var f=+localStorage.getItem("cepa-fonte");if(f>=15&&f<=30)document.documentElement.style.setProperty("--fs",f+"px")}catch(e){}</script>
 </head>
 <body>
+<div id="ola" hidden aria-live="polite">
+  <div class="ola-luz"></div>
+  <img class="ola-logo" src="icones/logo-512.png" width="512" height="512" alt="">
+  <p class="ola-oi"></p>
+  <p class="ola-sub">Boas-vindas à Cepa.</p>
+</div>
+<script>
+/* abertura: aparece cada vez que o app é aberto; um toque pula */
+(function(){
+  var el=document.getElementById('ola'), nome='';
+  try{ if(sessionStorage.getItem('cepa-ola'))return; sessionStorage.setItem('cepa-ola','1'); nome=localStorage.getItem('cepa-nome')||''; }catch(e){}
+  el.querySelector('.ola-oi').textContent = nome ? 'Olá, '+nome+'!' : 'Olá!';
+  el.hidden=false; document.documentElement.classList.add('com-ola');
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches, feito=false;
+  function sair(){
+    if(feito)return; feito=true;
+    var logo=el.querySelector('.ola-logo'), alvo=document.querySelector('#brand img'), r=alvo&&alvo.getBoundingClientRect();
+    var dur=rm?200:700;
+    if(!rm&&r&&r.width){ var a=logo.getBoundingClientRect();
+      logo.animate([{transform:'none'},{transform:'translate('+(r.left+r.width/2-a.left-a.width/2)+'px,'+(r.top+r.height/2-a.top-a.height/2)+'px) scale('+(r.width/a.width)+')',borderRadius:'14px'}],{duration:dur,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'}); }
+    el.querySelectorAll('.ola-oi,.ola-sub,.ola-luz').forEach(function(x){x.animate([{opacity:1},{opacity:0}],{duration:dur*.5,fill:'forwards'})});
+    el.animate([{backgroundColor:'rgba(95,3,33,1)'},{backgroundColor:'rgba(95,3,33,0)'}],{duration:dur,easing:'ease-in',fill:'forwards'}).onfinish=function(){el.remove();document.documentElement.classList.remove('com-ola')};
+    document.documentElement.classList.add('ola-saindo');
+  }
+  el.addEventListener('click',sair);
+  setTimeout(sair, rm?1200:2600);
+})();
+</script>
 <header class="band" id="hdr">
   <div class="wrap">
     <div class="top">

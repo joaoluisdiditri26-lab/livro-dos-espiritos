@@ -61,6 +61,11 @@ async function iniciar() {
   A.onAuthStateChanged(auth, u => {
     if (unsub) { unsub(); unsub = null; }
     user = u; rotulo();
+    // primeiro nome para a abertura ("Olá, Didi!")
+    try {
+      const nome = u ? ((u.displayName || '').trim().split(/\s+/)[0] || '') : '';
+      if (nome) localStorage.setItem('cepa-nome', nome); else if (!u) localStorage.removeItem('cepa-nome');
+    } catch (_) {}
     if (u && window.ev) window.ev('conectado');
     if (!u) { ref = null; window.LDE.setPush(null); if (dlg.open) desenhar(); return; }
     ref = F.doc(db, 'usuarios', u.uid);
