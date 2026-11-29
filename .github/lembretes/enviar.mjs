@@ -1,5 +1,5 @@
 // Envia o lembrete diário da Cepa ("Vamos estudar o Evangelho de Jesus hoje?").
-// Roda de hora em hora pelo GitHub Actions. Cada pessoa que ativou o lembrete no app tem um documento
+// Roda a cada 5 minutos pelo GitHub Actions. Cada pessoa que ativou o lembrete no app tem um documento
 // em lembretes/{id} com a inscrição de push do celular, a hora escolhida e o fuso dela.
 // As chaves de envio (VAPID) são criadas na primeira vez e ficam em config/vapid (ninguém lê pelo app);
 // a parte pública vai para publico/vapid, que o app usa para se inscrever.
@@ -13,7 +13,7 @@ const db = admin.firestore();
 
 const TITULO = 'Vamos estudar o Evangelho de Jesus hoje?';
 const CORPO = 'Toque para abrir a Cepa e continuar de onde parou.';
-const JANELA = 3;   // o GitHub às vezes atrasa a execução: quem não recebeu na hora certa recebe até 3 horas depois
+const JANELA = 180;   // minutos: o GitHub às vezes atrasa a execução; quem não recebeu na hora certa recebe até 3 horas depois
 
 let cfg = (await db.doc('config/vapid').get()).data();
 if (!cfg) {
@@ -27,8 +27,8 @@ webpush.setVapidDetails('https://joaoluisdiditri26-lab.github.io/livro-dos-espir
 
 const agora = new Date();
 const local = fuso => {
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: fuso, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23'}).formatToParts(agora).map(x => [x.type, x.value]));
-  return {dia: `${p.year}-${p.month}-${p.day}`, hora: +p.hour};
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: fuso, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(agora).map(x => [x.type, x.value]));
+  return {dia: `${p.year}-${p.month}-${p.day}`, min: +p.hour * 60 + +p.minute};
 };
 const teste = process.env.TESTE_ID || '';   // botão "Run workflow" com um id: manda só para ele, agora
 
@@ -37,7 +37,7 @@ let enviados = 0, removidos = 0, falhas = 0;
 for (const d of docs.docs) {
   const x = d.data();
   let L; try { L = local(x.fuso || 'America/Sao_Paulo'); } catch (_) { L = local('America/Sao_Paulo'); }
-  const naHora = L.hora >= x.hora && L.hora < x.hora + JANELA && x.ultimo !== L.dia;
+  const alvo = x.hora * 60 + (x.minuto || 0), naHora = L.min >= alvo && L.min < alvo + JANELA && x.ultimo !== L.dia;
   if (teste ? d.id !== teste : !naHora) continue;
   try {
     await webpush.sendNotification(x.sub, JSON.stringify({titulo: TITULO, corpo: CORPO, abrir: x.abrir || './'}), {TTL: 6 * 3600, urgency: 'normal'});

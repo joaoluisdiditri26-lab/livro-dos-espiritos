@@ -423,6 +423,13 @@ html.tema-vt::view-transition-group(*){animation-duration:0s}
 .lb-msg{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--leaf);margin:2px 0 6px;min-height:22px}
 .lb-msg.erro{color:light-dark(#b3261e,#ff8a80)}
 .lemb .lk{display:block;margin:0 auto}
+.relogio{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;height:220px;margin:0 0 18px;border-radius:20px;background:var(--panel);border:1px solid var(--line);overflow:hidden;-webkit-user-select:none;user-select:none}
+.relogio .faixa{position:absolute;left:14px;right:14px;top:50%;height:46px;margin-top:-23px;border-radius:12px;background:color-mix(in srgb,var(--capa2) 12%,transparent);border:1px solid color-mix(in srgb,var(--capa2) 22%,transparent);pointer-events:none}
+.roda{position:relative;width:88px;height:100%;overflow-y:scroll;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);overscroll-behavior:contain;outline:none;scroll-snap-type:y mandatory}
+.roda::-webkit-scrollbar{display:none}
+.roda .rd-pad{height:88px}
+.roda .rd-i{scroll-snap-align:center;height:44px;display:grid;place-items:center;font:600 30px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);cursor:pointer;will-change:transform,opacity}
+.relogio .dp{position:relative;font:700 30px/1 Inter,system-ui,sans-serif;color:var(--ink);margin-top:-4px}
 /* transições entre telas (View Transitions) */
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:var(--e-move)}
 ::view-transition-old(root){animation:vtSai .22s var(--e-sai) both}
@@ -463,7 +470,7 @@ html.volta::view-transition-new(root){animation-name:vtEntraV}
 <div class="pv"><button type="button" id="pvb">Prévia ▾</button>
   <div class="m" id="pvm" hidden>
     <p>Esta é só uma prévia. O login é simulado e nada é salvo de verdade.</p>
-    <p><b>Versão de 29/11, 20h30</b> · lembrete diário (sininho)</p>
+    <p><b>Versão de 29/11, 20h45</b> · relógio de rodinhas no lembrete</p>
     <button data-pv="novo">Ver de novo como quem acabou de instalar</button>
     <button data-pv="volta">Ver como quem já usa (abertura do dia a dia)</button>
 
@@ -1856,7 +1863,7 @@ function suportePush() {
 const b64url = s => { const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
 async function idDoAparelho(endpoint) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint)); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 async function registroSW() { await navigator.serviceWorker.register('../sw.js', {scope: '../'}); return navigator.serviceWorker.ready; }
-async function ativarLembrete(hora) {
+async function ativarLembrete(hora, minuto) {
   const sup = suportePush(); if (sup !== 'ok') throw new Error(sup);
   const perm = await Notification.requestPermission(); if (perm !== 'granted') throw new Error('negado');
   const reg = await registroSW();
@@ -1869,22 +1876,18 @@ async function ativarLembrete(hora) {
   const j = sub.toJSON(), id = await idDoAparelho(j.endpoint);
   const fields = {
     sub: {mapValue: {fields: {endpoint: {stringValue: j.endpoint}, keys: {mapValue: {fields: {p256dh: {stringValue: j.keys.p256dh}, auth: {stringValue: j.keys.auth}}}}}}},
-    hora: {integerValue: String(hora)}, fuso: {stringValue: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo'},
+    hora: {integerValue: String(hora)}, minuto: {integerValue: String(minuto)}, fuso: {stringValue: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Sao_Paulo'},
     abrir: {stringValue: './previa/'}, atualizado: {timestampValue: new Date().toISOString()}
   };
   const w = await fetch(FS + 'lembretes/' + id + '?key=' + FB.chave, {method: 'PATCH', headers: {'content-type': 'application/json'}, body: JSON.stringify({fields})}).catch(() => null);
   if (!w || !w.ok) throw new Error(w ? 'servidor' : 'rede');
-  lembrete = {hora, id}; gravaLembrete();
+  lembrete = {hora, minuto, id}; gravaLembrete();
 }
 async function desativarLembrete() {
   const id = lembrete && lembrete.id;
   if (id) await fetch(FS + 'lembretes/' + id + '?key=' + FB.chave, {method: 'DELETE'}).catch(() => {});
   try { const reg = await navigator.serviceWorker.getRegistration('../'); const s = reg && await reg.pushManager.getSubscription(); if (s) await s.unsubscribe(); } catch (_) {}
   lembrete = null; gravaLembrete();
-}
-async function lembreteTeste() {
-  const reg = await registroSW();
-  return reg.showNotification(LEMBRETE_TIT, {body: LEMBRETE_TXT, icon: '../icones/logo-192.png', badge: '../icones/badge-96.png', tag: 'lembrete-diario', renotify: true, lang: 'pt-BR', data: {abrir: './previa/'}});
 }
 const ERRO_LEMBRETE = {
   ios: 'No iPhone, os lembretes funcionam com a Cepa instalada na tela de início: no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Abra a Cepa por lá e ative aqui.',
@@ -1893,43 +1896,64 @@ const ERRO_LEMBRETE = {
   servidor: 'Os lembretes ainda estão sendo preparados. Tente de novo mais tarde.',
   rede: 'Sem internet agora. Conecte e tente de novo.'
 };
-const HORAS = [6, 7, 9, 12, 15, 18, 20, 21];
-const nomeHora = h => `${h}h`;
-function pintarSino() { const s = $('#sino'); if (s) { s.classList.toggle('ativo', !!lembrete); s.setAttribute('aria-label', lembrete ? `Lembrete diário ativo às ${nomeHora(lembrete.hora)}` : 'Ativar lembrete diário'); } }
-function abrirLembrete() {
-  let hora = lembrete ? lembrete.hora : 20;
-  const v = document.createElement('div'); v.id = 'veu'; v.className = 'veu-rf';
-  v.innerHTML = `<section class="ob lemb" role="dialog" aria-label="Lembrete diário"><div class="alca"></div><div class="passo"></div></section>`;
-  document.body.append(v);
-  const sh = $('.ob', v), corpo = $('.passo', v);
-  const desenha = msg => {
-    const ativo = !!lembrete, mudou = ativo && hora !== lembrete.hora;
-    corpo.innerHTML = `<h2>Lembrete diário</h2>
-      <p class="t">${ativo ? `Ativo: todo dia, às <b>${nomeHora(lembrete.hora)}</b>, chega esta notificação no seu celular.` : 'Todo dia, no horário que você escolher, a Cepa manda uma notificação no seu celular:'}</p>
-      <div class="notif"><img src="../icones/logo-192.png" alt=""><div><small>Cepa · agora</small><b>${LEMBRETE_TIT}</b><span>${LEMBRETE_TXT}</span></div></div>
-      <p class="lb-t">Horário</p>
-      <div class="horas" role="radiogroup" aria-label="Horário do lembrete">${HORAS.map(h => `<button type="button" role="radio" data-h="${h}" aria-checked="${h === hora}">${nomeHora(h)}</button>`).join('')}
-        <label class="outra"><span>Outro</span><select aria-label="Outro horário">${Array.from({length: 24}, (_, h) => `<option value="${h}"${h === hora ? ' selected' : ''}>${nomeHora(h)}</option>`).join('')}</select></label></div>
-      ${ativo ? `${mudou ? `<button class="b cta" data-a="ativar">Mudar para as ${nomeHora(hora)}</button>` : ''}<button class="b" data-a="teste">Enviar um teste agora</button><button class="b" data-a="desligar">Desativar lembrete</button>`
-        : `<button class="b cta" data-a="ativar">${SVGSINO}Ativar lembrete às ${nomeHora(hora)}</button>`}
-      <p class="lb-msg" aria-live="polite">${msg || ''}</p>
-      <button class="lk" data-a="fechar">Fechar</button>`;
-    corpo.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { hora = +b.dataset.h; desenha(); });
-    $('select', corpo).onchange = e => { hora = +e.target.value; desenha(); };
-    const out = $('.outra', corpo); out.classList.toggle('on', !HORAS.includes(hora));
-    const at = $('[data-a=ativar]', corpo);
-    if (at) at.onclick = async () => {
-      at.disabled = true; at.innerHTML = '<span class="spin"></span>Ativando…';
-      try { await ativarLembrete(hora); pintarSino(); desenha(`Pronto! Todo dia às ${nomeHora(hora)} você recebe o lembrete.`); }
-      catch (e) { desenha(''); const m = $('.lb-msg', corpo); m.textContent = ERRO_LEMBRETE[e.message] || 'Não deu certo agora. Tente de novo.'; m.classList.add('erro'); }
-    };
-    const te = $('[data-a=teste]', corpo); if (te) te.onclick = async () => { try { await lembreteTeste(); $('.lb-msg', corpo).textContent = 'Enviado! Olhe a barra de notificações do celular.'; } catch (_) { $('.lb-msg', corpo).textContent = ERRO_LEMBRETE.negado; } };
-    const de = $('[data-a=desligar]', corpo); if (de) de.onclick = async () => { await desativarLembrete(); pintarSino(); desenha('Lembrete desativado. Pode ativar de novo quando quiser.'); };
-    $('[data-a=fechar]', corpo).onclick = fechar;
+const dois = n => String(n).padStart(2, '0');
+const nomeHora = (h, m = 0) => `${dois(h)}:${dois(m || 0)}`;
+const MINUTOS = Array.from({length: 12}, (_, i) => i * 5);   // de 5 em 5, como o envio roda a cada 5 minutos
+function pintarSino() { const s = $('#sino'); if (s) { s.classList.toggle('ativo', !!lembrete); s.setAttribute('aria-label', lembrete ? `Lembrete diário ativo às ${nomeHora(lembrete.hora, lembrete.minuto)}` : 'Ativar lembrete diário'); } }
+/* relógio de rodinhas (como o do WhatsApp/iPhone): arrasta para cima e para baixo e para no número certinho */
+function roda(el, valores, inicial, aoMudar) {
+  const A = 44;   // altura de cada número
+  el.innerHTML = `<div class="rd-pad"></div>${valores.map(v => `<div class="rd-i">${dois(v)}</div>`).join('')}<div class="rd-pad"></div>`;
+  const itens = [...el.querySelectorAll('.rd-i')];
+  let atual = Math.max(0, valores.indexOf(inicial)), raf = 0;
+  const pinta = () => {
+    raf = 0; const pos = el.scrollTop / A;
+    itens.forEach((it, i) => { const d = Math.max(-2.6, Math.min(2.6, i - pos)); it.style.transform = `perspective(400px) rotateX(${-d * 22}deg) scale(${1 - Math.abs(d) * .08})`; it.style.opacity = Math.max(.12, 1 - Math.abs(d) * .34); });
+    const i = Math.max(0, Math.min(valores.length - 1, Math.round(pos)));
+    if (i !== atual) { atual = i; try { navigator.vibrate && navigator.vibrate(4); } catch (_) {} aoMudar(valores[i]); }
   };
+  el.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(pinta); }, {passive: true});
+  itens.forEach((it, i) => it.onclick = () => el.scrollTo({top: i * A, behavior: 'smooth'}));
+  el.tabIndex = 0;
+  el.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); el.scrollTo({top: Math.max(0, Math.min(valores.length - 1, atual + (e.key === 'ArrowDown' ? 1 : -1))) * A, behavior: 'smooth'}); } };
+  requestAnimationFrame(() => { el.scrollTop = atual * A; pinta(); });
+}
+function abrirLembrete() {
+  let hora = lembrete ? lembrete.hora : 20, minuto = lembrete ? (lembrete.minuto || 0) : 0;
+  const v = document.createElement('div'); v.id = 'veu'; v.className = 'veu-rf';
+  v.innerHTML = `<section class="ob lemb" role="dialog" aria-label="Lembrete diário"><div class="alca"></div><div class="passo">
+    <h2>Lembrete diário</h2>
+    <p class="t" id="lb-st"></p>
+    <div class="notif"><img src="../icones/logo-192.png" alt=""><div><small>Cepa · agora</small><b>${LEMBRETE_TIT}</b><span>${LEMBRETE_TXT}</span></div></div>
+    <p class="lb-t">Horário</p>
+    <div class="relogio"><div class="faixa" aria-hidden="true"></div><div class="roda" id="rd-h" role="listbox" aria-label="Hora"></div><span class="dp">:</span><div class="roda" id="rd-m" role="listbox" aria-label="Minutos"></div></div>
+    <div id="lb-bts"></div>
+    <p class="lb-msg" aria-live="polite"></p>
+    <button class="lk" data-a="fechar">Fechar</button></div></section>`;
+  document.body.append(v);
+  const sh = $('.ob', v), msg = $('.lb-msg', v);
+  const botoes = () => {
+    const ativo = !!lembrete, mudou = ativo && (hora !== lembrete.hora || minuto !== (lembrete.minuto || 0));
+    $('#lb-st', v).innerHTML = ativo ? `Ativo: todo dia, às <b>${nomeHora(lembrete.hora, lembrete.minuto)}</b>, chega esta notificação no seu celular.` : 'Todo dia, no horário que você escolher, a Cepa manda uma notificação no seu celular:';
+    const bx = $('#lb-bts', v);
+    bx.innerHTML = ativo ? `${mudou ? `<button class="b cta" data-a="ativar">Mudar para as ${nomeHora(hora, minuto)}</button>` : ''}<button class="b" data-a="desligar">Desativar lembrete</button>`
+      : `<button class="b cta" data-a="ativar">${SVGSINO}Ativar lembrete às ${nomeHora(hora, minuto)}</button>`;
+    const at = $('[data-a=ativar]', bx);
+    if (at) at.onclick = async () => {
+      at.disabled = true; at.innerHTML = '<span class="spin"></span>Ativando…'; msg.textContent = ''; msg.classList.remove('erro');
+      try { await ativarLembrete(hora, minuto); pintarSino(); botoes(); msg.textContent = `Pronto! Todo dia às ${nomeHora(hora, minuto)} você recebe o lembrete.`; }
+      catch (e) { botoes(); msg.textContent = ERRO_LEMBRETE[e.message] || 'Não deu certo agora. Tente de novo.'; msg.classList.add('erro'); }
+    };
+    const de = $('[data-a=desligar]', bx); if (de) de.onclick = async () => { await desativarLembrete(); pintarSino(); botoes(); msg.classList.remove('erro'); msg.textContent = 'Lembrete desativado. Pode ativar de novo quando quiser.'; };
+  };
+  // só o texto do botão acompanha a rodinha; nada pisca enquanto a pessoa gira
+  const mudouHora = () => { const at = $('[data-a=ativar]', v); if (!lembrete && at && !at.disabled) at.innerHTML = `${SVGSINO}Ativar lembrete às ${nomeHora(hora, minuto)}`; else if (lembrete) botoes(); };
+  roda($('#rd-h', v), Array.from({length: 24}, (_, i) => i), hora, x => { hora = x; mudouHora(); });
+  roda($('#rd-m', v), MINUTOS, MINUTOS.includes(minuto) ? minuto : 0, x => { minuto = x; mudouHora(); });
+  botoes();
   const fechar = () => { if (RM) return v.remove(); v.animate([{background: 'rgba(20,0,8,.5)'}, {background: 'rgba(20,0,8,0)'}], {duration: 260, fill: 'forwards'}); sh.animate([{transform: 'none'}, {transform: 'translateY(100%)'}], {duration: 300, easing: 'cubic-bezier(.55,0,.75,.2)', fill: 'forwards'}).finished.then(() => v.remove()); };
   v.onclick = e => { if (e.target === v) fechar(); };
-  desenha();
+  $('[data-a=fechar]', v).onclick = fechar;
   if (!RM) { v.animate([{background: 'rgba(20,0,8,0)'}, {background: 'rgba(20,0,8,.5)'}], {duration: 300}); sh.animate([{transform: 'translateY(100%)'}, {transform: 'none'}], {duration: 520, easing: 'cubic-bezier(.16,1,.3,1)'}); }
 }
 
