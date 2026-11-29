@@ -193,6 +193,7 @@ footer b{color:var(--ink);font-weight:600}
 <script>
 {
 const $=s=>document.querySelector(s);
+const ev=n=>{try{window.ev&&window.ev(n)}catch(_){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nc=c=>{const n=c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return n.length===1?n:c.toLowerCase()};
 const norm=s=>s.split('').map(nc).join('');
@@ -209,7 +210,7 @@ $('#mF').onclick=()=>showFavs();
 $('#mL').onclick=()=>showAula();
 $('#chips').innerHTML=TOPICS.map(t=>`<button type="button">${esc(t)}</button>`).join('');
 $('#chips').onclick=e=>{if(e.target.tagName==='BUTTON'){q.value=e.target.textContent;search(q.value)}};
-$('#f').onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(mode!=='A'){const m=v.match(/^(\d{1,4})\s*([a-z])?/i);if(m&&!/^\d+\s*[a-z]{2,}/i.test(v))openNum(+m[1]);else if(v){setMode('A',true);search(v)}}else search(v)};
+$('#f').onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(mode!=='A'){ev('busca-numero');const m=v.match(/^(\d{1,4})\s*([a-z])?/i);if(m&&!/^\d+\s*[a-z]{2,}/i.test(v))openNum(+m[1]);else if(v){setMode('A',true);search(v)}}else search(v)};
 function blocks(it,hl){return it.b.map(([t,x])=>t==='r'?`<div class="r"><span class="lab">Resposta dos Espíritos</span>“${hl(x)}”</div>`:t==='s'?`<p class="sig">${esc(x)}</p>`:`<p class="k">${hl(x)}</p>`).join('').replace('<p class="k">','<p class="k"><span class="lab">Comentário de Kardec</span>')}
 function crumb(it){return `<p class="crumb">${esc(['','Parte 1','Parte 2','Parte 3','Parte 4'][it.p]||'')} · ${esc(it.cap)}${it.sec?' · '+esc(it.sec):''}</p>`}
 function card(n,hl=esc,res){const its=byN.get(n)||[];if(!its.length)return '';const [m,...subs]=its;
@@ -228,7 +229,7 @@ function refreshMark(){const b=$('#mk'),g=$('#gm'),pg=$('.pager');if(!b||cur===n
 let favs=(()=>{try{const a=JSON.parse(localStorage.getItem('le-favoritas')||'[]');return Array.isArray(a)?a.filter(x=>x&&x.n>=1&&x.n<=1019):[]}catch(_){return[]}})(),favRef=null,favOrder='rec';
 const isFav=n=>favs.some(f=>f.n===n);
 function storeFavs(){try{localStorage.setItem('le-favoritas',JSON.stringify(favs));localStorage.setItem('le-favrem',JSON.stringify(favRem))}catch(_){}$('#fc').textContent=favs.length||'';SYNC.push()}
-function toggleFav(n){if(isFav(n)){favs=favs.filter(f=>f.n!==n);favRem[n]=Date.now()}else{favs=[{n,t:Date.now()},...favs];delete favRem[n]}storeFavs();refreshFav();document.querySelectorAll(`[data-fav="${n}"]`).forEach(b=>{b.setAttribute('aria-pressed',isFav(n));b.title=isFav(n)?'Tirar das favoritas':'Favoritar'})}
+function toggleFav(n){if(isFav(n)){favs=favs.filter(f=>f.n!==n);favRem[n]=Date.now()}else{favs=[{n,t:Date.now()},...favs];delete favRem[n];ev('favoritou')}storeFavs();refreshFav();document.querySelectorAll(`[data-fav="${n}"]`).forEach(b=>{b.setAttribute('aria-pressed',isFav(n));b.title=isFav(n)?'Tirar das favoritas':'Favoritar'})}
 function refreshFav(){const b=$('#fv');if(!b||cur===null)return;const on=isFav(cur);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Favorita':'Favoritar'}
 function showFavs(){setMode('F');history.replaceState(null,'',location.pathname+location.search);
   const list=[...favs].sort(favOrder==='rec'?(a,b)=>b.t-a.t:(a,b)=>a.n-b.n);
@@ -238,7 +239,7 @@ function showFavs(){setMode('F');history.replaceState(null,'',location.pathname+
   const fcp=$('#fcp');if(fcp)fcp.onclick=async e=>{try{await navigator.clipboard.writeText(list.map(f=>plain(f.n)).join('\n\n———\n\n'));e.target.textContent='Copiado'}catch(_){e.target.textContent='Não deu para copiar'}setTimeout(()=>e.target.textContent='Copiar todas',1800)};
   out.querySelectorAll('.res .num').forEach(el=>{el.style.cursor='pointer';el.title='Abrir esta questão';el.onclick=()=>openNum(+el.textContent)});scrollTo(0,0)}
 out.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;const n=+b.dataset.fav;toggleFav(n);if(mode==='F'&&!isFav(n)){const art=b.closest('.item');if(art)art.remove();const s=out.querySelector('.bar b');if(s)s.textContent=favs.length;if(!favs.length)showFavs()}});
-function saveMark(v){mark=v;markT=Date.now();lsSet(v);try{localStorage.setItem('le-marcadorT',String(markT))}catch(_){}refreshMark();SYNC.push()}
+function saveMark(v){if(v)ev('marcou-pagina');mark=v;markT=Date.now();lsSet(v);try{localStorage.setItem('le-marcadorT',String(markT))}catch(_){}refreshMark();SYNC.push()}
 async function initDb(){try{const c=window.claude;if(!c||!c.use)return;const [user,db]=await Promise.all([c.use('user'),c.use('db')]);if(!user||!db)return;const id=await user.id();if(!id)return;
   aulasRef=db.collection('data/users/'+id).doc('aulas');
   aulasRef.get().then(as=>{const ad=as.data&&as.data();const remote=ad&&Array.isArray(ad.lista)?ad.lista.filter(a=>a&&a.id&&Array.isArray(a.momentos)):[];const m=new Map();[...remote,...aulas].forEach(a=>{if(!m.has(a.id))m.set(a.id,a)});const merged=[...m.values()].sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,30);
@@ -250,7 +251,7 @@ async function initDb(){try{const c=window.claude;if(!c||!c.use)return;const [us
   if(v===null){if(mark)dbRef.set({n:mark,quando:Date.now()}).catch(()=>{});return}
   const was=mark;mark=v>=1&&v<=1019?v:null;lsSet(mark);if(mark&&mark!==was&&!userMoved&&!startHash)openNum(mark);else refreshMark()}catch(_){}}
 let busy=false;
-function turn(n,dir){if(busy||!byN.has(n+dir))return;const pg=$('.page');if(!pg){openNum(n+dir,dir);return}busy=true;const W=pg.offsetWidth;
+function turn(n,dir){ev('virou-pagina');if(busy||!byN.has(n+dir))return;const pg=$('.page');if(!pg){openNum(n+dir,dir);return}busy=true;const W=pg.offsetWidth;
   const a=pg.animate([{transform:getComputedStyle(pg).transform==='none'?'none':getComputedStyle(pg).transform,opacity:getComputedStyle(pg).opacity},{transform:`translateX(${-dir*W}px) rotate(${-dir*4}deg)`,opacity:0}],{duration:RM?0:200,easing:'ease-in',fill:'forwards'});
   a.onfinish=()=>{busy=false;openNum(n+dir,dir)}}
 function openNum(n,dir){if(!byN.has(n)){out.innerHTML=`<p class="empty">Não encontrei a questão ${esc(n)}. O livro vai da 1 à 1019.</p>`;return}
@@ -259,7 +260,7 @@ function openNum(n,dir){if(!byN.has(n)){out.innerHTML=`<p class="empty">Não enc
   if(booted)userMoved=true;cur=n;
   $('#pv').onclick=()=>turn(n,-1);$('#nx').onclick=()=>turn(n,1);$('#rd').onclick=()=>openNum(1+Math.floor(Math.random()*1019));
   $('#mk').onclick=()=>saveMark(mark===n?null:n);$('#gm').onclick=()=>{if(mark)openNum(mark,mark>n?1:-1)};refreshMark();$('#fv').onclick=()=>toggleFav(n);refreshFav();
-  $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(plain(n));e.target.textContent='Copiado'}catch(_){e.target.textContent='Não deu para copiar'}setTimeout(()=>e.target.textContent='Copiar texto',1800)};
+  $('#cp').onclick=async e=>{ev('copiou');try{await navigator.clipboard.writeText(plain(n));e.target.textContent='Copiado'}catch(_){e.target.textContent='Não deu para copiar'}setTimeout(()=>e.target.textContent='Copiar texto',1800)};
   const pg=$('.page'),pager=$('.pager'),pl=$('.pl'),pr=$('.pr');
   if(dir){const top=out.getBoundingClientRect().top+scrollY-12;if(scrollY>top)scrollTo(0,top);if(!RM)pg.animate([{transform:`translateX(${dir*32}%)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}else scrollTo(0,0);
   let x0=null,y0=0,t0=0,dx=0,lock=null;
@@ -278,7 +279,7 @@ function openNum(n,dir){if(!byN.has(n)){out.innerHTML=`<p class="empty">Não enc
 function vars(t){if(t.length>4&&t.endsWith('s')&&!t.endsWith('oes'))t=t.slice(0,-1);const v=[t];let m;if(m=t.match(/^(.{5,})c(ao|oes)$/))v.push(m[1]);else if(m=t.match(/^(.{3,})(ao|oes)$/))v.push(m[1]+'o');if(m=t.match(/^(.{4,})[aei]r$/))v.push(m[1]);return v}
 function terms(v){return norm(v).replace(/[^a-z0-9\s-]/g,' ').split(/\s+/).filter(t=>t&&!STOP.has(t)).map(vars)}
 function mkHl(ts){return s=>{const n=norm(s);const marks=new Array(s.length).fill(0);ts.flat().forEach(t=>{let i=n.indexOf(t);while(i>-1){for(let j=i;j<i+t.length;j++)marks[j]=1;i=n.indexOf(t,i+t.length)}});let o='',on=0;for(let i=0;i<s.length;i++){if(marks[i]&&!on){o+='<mark>';on=1}if(!marks[i]&&on){o+='</mark>';on=0}o+=esc(s[i])}return o+(on?'</mark>':'')}}
-function search(v){v=(v||'').trim();if(!v){showIndex();return}if(v!==lastQ)shown=60;lastQ=v;const ts=terms(v);if(!ts.length){showIndex();return}
+function search(v){v=(v||'').trim();if(!v){showIndex();return}ev('busca-assunto');if(v!==lastQ)shown=60;lastQ=v;const ts=terms(v);if(!ts.length){showIndex();return}
   const hits=new Map();
   D.forEach(it=>{let sc=0,ok=true;for(const vs of ts){let s=0;const has=f=>vs.some(t=>f.includes(t));if(has(it._t))s+=6;if(has(it._q))s+=4;if(has(it._r))s+=2;if(withK&&has(it._k))s+=1;if(!s){ok=false;break}sc+=s}
     if(ok){const h=hits.get(it.n)||0;hits.set(it.n,h+sc)}});
@@ -318,7 +319,7 @@ function showAula(){setMode('L');history.replaceState(null,'','#aula');
   <div class="side"><label>Quantas questões, mais ou menos<select id="qn">${['5','8','12'].map(k=>`<option${k===draft.k?' selected':''}>${k}</option>`).join('')}</select></label><button class="cta" id="go"${ctl?' disabled':''}>Buscar questões</button><p class="status" id="st" aria-live="polite"></p><button class="btn" id="stop"${ctl?'':' hidden'}>Parar</button></div></div><div id="ar"></div><div id="sv"></div>`;
   const rt=$('#rt');rt.oninput=()=>{draft.r=rt.value};$('#qn').onchange=e=>draft.k=e.target.value;
   $('#go').onclick=montar;$('#stop').onclick=()=>{if(ctl)ctl.abort()};renderAula();renderSaved();scrollTo(0,0)}
-async function montar(){const r=draft.r.trim();if(r.length<20){st('Escreva um pouco mais do roteiro para eu ter o que analisar.');return}if(ctl)return;
+async function montar(){const r=draft.r.trim();if(r.length<20){st('Escreva um pouco mais do roteiro para eu ter o que analisar.');return}ev('montou-aula');if(ctl)return;
   const k=+draft.k,cands=candidatos(r,60);ctl=new AbortController();const my=ctl;const g=$('#go');if(g)g.disabled=true;const sp=$('#stop');if(sp)sp.hidden=false;st('Procurando no livro…');
   const done=()=>{ctl=null;const g=$('#go');if(g)g.disabled=false;const sp=$('#stop');if(sp)sp.hidden=true};
   const fb=msg=>{aula={titulo:(r.split('\n')[0].replace(/^\s*tema\s*:\s*/i,'').split(/[.!?]/)[0].trim().slice(0,70))||'Aula',dica:'',aviso:msg,roteiro:r,publico:draft.p,momentos:[{nome:'Questões ligadas ao roteiro',questoes:cands.slice(0,k).sort((a,b)=>a-b).map(n=>({n,porque:''}))}]}};
@@ -374,9 +375,9 @@ function renderAula(){const ar=$('#ar');if(!ar)return;if(!aula){ar.innerHTML='';
    +aula.momentos.map((m,mi)=>`<h2 class="mom">${esc(m.nome)}</h2>${m.questoes.map((x,qi)=>`<div class="lsn res">${x.porque?`<p class="why"><b>Como usar:</b> ${esc(x.porque)}</p>`:''}${card(x.n,esc,1)}<button class="rm" data-rm="${mi}-${qi}">Tirar da aula</button></div>`).join('')}`).join('');
   ar.querySelectorAll('.res .num').forEach(el=>{el.style.cursor='pointer';el.title='Abrir esta questão';el.onclick=()=>openNum(+el.textContent)});
   ar.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [mi,qi]=b.dataset.rm.split('-').map(Number);aula.momentos[mi].questoes.splice(qi,1);aula.momentos=aula.momentos.filter(m=>m.questoes.length);syncSaved();renderAula()});
-  $('#acp').onclick=async e=>{try{await navigator.clipboard.writeText(aulaTexto(aula));e.target.textContent='Copiada'}catch(_){e.target.textContent='Não deu para copiar'}setTimeout(()=>e.target.textContent='Copiar aula',1800)};
+  $('#acp').onclick=async e=>{ev('copiou');try{await navigator.clipboard.writeText(aulaTexto(aula));e.target.textContent='Copiada'}catch(_){e.target.textContent='Não deu para copiar'}setTimeout(()=>e.target.textContent='Copiar aula',1800)};
   $('#afv').onclick=e=>{aula.momentos.forEach(m=>m.questoes.forEach(x=>{if(!isFav(x.n))toggleFav(x.n)}));e.target.textContent='Favoritadas'};
-  $('#asv').onclick=()=>{if(aula.id)return;aula.id=Date.now().toString(36);aula.t=Date.now();aula.u=aula.t;aulas=[aula,...aulas].slice(0,30);storeAulas();renderAula();renderSaved()}}
+  $('#asv').onclick=()=>{if(aula.id)return;ev('salvou-aula');aula.id=Date.now().toString(36);aula.t=Date.now();aula.u=aula.t;aulas=[aula,...aulas].slice(0,30);storeAulas();renderAula();renderSaved()}}
 function renderSaved(){const sv=$('#sv');if(!sv)return;if(!aulas.length){sv.innerHTML='';return}
   sv.innerHTML=`<h2 class="grp" style="margin-top:48px">Aulas salvas</h2>`+aulas.map(a=>`<div class="svrow"><div><b>${esc(a.titulo)}</b><span>${esc(new Date(a.t).toLocaleDateString('pt-BR'))} · ${a.momentos.reduce((s,m)=>s+m.questoes.length,0)} questões</span></div><div class="btns"><button class="btn" data-op="${esc(a.id)}">Abrir</button><button class="btn" data-del="${esc(a.id)}">Apagar</button></div></div>`).join('');
   sv.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{const a=aulas.find(x=>x.id===b.dataset.op);if(!a)return;aula=a;draft.r=a.roteiro||'';draft.p=a.publico||PUB[0];showAula();const ar=$('#ar');if(ar)ar.scrollIntoView()});
@@ -388,9 +389,22 @@ fetch('livro.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;d.f
 {let dp=null;const ib=document.getElementById('inst');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.hidden=false});
 const im=document.getElementById('instmsg');const say=t=>{im.textContent=t;im.hidden=false};
-ib.onclick=async()=>{if(!dp)return;dp.prompt();let ok=false;try{ok=(await dp.userChoice).outcome==='accepted'}catch(_){}dp=null;ib.hidden=true;if(ok)say('Instalando… Em alguns segundos o ícone “Livro dos Espíritos” aparece na tela inicial ou na lista de apps.');else say('Instalação cancelada. Para instalar depois, use o menu ⋮ do navegador e toque em “Instalar app”.')};
-addEventListener('appinstalled',()=>{ib.hidden=true;say('App instalado! Procure o ícone “Livro dos Espíritos” na tela inicial ou na lista de apps.')});
+ib.onclick=async()=>{if(!dp)return;dp.prompt();let ok=false;try{ok=(await dp.userChoice).outcome==='accepted'}catch(_){}if(ok)window.ev&&window.ev('instalou');dp=null;ib.hidden=true;if(ok)say('Instalando… Em alguns segundos o ícone “Livro dos Espíritos” aparece na tela inicial ou na lista de apps.');else say('Instalação cancelada. Para instalar depois, use o menu ⋮ do navegador e toque em “Instalar app”.')};
+addEventListener('appinstalled',()=>{window.ev&&window.ev('instalou');ib.hidden=true;say('App instalado! Procure o ícone “Livro dos Espíritos” na tela inicial ou na lista de apps.')});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+</script>
+<script>
+/* Contagem de uso anônima (GoatCounter): sem cookies e sem dados pessoais.
+   Deixe vazio para desligar. */
+window.GOATCOUNTER_CODE='';
+(function(){const fila=[],feito=new Set();
+  window.ev=function(n){if(feito.has(n))return;feito.add(n);const g=window.goatcounter;if(g&&g.count){try{g.count({path:'evento/'+n,title:n,event:true})}catch(_){}}else fila.push(n)};
+  const c=window.GOATCOUNTER_CODE;if(!c)return;
+  const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+c+'.goatcounter.com/count';
+  s.onload=()=>{const g=window.goatcounter;if(!g||!g.count)return;fila.splice(0).forEach(n=>{try{g.count({path:'evento/'+n,title:n,event:true})}catch(_){}})};
+  document.head.appendChild(s);
+  if(matchMedia('(display-mode: standalone)').matches)window.ev('abriu-app-instalado');
+})();
 </script>
 <script src="firebase-config.js"></script>
 <script type="module" src="conta.js"></script>

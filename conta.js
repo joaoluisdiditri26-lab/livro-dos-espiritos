@@ -61,6 +61,7 @@ async function iniciar() {
   A.onAuthStateChanged(auth, u => {
     if (unsub) { unsub(); unsub = null; }
     user = u; rotulo();
+    if (u && window.ev) window.ev('conectado');
     if (!u) { ref = null; window.LDE.setPush(null); if (dlg.open) desenhar(); return; }
     ref = F.doc(db, 'usuarios', u.uid);
     window.LDE.setPush(push);
@@ -103,7 +104,7 @@ async function iniciar() {
       const comEmail = async criar => {
         ocupado(true); msg(criar ? 'Criando sua conta…' : 'Entrando…');
         try {
-          if (criar) await A.createUserWithEmailAndPassword(auth, em.value.trim(), pw.value);
+          if (criar) { await A.createUserWithEmailAndPassword(auth, em.value.trim(), pw.value); window.ev && window.ev('criou-conta'); }
           else await A.signInWithEmailAndPassword(auth, em.value.trim(), pw.value);
           dlg.close();
         } catch (e) { msg(msgErro(e), 'err'); } finally { ocupado(false); }
