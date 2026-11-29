@@ -66,7 +66,7 @@
     {nome: 'fim do mundo e regeneração', g: ['fim do mundo', 'mundo vai acabar', 'terra vai acabar', 'mundo acabar', 'apocalipse', 'juizo final', 'fim dos tempos', 'final dos tempos', 'transicao planetaria'],
       t: [['sao chegados os tempos', 1], ['chegados os tempos', 1], ['geracao nova', .8], ['nova geracao', .8], ['juizo final', .9], ['fim do mundo', 1], ['regeneracao', .8], ['transformacao', .5], ['humanidade', .3]]},
     {nome: 'eutanásia e abreviar a vida', g: ['eutanasia', 'abreviar a vida', 'desligar os aparelhos', 'morte assistida', 'apressar a morte'],
-      t: [['abreviar', .9], ['apressando voluntariamente', .9], ['fim inevitavel', .8], ['agonia', .6], ['sofrimentos', .3]]},
+      t: [['apressando voluntariamente sua morte', 1], ['fim inevitavel', 1], ['agonizante', .8], ['abreviar', .5], ['agonia', .6], ['sofrimentos', .3]]},
     {nome: 'justiça divina', g: ['injustica', 'injusto', 'justo', 'justica', 'merecer', 'mereco', 'merece', 'por que deus permite', 'deus permite', 'castigo de deus'],
       t: [['justica', .9], ['prova', .5], ['expiacao', .6], ['causa', .4], ['merecimento', .6]]},
     {nome: 'pessoas de bem', g: ['pessoas boas', 'pessoa boa', 'gente boa', 'bons', 'boas', 'bondosos', 'homem bom'],
