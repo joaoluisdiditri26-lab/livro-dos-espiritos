@@ -1872,7 +1872,6 @@ async function registroSW() {
 async function ativarLembrete(hora, minuto, etapa = () => {}) {
   const sup = suportePush(); if (sup !== 'ok') throw new Error(sup);
   etapa('Pedindo permissão…');
-  if (Notification.permission === 'denied') throw new Error('negado');
   // o Chrome às vezes "silencia" o pedido (não mostra a janela e fica esperando): depois de 10 s explicamos como liberar
   const perm = Notification.permission === 'granted' ? 'granted' : await prazo(Promise.resolve(Notification.requestPermission()), 10000, 'permissao');
   if (perm !== 'granted') throw new Error('negado');
