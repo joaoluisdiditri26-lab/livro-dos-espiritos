@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5f0321">
+<!-- avisa ao navegador (Samsung Internet, Chrome) que o app já tem modo escuro próprio: assim ele não escurece as cores por conta própria -->
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <title>Cepa · prévia do novo layout</title>
 <link rel="icon" type="image/png" href="../icones/logo-favicon-48.png">
@@ -327,7 +329,7 @@ mark{background:#f6e3a1;color:inherit;border-radius:3px;padding:0 2px}
 /* marca-texto: a cor da obra, suave, como tinta de marcador no papel */
 .blocos .t{-webkit-user-select:text;user-select:text}
 mark.mt{color:inherit;padding:.04em .1em;margin:0 -.1em;border-radius:.3em .15em .34em .2em;cursor:pointer;
-  --tinta:color-mix(in srgb,var(--cor) 42%,transparent);--tinta2:color-mix(in srgb,var(--cor) 34%,transparent);
+  --tinta:color-mix(in srgb,var(--cor) 48%,transparent);--tinta2:color-mix(in srgb,var(--cor) 40%,transparent);
   background:linear-gradient(100deg,var(--tinta2),var(--tinta) 6%,var(--tinta) 94%,var(--tinta2)) no-repeat 0 0/100% 100%;
   -webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) mark.mt{--tinta:color-mix(in srgb,color-mix(in srgb,var(--cor) 70%,#fff) 62%,transparent);--tinta2:color-mix(in srgb,color-mix(in srgb,var(--cor) 70%,#fff) 52%,transparent);background:linear-gradient(100deg,var(--tinta2),var(--tinta) 6%,var(--tinta) 94%,var(--tinta2)) no-repeat 0 0/100% 100%}}
@@ -414,7 +416,7 @@ html.volta::view-transition-new(root){animation-name:vtEntraV}
 <div class="pv"><button type="button" id="pvb">Prévia ▾</button>
   <div class="m" id="pvm" hidden>
     <p>Esta é só uma prévia. O login é simulado e nada é salvo de verdade.</p>
-    <p><b>Versão de 29/11, 19h10</b> · marca-texto reforçado</p>
+    <p><b>Versão de 29/11, 19h20</b> · marca-texto no modo escuro do celular</p>
     <button data-pv="novo">Ver de novo como quem acabou de instalar</button>
     <button data-pv="volta">Ver como quem já usa (abertura do dia a dia)</button>
 
