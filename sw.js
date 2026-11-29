@@ -1,6 +1,6 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'cepa-v4';
+const VERSAO = 'cepa-v5';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
   './', './index.html', './app.js', './manifest.webmanifest', './conta.js', './firebase-config.js', './privacidade.html',
@@ -37,11 +37,20 @@ self.addEventListener('fetch', e => {
 
   if (url.origin !== location.origin) return;
 
+  // A prévia do novo layout não usa nada guardado: sempre a versão mais nova do site.
+  if (url.pathname.includes('/previa/')) {
+    e.respondWith(fetch(req.url, {cache: 'no-cache', credentials: 'same-origin'}));
+    return;
+  }
+
   // Páginas: tenta a rede (para pegar atualizações) e cai no guardado sem internet.
   if (req.mode === 'navigate') {
+    // só a página do app vira a cópia sem internet (outras páginas não podem tomar o lugar dela)
+    const ehApp = /\/(index\.html)?$/.test(url.pathname);
     e.respondWith(fetch(req).then(r => {
-      const copy = r.clone(); caches.open(VERSAO).then(c => c.put('./index.html', copy)); return r;
-    }).catch(() => caches.match('./index.html')));
+      if (ehApp && r.ok) { const copy = r.clone(); caches.open(VERSAO).then(c => c.put('./index.html', copy)); }
+      return r;
+    }).catch(() => caches.match(ehApp ? './index.html' : req).then(h => h || caches.match('./index.html'))));
     return;
   }
 
