@@ -106,9 +106,9 @@ window.LDE = LDE;
 const LAB = {r: 'Resposta dos Espíritos', k: 'Comentário de Kardec'};
 function blocks(it, hl = esc) {
   let firstK = true;
-  return it.b.map(([t, x]) => {
+  return it.b.map(([t, x], i) => {
     if (t === 'pg') return `<h2 class="qt">${hl(x)}</h2>`;
-    if (t === 'r') return `<div class="r"><span class="lab">${LAB.r}</span>“${hl(x)}”</div>`;
+    if (t === 'r') return `<div class="r${i && it.b[i - 1][0] === 'r' ? ' cont' : ''}">${i && it.b[i - 1][0] === 'r' ? '' : `<span class="lab">${LAB.r}</span>`}${hl(x)}</div>`;
     if (t === 'k') { const l = firstK ? `<span class="lab">${LAB.k}</span>` : ''; firstK = false; return `<p class="k">${l}${hl(x)}</p>`; }
     if (t === 's') return `<p class="sig">${esc(x)}</p>`;
     if (t === 'q') return `<blockquote class="qv">${hl(x)}</blockquote>`;
@@ -122,13 +122,13 @@ function crumbOf(it) {
 }
 function plain(it) {
   const B = BK[it.b0];
-  return `${it.ref} — ${B.titulo}, Allan Kardec\n\n` + it.b.map(([t, x]) => t === 'r' ? '“' + x + '”' : t === 's' ? '— ' + x : x).join('\n\n');
+  return `${it.ref} — ${B.titulo}, Allan Kardec\n\n` + it.b.map(([t, x]) => t === 's' ? '— ' + x : x).join('\n\n');
 }
 function numLabel(it) { return it.n || '•'; }
 function card(it, hl = esc, mini = false) {
   const B = BK[it.b0];
   return `<article class="item${mini ? ' mini' : ''}" style="--bc:${B.cor}">
-    <div class="num">${esc(numLabel(it))}${mini ? '' : `<small>${B.lbl}</small>`}</div>
+    <div class="num">${esc(numLabel(it))}${mini || !it.n ? '' : `<small>${B.lbl}</small>`}</div>
     <div>${mini ? `<button class="star" data-fav="${esc(it.k)}" aria-pressed="${isFav(it.k)}">${STAR}</button>` : ''}
       <p class="crumb">${mini ? `<span class="tag" style="background:${B.cor}">${B.sigla}</span><a href="#ler/${encodeURIComponent(it.k)}" class="refl">${esc(it.ref)}</a> · ` : ''}${crumbOf(it)}</p>
       ${blocks(it, hl)}
