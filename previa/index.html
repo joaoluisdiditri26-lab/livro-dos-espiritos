@@ -470,7 +470,7 @@ html.volta::view-transition-new(root){animation-name:vtEntraV}
 <div class="pv"><button type="button" id="pvb">Prévia ▾</button>
   <div class="m" id="pvm" hidden>
     <p>Esta é só uma prévia. O login é simulado e nada é salvo de verdade.</p>
-    <p><b>Versão de 29/11, 20h45</b> · relógio de rodinhas no lembrete</p>
+    <p><b>Versão de 29/11, 20h55</b> · botão “Adicionar lembrete”</p>
     <button data-pv="novo">Ver de novo como quem acabou de instalar</button>
     <button data-pv="volta">Ver como quem já usa (abertura do dia a dia)</button>
 
@@ -1936,8 +1936,8 @@ function abrirLembrete() {
     const ativo = !!lembrete, mudou = ativo && (hora !== lembrete.hora || minuto !== (lembrete.minuto || 0));
     $('#lb-st', v).innerHTML = ativo ? `Ativo: todo dia, às <b>${nomeHora(lembrete.hora, lembrete.minuto)}</b>, chega esta notificação no seu celular.` : 'Todo dia, no horário que você escolher, a Cepa manda uma notificação no seu celular:';
     const bx = $('#lb-bts', v);
-    bx.innerHTML = ativo ? `${mudou ? `<button class="b cta" data-a="ativar">Mudar para as ${nomeHora(hora, minuto)}</button>` : ''}<button class="b" data-a="desligar">Desativar lembrete</button>`
-      : `<button class="b cta" data-a="ativar">${SVGSINO}Ativar lembrete às ${nomeHora(hora, minuto)}</button>`;
+    bx.innerHTML = ativo ? `${mudou ? `<button class="b cta" data-a="ativar">Salvar novo horário</button>` : ''}<button class="b" data-a="desligar">Desativar lembrete</button>`
+      : `<button class="b cta" data-a="ativar">${SVGSINO}Adicionar lembrete</button>`;
     const at = $('[data-a=ativar]', bx);
     if (at) at.onclick = async () => {
       at.disabled = true; at.innerHTML = '<span class="spin"></span>Ativando…'; msg.textContent = ''; msg.classList.remove('erro');
@@ -1947,7 +1947,7 @@ function abrirLembrete() {
     const de = $('[data-a=desligar]', bx); if (de) de.onclick = async () => { await desativarLembrete(); pintarSino(); botoes(); msg.classList.remove('erro'); msg.textContent = 'Lembrete desativado. Pode ativar de novo quando quiser.'; };
   };
   // só o texto do botão acompanha a rodinha; nada pisca enquanto a pessoa gira
-  const mudouHora = () => { const at = $('[data-a=ativar]', v); if (!lembrete && at && !at.disabled) at.innerHTML = `${SVGSINO}Ativar lembrete às ${nomeHora(hora, minuto)}`; else if (lembrete) botoes(); };
+  const mudouHora = () => { if (lembrete) botoes(); };
   roda($('#rd-h', v), Array.from({length: 24}, (_, i) => i), hora, x => { hora = x; mudouHora(); });
   roda($('#rd-m', v), MINUTOS, MINUTOS.includes(minuto) ? minuto : 0, x => { minuto = x; mudouHora(); });
   botoes();
