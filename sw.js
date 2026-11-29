@@ -1,9 +1,10 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'cepa-v1';
+const VERSAO = 'cepa-v2';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
   './', './index.html', './app.js', './manifest.webmanifest', './conta.js', './firebase-config.js', './privacidade.html',
+  './fontes/literata.woff', './fontes/literata-italico.woff', './fontes/inter.woff',
   './livros/le.json', './livros/lm.json', './livros/ese.json', './livros/ci.json', './livros/gen.json',
   './icones/logo-192.png', './icones/logo-512.png', './icones/logo-maskable-512.png',
   './icones/logo-apple-180.png', './icones/logo-favicon-48.png', './icones/logo-header-240.png'

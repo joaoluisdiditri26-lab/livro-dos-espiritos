@@ -196,7 +196,7 @@ async function openUnit(k, dir) {
   $('#q').value = '';
   const lbl = x => x ? (x.n ? (B.nav === 'cap' && x.c !== it.c ? (d.caps[x.c].num || '') + ' · ' + x.n : x.n) : '•') : '';
   out.innerHTML = `<div class="bar"><span class="refbig">${esc(it.ref)}</span><div class="btns">
-      <button class="btn" id="pv"${prev ? '' : ' disabled'} aria-label="Anterior">←</button><button class="btn" id="nx"${next ? '' : ' disabled'} aria-label="Próximo">→</button>
+      <button class="btn" id="pv"${prev ? '' : ' disabled'}>← Anterior</button><button class="btn" id="nx"${next ? '' : ' disabled'}>Próximo →</button>
       <button class="btn mk" id="mk" aria-pressed="false">${RIB}<span>Marcar página</span></button>
       <button class="btn fv" data-fav="${esc(k)}" id="fv" aria-pressed="false">${STAR}<span>Favoritar</span></button>
       <button class="btn" id="cp">Copiar</button></div></div>
@@ -402,6 +402,15 @@ document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
   if (b.dataset.t === 'indice') go('#livro/' + bid);
   if (b.dataset.t === 'busca') { view.tab = 'busca'; setHeader(bid); $('#q').focus(); }
 });
+
+/* tamanho da letra */
+{
+  const aa = $('#aa'), box = $('#sizes');
+  const cur = () => parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 20;
+  const paint = () => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.fs === cur()));
+  aa.onclick = () => { box.hidden = !box.hidden; aa.setAttribute('aria-expanded', !box.hidden); paint(); };
+  box.querySelectorAll('button').forEach(b => b.onclick = () => { document.documentElement.style.setProperty('--fs', b.dataset.fs + 'px'); try { localStorage.setItem('cepa-fonte', b.dataset.fs); } catch (_) {} paint(); ev('mudou-letra'); });
+}
 
 /* instalar o app */
 {
