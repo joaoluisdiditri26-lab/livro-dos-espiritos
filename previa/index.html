@@ -25,7 +25,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--capa)}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Literata,Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Literata,Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
 a{color:inherit}
 .band{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
@@ -84,7 +84,7 @@ a{color:inherit}
 .marca{display:flex;align-items:center;gap:10px;font:600 22px Literata,Georgia,serif;text-decoration:none;color:#fff;margin-right:auto}
 .marca img{width:44px;height:44px;border-radius:50%}
 .circ{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;font:700 17px Literata,Georgia,serif;padding:0;overflow:hidden}
-.circ.eu{border:2px solid var(--ouro)}
+.circ.eu{border:2px solid var(--ouro);view-transition-name:eu}
 .circ.eu svg,.circ.eu img{width:100%;height:100%;object-fit:cover}
 .ola{margin:18px 0 0;font:600 clamp(32px,8.6vw,46px)/1.08 Literata,Georgia,serif;letter-spacing:-.02em}
 .ola-sub{margin:6px 0 0;font:500 17px/1.4 Inter,system-ui,sans-serif;opacity:.85}
@@ -132,8 +132,33 @@ main{padding-block:22px 90px}
 .btn:disabled{opacity:.4}
 .pager{position:relative;touch-action:pan-y;overflow:hidden;margin-inline:-10px;padding-inline:10px}
 .page{position:relative;z-index:1;background:var(--bg)}
-.page.folha{position:absolute;inset:0 10px auto 10px;z-index:3;overflow:hidden;backface-visibility:hidden;pointer-events:none}
-.folha .sombra{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0) 40%,rgba(0,0,0,.22))}
+.page.vem{position:absolute;top:0;left:10px;right:10px;z-index:2;pointer-events:none;opacity:0}
+.page.atual,.page.vem{will-change:transform,filter,opacity}
+/* brilho da dobra: uma faixa de luz que atravessa a tela junto com o conteúdo */
+.dobra{position:absolute;top:0;bottom:0;left:0;width:55%;z-index:3;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(122,40,60,.07) 30%,rgba(122,40,60,.14) 48%,rgba(255,255,255,.5) 52%,rgba(122,40,60,.05) 70%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dobra{background:linear-gradient(90deg,transparent,rgba(255,240,220,.22) 50%,transparent);mix-blend-mode:screen}}
+/* painel do perfil */
+#veu{position:fixed;inset:0;z-index:60;background:rgba(20,0,8,.5)}
+#veu .ob{transform:none;max-height:92vh;overflow:auto;view-transition-name:painel}
+.perfil-conta{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin:0 0 12px;font:15px/1.4 Inter,system-ui,sans-serif}
+.perfil-conta b{display:block;font-size:16px}
+.perfil-conta .ok{width:10px;height:10px;border-radius:50%;background:#5aa63a;flex:none}
+::view-transition-new(painel){animation:painelSobe .6s var(--e-entra) both}
+::view-transition-old(painel){animation:painelDesce .35s var(--e-sai) both}
+@keyframes painelSobe{from{transform:translateY(100%)}}
+@keyframes painelDesce{to{transform:translateY(100%)}}
+html.so-perfil::view-transition-old(root),html.so-perfil::view-transition-new(root){animation:none}
+::view-transition-group(eu){animation-duration:.6s}
+/* busca */
+.rs-top{font:15px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 6px}
+.rs{display:block;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;cursor:pointer}
+.rs .tg{display:inline-block;font:700 12px/1.8 Inter,system-ui,sans-serif;color:#fff;background:var(--cor);border-radius:99px;padding:0 10px;margin-right:8px}
+.rs .rf{font:600 15px Inter,system-ui,sans-serif}
+.rs p{margin:8px 0 0;font:17px/1.5 Literata,Georgia,serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+mark{background:#f6e3a1;color:inherit;border-radius:3px;padding:0 2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) mark{background:#5b4a12}}
+.vazio{font:18px/1.5 Inter,system-ui,sans-serif;color:var(--soft);padding:30px 0}
 .num{font:500 74px/.9 Literata,Georgia,serif;color:var(--cor);font-variant-numeric:lining-nums}
 .num small{font:600 15px Inter,system-ui,sans-serif;color:var(--soft);margin-left:8px}
 .crumb{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--soft);margin:10px 0 14px}
@@ -343,7 +368,7 @@ async function acao(a, b) {
     document.activeElement && document.activeElement.blur();
     const ob = $('.ob', palco);
     $('.oi', palco).textContent = perfil.nome ? `Tudo pronto, ${perfil.nome}!` : 'Tudo pronto!';
-    $('.sub', palco).textContent = 'Vamos estudar?';
+    $('.sub', palco).textContent = 'Vamos estudar o Evangelho de Jesus?';
     await anim(ob, [{transform: 'none'}, {transform: 'translateY(105%)'}], {duration: 520, easing: 'cubic-bezier(.55,0,.75,.2)'});
     anim(logo, [{transform: getComputedStyle(logo).transform}, {transform: 'translateY(-60px) scale(1.05)'}], {duration: 700, easing: 'cubic-bezier(.65,0,.25,1)'});
     for (const el of [$('.oi', palco), $('.sub', palco)]) anim(el, [{transform: getComputedStyle(el).transform, opacity: getComputedStyle(el).opacity}, {transform: 'translateY(-56px)', opacity: 1}], {duration: 700, easing: 'cubic-bezier(.65,0,.25,1)'});
@@ -354,6 +379,7 @@ async function acao(a, b) {
 
 /* o vinho do palco encolhe e vira o topo do app; a logo voa para o canto */
 async function entrarNoApp() {
+  palco.style.pointerEvents = 'none'; setTimeout(() => { palco.hidden = true; palco.style.pointerEvents = ''; }, 2500);
   $('#app').hidden = false; mostrarInicio(true);
   const topo = $('#topo'), H = topo.getBoundingClientRect().bottom, alvo = $('.marca img', topo).getBoundingClientRect();
   const a = logo.getBoundingClientRect();
@@ -405,6 +431,7 @@ function mostrarInicio(semAnimar) {
     <div class="estante" style="--i:2">${LIVROS.map((b, i) => `<a class="livro-c${i ? '' : ' larga'}" data-b="${b.id}" style="--cor:${b.cor}"><span class="t">${esc(b.titulo)}</span><span class="m">${b.ano} · ${b.info}</span></a>`).join('')}</div>
     <h2 class="sec" style="--i:3">Meus estudos</h2>
     <div class="estudos" style="--i:4"><a class="est"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a><a class="est"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM6 8h8M6 11h8M6 14h5"/></svg>Aulas</a></div>`;
+  ligarTopoInicio();
   tela.querySelectorAll('[data-b]').forEach(a => a.onclick = () => abrirLivro(a.dataset.b, a));
   $('#cont').onclick = e => abrirLivro('le', null, marcador, e.currentTarget);
   $('#dia').onclick = e => abrirLivro('le', null, 'le:908', e.currentTarget);
@@ -498,50 +525,128 @@ function cartaoItem(it) {
     <p class="crumb">${esc([c && c.t, it.s].filter(Boolean).join(' · '))}</p>${blocos(it)}`;
 }
 let ocupado = false;
-function leitura(k, dir, folha) {
+/* passagem de página no estilo da dobra do iPhone Duo: o conteúdo atual se estica e desfoca
+   rumo à borda, o próximo chega do outro lado ainda esticado e assenta nítido; uma faixa de luz
+   atravessa junto. Com o dedo, tudo acompanha o arrasto, como a tela acompanha a dobradiça. */
+const quadroSai = (p, d) => ({transformOrigin: d > 0 ? 'left center' : 'right center', transform: `translateX(${-d * 24 * p}%) scaleX(${1 - .3 * p}) scaleY(${1 - .04 * p})`, filter: `blur(${(12 * p).toFixed(2)}px)`, opacity: 1 - p});
+const quadroVem = (p, d) => ({transformOrigin: d > 0 ? 'right center' : 'left center', transform: `translateX(${d * 28 * (1 - p)}%) scaleX(${1 + .24 * (1 - p)}) scaleY(${1 + .03 * (1 - p)})`, filter: `blur(${(14 * (1 - p)).toFixed(2)}px)`, opacity: Math.min(1, p * 1.25)});
+const quadroLuz = (p, d) => ({transform: `translateX(${d > 0 ? (190 - 270 * p) : (-90 + 270 * p)}%)`, opacity: Math.sin(Math.PI * Math.min(1, p)) * .95});
+function leitura(k) {
   const d = LIB[estado.bid], i = Math.max(0, d.itens.findIndex(x => x.k === k)), it = d.itens[i];
   estado.k = it.k;
   tela.innerHTML = `<div class="barra"><button class="btn" id="pv"${i ? '' : ' disabled'}>← Anterior</button><button class="btn" id="nx"${d.itens[i + 1] ? '' : ' disabled'}>Próximo →</button></div>
-    <div class="pager"><div class="page">${cartaoItem(it)}</div></div>`;
-  const pg = $('.page'), pager = $('.pager');
-  if (folha && !RM) virarFolha(pager, pg, folha, dir);
-  const vira = d1 => {
-    const alvo = d.itens[i + d1]; if (ocupado || !alvo) return;
-    const ang = parseFloat((pg.style.transform.match(/rotateY\((-?[\d.]+)deg\)/) || [])[1]) || 0;
-    const f = {html: pg.innerHTML, h: pg.offsetHeight, ang};
-    const top = tela.getBoundingClientRect().top + scrollY - 12; if (scrollY > top) scrollTo({top, behavior: 'instant'});
-    leitura(alvo.k, d1, f);
+    <div class="pager"><div class="page atual">${cartaoItem(it)}</div></div>`;
+  const pg = $('.page.atual'), pager = $('.pager');
+  let vem = null, luz = null, dirVem = 0;
+  const prepara = d1 => {
+    if (dirVem === d1 && vem) return true;
+    const alvo = d.itens[i + d1]; if (vem) vem.remove(); vem = null; dirVem = 0; if (!alvo) return false;
+    vem = document.createElement('div'); vem.className = 'page vem'; vem.innerHTML = cartaoItem(alvo); pager.append(vem);
+    if (!luz) { luz = document.createElement('div'); luz.className = 'dobra'; pager.append(luz); }
+    dirVem = d1; return true;
   };
-  $('#pv').onclick = () => vira(-1); $('#nx').onclick = () => vira(1);
-  let x0 = null, y0 = 0, t0 = 0, dx = 0, lock = null;
-  pager.onpointerdown = e => { if (e.pointerType === 'mouse') return; x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); dx = 0; lock = null; };
+  const aplica = (p, d1) => { Object.assign(pg.style, quadroSai(p, d1)); Object.assign(vem.style, quadroVem(p, d1)); Object.assign(luz.style, quadroLuz(p, d1)); };
+  const passa = (d1, p0 = 0) => {
+    if (ocupado || !prepara(d1)) return; ocupado = true;
+    const top = tela.getBoundingClientRect().top + scrollY - 12; if (scrollY > top) scrollTo({top, behavior: 'instant'});
+    const dur = RM ? 1 : 300 + 460 * (1 - p0), ease = 'cubic-bezier(.22,1,.36,1)';
+    const passos = [p0, (p0 + 1) / 2, 1];
+    pg.animate(passos.map(p => quadroSai(p, d1)), {duration: dur, easing: ease, fill: 'forwards'});
+    luz.animate([p0, p0 + (1 - p0) * .5, 1].map(p => quadroLuz(p, d1)), {duration: dur, easing: ease, fill: 'forwards'});
+    vem.animate(passos.map(p => quadroVem(p, d1)), {duration: dur, easing: ease, fill: 'forwards'}).finished.then(() => { ocupado = false; leitura(d.itens[i + d1].k); });
+  };
+  const desiste = (d1, p0) => {
+    const dur = 360, ease = 'cubic-bezier(.22,1,.36,1)';
+    pg.animate([quadroSai(p0, d1), quadroSai(0, d1)], {duration: dur, easing: ease});
+    luz.animate([quadroLuz(p0, d1), quadroLuz(0, d1)], {duration: dur, easing: ease});
+    vem.animate([quadroVem(p0, d1), quadroVem(0, d1)], {duration: dur, easing: ease}).finished.then(() => { pg.removeAttribute('style'); if (vem) vem.remove(); vem = null; dirVem = 0; luz.style.opacity = 0; });
+    pg.removeAttribute('style'); vem.style.opacity = 0;
+  };
+  $('#pv').onclick = () => passa(-1); $('#nx').onclick = () => passa(1);
+  let x0 = null, y0 = 0, t0 = 0, dx = 0, lock = null, prog = 0;
+  pager.onpointerdown = e => { if (e.pointerType === 'mouse' || ocupado) return; x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); dx = 0; lock = null; prog = 0; };
   pager.onpointermove = e => {
     if (x0 === null) return; const ax = e.clientX - x0, ay = e.clientY - y0;
     if (!lock && (Math.abs(ax) > 10 || Math.abs(ay) > 10)) { lock = Math.abs(ax) > Math.abs(ay) * 1.2 ? 'x' : 'y'; if (lock === 'x') try { pager.setPointerCapture(e.pointerId); } catch (_) {} }
-    if (lock !== 'x') return; dx = ax; if ((!i && dx > 0) || (!d.itens[i + 1] && dx < 0)) dx *= .25;
-    const W = pg.offsetWidth, ang = Math.max(-75, Math.min(75, dx / W * 95));
-    pg.style.transformOrigin = dx < 0 ? 'left center' : 'right center';
-    pg.style.transform = `perspective(1800px) rotateY(${ang}deg)`;
-    pg.style.boxShadow = `${dx < 0 ? 18 : -18}px 0 40px rgba(0,0,0,${Math.min(Math.abs(ang) / 160, .35)})`;
+    if (lock !== 'x') return; dx = ax;
+    const d1 = dx < 0 ? 1 : -1, W = pg.offsetWidth;
+    if (!prepara(d1)) { pg.style.transform = `translateX(${dx * .15}px)`; prog = 0; return; }
+    prog = Math.min(1, Math.abs(dx) / (W * .9)); aplica(prog, d1);
   };
   pager.onpointerup = pager.onpointercancel = () => {
     if (x0 === null) return; if (lock !== 'x') { x0 = null; return; }
-    const W = pg.offsetWidth, v = dx / (performance.now() - t0), d1 = dx < 0 ? 1 : -1;
-    if ((Math.abs(dx) > W * .22 || (Math.abs(v) > .45 && Math.abs(dx) > 50)) && d.itens[i + d1]) vira(d1);
-    else { const from = pg.style.transform; pg.style.transform = ''; pg.style.boxShadow = ''; if (from) anim(pg, [{transform: from}, {transform: 'none'}], {duration: 300, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'none'}); }
+    const v = dx / (performance.now() - t0), d1 = dx < 0 ? 1 : -1;
+    if (vem && dirVem === d1 && (prog > .28 || (Math.abs(v) > .45 && Math.abs(dx) > 40))) passa(d1, prog);
+    else if (vem) desiste(d1, prog);
+    else { const f = pg.style.transform; pg.removeAttribute('style'); if (f) pg.animate([{transform: f}, {transform: 'none'}], {duration: 300, easing: 'cubic-bezier(.22,1,.36,1)'}); }
     x0 = null;
   };
 }
-function virarFolha(pager, pg, f, dir) {
-  const s = document.createElement('div'); s.className = 'page folha'; s.innerHTML = f.html; s.style.height = f.h + 'px';
-  const sh = document.createElement('div'); sh.className = 'sombra'; s.append(sh); pager.append(s); ocupado = true;
-  s.style.transformOrigin = dir > 0 ? 'left center' : 'right center';
-  const fim = dir > 0 ? -100 : 100, ini = f.ang || 0, dur = 680 * (1 - Math.abs(ini) / 140);
-  s.animate([{transform: `perspective(1800px) rotateY(${ini}deg)`}, {transform: `perspective(1800px) rotateY(${fim * .55}deg)`, boxShadow: `${dir * 30}px 0 50px rgba(0,0,0,.26)`, offset: .55}, {transform: `perspective(1800px) rotateY(${fim}deg)`}],
-    {duration: dur, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards'}).onfinish = () => { s.remove(); ocupado = false; };
-  sh.animate([{opacity: 0}, {opacity: .55}], {duration: dur, easing: 'ease-in', fill: 'forwards'});
-  pg.animate([{filter: 'brightness(.85)'}, {filter: 'none'}], {duration: dur, easing: 'ease-out'});
+
+/* ---------- perfil (toque na foto do topo) ---------- */
+function ligarTopoInicio() {
+  const eu = $('.circ.eu', topo), inp = $('.busca input', topo);
+  if (eu) eu.onclick = abrirPerfil;
+  if (inp) {
+    let t = null;
+    inp.oninput = () => { clearTimeout(t); t = setTimeout(() => buscar(inp.value), 350); };
+    inp.onkeydown = e => { if (e.key === 'Enter') { clearTimeout(t); buscar(inp.value); inp.blur(); } };
+  }
 }
+function abrirPerfil() {
+  rascunho = {...(perfil || {nome: '', foto: 'av:videira'})};
+  const monta = () => {
+    const v = document.createElement('div'); v.id = 'veu';
+    v.innerHTML = `<section class="ob"><div class="alca"></div><div class="passo">${PASSOS.perfil(false).replace('<h2>Como posso te chamar?</h2>', '<h2>Meu perfil</h2>').replace('Começar a ler', 'Salvar')}
+      <div class="perfil-conta">${perfil && perfil.conta ? `<span class="ok"></span><span><b>Conta conectada</b>${perfil.conta === 'google' ? 'Entrou com o Google' : 'Entrou com e-mail'}. Tudo fica guardado na nuvem.</span>` : `<span><b>Sem conta</b>Seus dados ficam só neste celular.</span>`}</div>
+      ${perfil && perfil.conta ? '<button class="b" data-a="sair">Sair da conta</button>' : '<button class="b g" data-a="entrar-agora">' + G + 'Entrar para guardar na nuvem</button>'}
+      <button class="lk" data-a="fechar">Fechar</button></div></section>`;
+    document.body.append(v);
+    $('.foto', v).style.viewTransitionName = 'eu'; const eu = $('.circ.eu', topo); if (eu) eu.style.viewTransitionName = 'none';
+    ligarPasso($('.passo', v), 'perfil');
+    v.onclick = e => { if (e.target === v) fecharPerfil(); };
+    $('[data-a=pronto]', v).onclick = () => { perfil = {...perfil, ...rascunho, nome: (rascunho.nome || '').split(/\s+/)[0]}; salvarPerfil(); fecharPerfil(true); };
+    $('[data-a=fechar]', v).onclick = () => fecharPerfil();
+    const s = $('[data-a=sair]', v); if (s) s.onclick = () => { perfil = {...perfil, conta: null}; salvarPerfil(); fecharPerfil(true); };
+    const g = $('[data-a=entrar-agora]', v); if (g) g.onclick = async () => { g.innerHTML = '<span class="spin"></span>Abrindo o Google…'; await espera(800); perfil = {...perfil, conta: 'google'}; salvarPerfil(); fecharPerfil(true); };
+  };
+  vt(monta);
+}
+function fecharPerfil(mudou) {
+  const v = $('#veu'); if (!v) return;
+  vt(() => { v.remove(); if (mudou && estado.tela === 'inicio') { mostrarInicio(true); } const eu = $('.circ.eu', topo); if (eu) eu.style.viewTransitionName = ''; });
+}
+function vt(fn) {
+  if (!document.startViewTransition || RM) return fn();
+  document.documentElement.classList.add('so-perfil');
+  document.startViewTransition(fn).finished.finally(() => document.documentElement.classList.remove('so-perfil'));
+}
+
+/* ---------- busca em todos os livros ---------- */
+const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+async function buscar(q) {
+  q = q.trim();
+  if (q.length < 3) { if (estado.tela === 'busca') trocar(() => mostrarInicioMantendoBusca(q)); return; }
+  await Promise.all(LIVROS.map(b => carregar(b.id)));
+  const termos = semAcento(q).split(/\s+/).filter(t => t.length > 2);
+  const res = [];
+  for (const b of LIVROS) for (const it of LIB[b.id].itens) {
+    const txt = semAcento(it.b.map(x => x[1]).join(' '));
+    let s = 0; for (const t of termos) { let n = 0, i = txt.indexOf(t); while (i > -1 && n < 20) { n++; i = txt.indexOf(t, i + t.length); } if (!n) { s = 0; break; } s += n; }
+    if (s) res.push({b, it, s});
+  }
+  res.sort((a, b) => b.s - a.s);
+  const marca = s => { const n = semAcento(s); let o = '', k = 0; const re = new RegExp(termos.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g'); let m; while ((m = re.exec(n))) { o += esc(s.slice(k, m.index)) + '<mark>' + esc(s.slice(m.index, m.index + m[0].length)) + '</mark>'; k = m.index + m[0].length; } return o + esc(s.slice(k)); };
+  const trecho = it => { const t = it.b.map(x => x[1]).join(' '), n = semAcento(t), i = Math.max(0, n.indexOf(termos[0]) - 60); return (i ? '…' : '') + t.slice(i, i + 260); };
+  const desenha = () => {
+    estado = {tela: 'busca', q};
+    tela.className = 'band entra';
+    tela.innerHTML = `<p class="rs-top" style="--i:0">${res.length ? `${res.length} trechos falam de <b>${esc(q)}</b>` : ''}</p>` + (res.length ? res.slice(0, 40).map((x, n) => `<a class="rs" style="--i:${Math.min(n + 1, 8)};--cor:${x.b.cor}" data-bid="${x.b.id}" data-k="${esc(x.it.k)}"><span class="tg">${x.b.sig}</span><span class="rf">${esc(x.it.ref.replace(/^[^,]+,\s*/, ''))}</span><p>${marca(trecho(x.it))}</p></a>`).join('') : `<p class="vazio">Não achei nada com “${esc(q)}”. Tente outra palavra.</p>`);
+    tela.querySelectorAll('[data-k]').forEach(a => a.onclick = () => abrirLivro(a.dataset.bid, null, a.dataset.k, a));
+  };
+  if (estado.tela === 'busca') desenha(); else trocar(desenha);
+}
+function mostrarInicioMantendoBusca(q) { mostrarInicio(true); const i = $('.busca input', topo); if (i) { i.value = q; i.focus(); } }
 
 /* ---------- menu da prévia ---------- */
 $('#pvb').onclick = () => { $('#pvm').hidden = !$('#pvm').hidden; };
