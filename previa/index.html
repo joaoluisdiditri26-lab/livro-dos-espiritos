@@ -394,6 +394,13 @@ html.tema-vt::view-transition-group(*){animation-duration:0s}
 .letra [data-fs]{width:46px;height:46px;border-radius:12px;border:1px solid transparent;background:none;color:var(--ink);font-family:Literata,Georgia,serif;font-weight:600;cursor:pointer}
 .letra [data-fs][aria-pressed=true]{background:var(--panel);border-color:var(--line)}
 
+.btn.fv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.btn.fv[aria-pressed=true] svg{fill:#e2a321;stroke:#b98310}
+.grupo{display:flex;align-items:center;gap:10px;font:700 17px/1.3 Inter,system-ui,sans-serif;margin:22px 0 2px;padding-bottom:10px;border-bottom:2px solid var(--cor)}
+.grupo .tg{font:700 12px/1.9 Inter,system-ui,sans-serif;color:#fff;background:var(--cor);border-radius:99px;padding:0 10px}
+.grupo small{margin-left:auto;font:600 14px Inter,system-ui,sans-serif;color:var(--soft)}
+.filtros button:disabled{opacity:.4;cursor:default}
+.filtros.div{flex-wrap:wrap;overflow:visible;margin:0 0 4px;padding:2px 0 8px}
 /* transições entre telas (View Transitions) */
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:var(--e-move)}
 ::view-transition-old(root){animation:vtSai .22s var(--e-sai) both}
@@ -434,7 +441,7 @@ html.volta::view-transition-new(root){animation-name:vtEntraV}
 <div class="pv"><button type="button" id="pvb">Prévia ▾</button>
   <div class="m" id="pvm" hidden>
     <p>Esta é só uma prévia. O login é simulado e nada é salvo de verdade.</p>
-    <p><b>Versão de 29/11, 19h40</b> · modo escuro no app (botão Aa)</p>
+    <p><b>Versão de 29/11, 20h05</b> · estrela de favoritar e marcações por livro</p>
     <button data-pv="novo">Ver de novo como quem acabou de instalar</button>
     <button data-pv="volta">Ver como quem já usa (abertura do dia a dia)</button>
 
@@ -839,9 +846,9 @@ function desenharLivro(bid, aba, k) {
   topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button><span style="margin-left:auto"></span><button class="circ" title="Tamanho da letra">Aa</button></div>
     <p class="ltit">${esc(B.titulo)}</p><p class="lsub">Allan Kardec · ${B.ano}</p>
     <div class="abas" id="abas"><span class="pilula"></span>${['ler', 'sumario'].map(t => `<button data-t="${t}" aria-pressed="${t === aba}">${t === 'ler' ? 'Ler' : 'Sumário'}</button>`).join('')}<button data-t="busca" aria-pressed="false">Buscar</button></div>`;
-  if (voltaBusca) { $('#vt').lastChild.textContent = 'Pesquisa'; } else if (voltaMarcacoes) { $('#vt').lastChild.textContent = 'Marcações'; }
+  if (voltaBusca) { $('#vt').lastChild.textContent = 'Pesquisa'; } else if (voltaMarcacoes) { $('#vt').lastChild.textContent = voltaMarcacoes === 'favoritas' ? 'Favoritas' : 'Marcações'; }
   ligarAa(); esconderMenu();
-  $('#vt').onclick = () => { if (voltaBusca) voltarParaBusca(); else if (voltaMarcacoes) { voltaMarcacoes = false; mostrarMarcacoes(); } else if (viaEstante === bid && !RM) { viaEstante = null; guardarLivro(bid); } else voltarInicio(bid); };
+  $('#vt').onclick = () => { if (voltaBusca) voltarParaBusca(); else if (voltaMarcacoes) { const v = voltaMarcacoes; voltaMarcacoes = false; if (v === 'favoritas') mostrarFavoritas(); else mostrarMarcacoes(); } else if (viaEstante === bid && !RM) { viaEstante = null; guardarLivro(bid); } else voltarInicio(bid); };
   posPilula(false);
   topo.querySelectorAll('[data-t]').forEach(b => b.onclick = () => trocarAba(b.dataset.t));
   tela.className = 'band'; tela.style.setProperty('--cor', B.cor);
@@ -921,10 +928,18 @@ function leitura(k) {
   estado.k = it.k; esconderMenu();
   const marcada = () => marcas[estado.bid] && marcas[estado.bid].k === it.k;
   tela.innerHTML = `<div class="barra"><button class="btn" id="pv"${i ? '' : ' disabled'}>← Anterior</button><button class="btn" id="nx"${d.itens[i + 1] ? '' : ' disabled'}>Próximo →</button>
-      <button class="btn mk" id="mk" aria-pressed="${marcada()}">${FITA}<span>${marcada() ? 'Página marcada' : 'Marcar página'}</span></button></div>
+      <button class="btn mk" id="mk" aria-pressed="${marcada()}">${FITA}<span>${marcada() ? 'Página marcada' : 'Marcar página'}</span></button>
+      <button class="btn fv" id="fv" aria-pressed="${ehFav(it.k)}">${SVGEST}<span>${ehFav(it.k) ? 'Favorita' : 'Favoritar'}</span></button></div>
     <div class="pager${marcada() ? ' marcado' : ''}"><div class="page atual">${cartaoItem(it)}<span class="cordao" aria-hidden="true"></span></div></div>
 `;
   const pg = $('.page.atual'), pager = $('.pager');
+  $('#fv').onclick = () => {
+    const on = alternarFav(it.k, estado.bid), b = $('#fv');
+    b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Favorita' : 'Favoritar';
+    anim(b, [{transform: 'scale(.92)'}, {transform: 'scale(1.06)', offset: .6}, {transform: 'none'}], {duration: 340, fill: 'none'});
+    if (on && !RM) $('svg', b).animate([{transform: 'scale(.6) rotate(-30deg)'}, {transform: 'scale(1.25) rotate(8deg)', offset: .6}, {transform: 'none'}], {duration: 520, easing: 'cubic-bezier(.16,1,.3,1)'});
+    avisar(on ? `${rotulo(it)} guardada nas Favoritas.` : 'Tirada das Favoritas.');
+  };
   $('#mk').onclick = () => {
     const B = BK[estado.bid], antes = marcas[estado.bid];
     if (marcada()) delete marcas[estado.bid]; else marcas[estado.bid] = {k: it.k, t: Date.now()};
@@ -1106,7 +1121,25 @@ const Motor = (() => {
 const guarda = (ch, pad) => { try { return JSON.parse(sessionStorage.getItem(ch)) || pad; } catch (_) { return pad; } };
 const grava = (ch, v) => { try { sessionStorage.setItem(ch, JSON.stringify(v)); } catch (_) {} };
 let recentes = guarda('pv-recentes', []);
-let favoritas = guarda('pv-favoritas', []);
+// favoritas = a questão ou o item inteiro; o marca-texto é para trechos. Ficam guardadas no aparelho.
+let favoritas = (() => { try { return JSON.parse(localStorage.getItem('pv-favoritas')) || []; } catch (_) { return []; } })();
+const gravaFavs = () => { try { localStorage.setItem('pv-favoritas', JSON.stringify(favoritas)); } catch (_) {} };
+function alternarFav(k, bid) {
+  const on = !ehFav(k);
+  favoritas = on ? [{k, bid, t: Date.now()}, ...favoritas] : favoritas.filter(f => f.k !== k); gravaFavs();
+  return on;
+}
+/* divisões por obra: Todas + cada livro, com a contagem; em "Todas", a lista vem separada por livro */
+function divisoesHTML(lista, filtro) {
+  const cont = {}; lista.forEach(x => cont[x.bid] = (cont[x.bid] || 0) + 1);
+  return `<div class="filtros div" role="group" aria-label="Ver por obra" style="--i:0"><button data-f="" aria-pressed="${!filtro}">Todas <span>${lista.length}</span></button>${LIVROS.map(b => `<button data-f="${b.id}" style="--cor:${b.cor}" aria-pressed="${filtro === b.id}"${cont[b.id] ? '' : ' disabled'}>${b.sig} <span>${cont[b.id] || 0}</span></button>`).join('')}</div>`;
+}
+function agrupadoHTML(lista, filtro, cartao) {
+  if (filtro) { const B = BK[filtro], v = lista.filter(x => x.bid === filtro); return `<h2 class="grupo" style="--cor:${B.cor}"><span class="tg">${B.sig}</span>${esc(B.titulo)}<small>${v.length}</small></h2>` + v.map((x, n) => cartao(x, n)).join(''); }
+  let n = 0;
+  return LIVROS.filter(b => lista.some(x => x.bid === b.id)).map(B => { const v = lista.filter(x => x.bid === B.id);
+    return `<h2 class="grupo" style="--cor:${B.cor}"><span class="tg">${B.sig}</span>${esc(B.titulo)}<small>${v.length}</small></h2>` + v.map(x => cartao(x, n++)).join(''); }).join('');
+}
 const lembrar = q => { q = q.trim(); if (q.length < 3) return; recentes = [q, ...recentes.filter(x => semAcento(x) !== semAcento(q))].slice(0, 6); grava('pv-recentes', recentes); };
 const ehFav = k => favoritas.some(f => f.k === k);
 
@@ -1170,17 +1203,16 @@ function ligarCartoes(alvo, deOnde) {
       const a = b.dataset.a, it = LIB[bid].itens.find(i => i.k === k);
       if (a === 'tudo') { $('.txt', c).classList.remove('corta'); b.remove(); }
       else if (a === 'abrir') {
-        if (deOnde) voltaBusca = deOnde();
+        if (deOnde) voltaBusca = deOnde(); else if (estado.tela === 'favoritas') voltaMarcacoes = 'favoritas';
         if (estado.tela === 'livro' && estado.bid === bid) { estado.k = k; trocarAba('ler'); }
         else abrirLivro(bid, null, k, c);
       }
       else if (a === 'fav') {
-        const on = !ehFav(k);
-        favoritas = on ? [{k, bid, t: Date.now()}, ...favoritas] : favoritas.filter(f => f.k !== k); grava('pv-favoritas', favoritas);
+        const on = alternarFav(k, bid);
         b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Favorita' : 'Favoritar';
         anim(b, [{transform: 'scale(.92)'}, {transform: 'scale(1.06)', offset: .6}, {transform: 'none'}], {duration: 340, fill: 'none'});
         avisar(on ? `${rotulo(it)} guardada nas Favoritas.` : 'Tirada das Favoritas.');
-        if (!on && estado.tela === 'favoritas') { anim(c, [{opacity: 1}, {opacity: 0, transform: 'translateX(-20px)'}], {duration: 260}).then(() => { c.remove(); if (!favoritas.length) mostrarFavoritas(true); }); }
+        if (!on && estado.tela === 'favoritas') anim(c, [{opacity: 1}, {opacity: 0, transform: 'translateX(-20px)'}], {duration: 260}).then(() => mostrarFavoritas(true));
       }
       else if (a === 'comp') compartilhar(it, bid);
     };
@@ -1361,6 +1393,7 @@ function buscaLivro() {
 }
 
 /* ---------- favoritas ---------- */
+let filtroFav = '';
 async function mostrarFavoritas(semAnimar) {
   await Promise.all([...new Set(favoritas.map(f => f.bid))].map(carregar));
   const desenha = () => {
@@ -1370,9 +1403,11 @@ async function mostrarFavoritas(semAnimar) {
     $('#vt').onclick = () => trocar(() => { mostrarInicio(true); scrollTo(0, 0); }, true);
     tela.className = 'band';
     const mk = marcador([]);
-    tela.innerHTML = favoritas.length ? `<div class="lista entra">${favoritas.map((f, i) => cartaoResultado({k: f.k, livro: f.bid}, i, mk)).join('')}</div>`
-      : `<div class="nada entra"><p class="vazio" style="--i:0">Na pesquisa, toque em <b>Favoritar</b> num trecho para guardá-lo aqui.</p><button class="b cta" style="--i:1" id="irbusca">Pesquisar nas obras</button></div>`;
+    if (filtroFav && !favoritas.some(f => f.bid === filtroFav)) filtroFav = '';
+    tela.innerHTML = favoritas.length ? `<div class="lista entra">${divisoesHTML(favoritas, filtroFav)}${agrupadoHTML(favoritas, filtroFav, (f, i) => cartaoResultado({k: f.k, livro: f.bid}, i + 1, mk))}</div>`
+      : `<div class="nada entra"><p class="vazio" style="--i:0">Toque na <b>estrela</b> de uma questão, no livro ou na pesquisa, para guardá-la inteira aqui.</p><button class="b cta" style="--i:1" id="irbusca">Pesquisar nas obras</button></div>`;
     ligarCartoes(tela);
+    tela.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtroFav = b.dataset.f; mostrarFavoritas(true); });
     const ib = $('#irbusca'); if (ib) ib.onclick = () => trocar(() => { mostrarInicio(true); const i = $('.busca input', topo); i.focus(); abrirBusca(); });
     scrollTo(0, 0);
   };
@@ -1709,21 +1744,20 @@ async function mostrarMarcacoes(semAnimar) {
     tela.className = 'band';
     const dia = t => new Date(t).toLocaleDateString('pt-BR', {day: 'numeric', month: 'short'}).replace('.', '');
     tela.innerHTML = lista.length ? `<div class="lista entra">
-      ${obras > 1 ? `<div class="filtros" role="group" aria-label="Filtrar por obra" style="--i:0"><button data-f="" aria-pressed="${!filtroMT}">Todas <span>${lista.length}</span></button>${LIVROS.filter(b => cont[b.id]).map(b => `<button data-f="${b.id}" style="--cor:${b.cor}" aria-pressed="${filtroMT === b.id}">${b.sig} <span>${cont[b.id]}</span></button>`).join('')}</div>` : ''}
-      ${vis.map((m, n) => { const it = itemDe(m.bid, m.k), B = BK[m.bid], orfa = it && !localizar(m, it);
+      ${divisoesHTML(lista, filtroMT)}${agrupadoHTML(lista, filtroMT, (m, n) => { const it = itemDe(m.bid, m.k), B = BK[m.bid], orfa = it && !localizar(m, it);
         return `<article class="mc" style="--i:${Math.min(n + 1, 6)};--cor:${B.cor};--viva:${VIVA[m.bid]}" data-id="${m.id}">
         <div class="res-t"><span class="tg">${B.sig}</span><b class="rf">${esc(it ? rotulo(it) : m.k)}</b><span class="dt">${dia(m.t)}</span></div>
         <p class="loc">${esc(B.titulo)}${it ? ' · ' + esc(localDe(it, m.bid).join(' · ')) : ''}</p>
         <blockquote class="mc-tr"><mark class="mt">${esc(m.txt)}</mark></blockquote>
         ${orfa ? '<p class="loc">Este trecho não foi encontrado no texto atual da obra; a marcação foi guardada como estava.</p>' : ''}
         ${m.nota && m.nota.trim() ? `<div class="mc-nota"><span class="lab">Minha reflexão</span>${esc(m.nota.trim()).replace(/\n/g, '<br>')}</div>` : ''}
-        <div class="acoes"><button class="ac" data-a="abrir">${SVGABRIR}Abrir</button><button class="ac" data-a="refl">${ICO.refletir}<span>${m.nota && m.nota.trim() ? 'Editar' : 'Refletir'}</span></button><button class="ac so-ico" data-a="comp" aria-label="Compartilhar" title="Compartilhar">${SVGCOMP}</button><button class="ac so-ico" data-a="tirar" aria-label="Remover marcação" title="Remover marcação">${ICO.tirar}</button></div></article>`; }).join('')}</div>`
+        <div class="acoes"><button class="ac" data-a="abrir">${SVGABRIR}Abrir</button><button class="ac" data-a="refl">${ICO.refletir}<span>${m.nota && m.nota.trim() ? 'Editar' : 'Refletir'}</span></button><button class="ac so-ico" data-a="comp" aria-label="Compartilhar" title="Compartilhar">${SVGCOMP}</button><button class="ac so-ico" data-a="tirar" aria-label="Remover marcação" title="Remover marcação">${ICO.tirar}</button></div></article>`; })}</div>`
       : `<div class="nada entra"><p class="vazio" style="--i:0">Dentro de um livro, segure o dedo sobre uma palavra, arraste para escolher o trecho e toque em <b>Marcar</b>. As suas marcações e reflexões ficam guardadas aqui.</p><button class="b cta" style="--i:1" id="irlivro">Abrir O Livro dos Espíritos</button></div>`;
     tela.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtroMT = b.dataset.f; mostrarMarcacoes(true); });
     tela.querySelectorAll('.mc').forEach(c => c.onclick = e => {
       const b = e.target.closest('[data-a]'); if (!b) return;
       const m = destaques.find(x => x.id === c.dataset.id); if (!m) return;
-      if (b.dataset.a === 'abrir') { voltaMarcacoes = true; focarMarca = m.id; abrirLivro(m.bid, null, m.k, c); }
+      if (b.dataset.a === 'abrir') { voltaMarcacoes = 'marcacoes'; focarMarca = m.id; abrirLivro(m.bid, null, m.k, c); }
       else if (b.dataset.a === 'refl') abrirReflexao(m.id);
       else if (b.dataset.a === 'comp') compartilharTrecho(m);
       else if (b.dataset.a === 'tirar') anim(c, [{opacity: 1}, {opacity: 0, transform: 'translateX(-24px)'}], {duration: 260}).then(() => removerMarcacao(m.id, () => mostrarMarcacoes(true)));
