@@ -1,0 +1,57 @@
+# Busca os números do GoatCounter e guarda em estatisticas.json no ramo "dados-uso".
+# O painel no Claude lê esse arquivo. Roda a cada 3 horas e também pelo botão "Run workflow".
+name: Estatísticas de uso
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estatisticas
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Buscar números no GoatCounter
+        env:
+          GC_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          GC_SITE: livrodosespiritos
+        run: |
+          set -euo pipefail
+          if [ -z "${GC_TOKEN}" ]; then echo "::error::Falta o segredo GOATCOUNTER_TOKEN no repositório."; exit 1; fi
+          API="https://${GC_SITE}.goatcounter.com/api/v0"
+          FIM=$(date -u +%Y-%m-%dT%H:00:00Z)
+          INICIO=$(date -u -d '30 days ago' +%Y-%m-%dT00:00:00Z)
+          Q="start=${INICIO}&end=${FIM}"
+          get() { curl -sS --fail-with-body --retry 3 --retry-delay 5 -H "Authorization: Bearer ${GC_TOKEN}" -H "Content-Type: application/json" "${API}/$1"; }
+          mkdir -p out
+          get "stats/total?${Q}" > out/total.json; sleep 1
+          get "stats/hits?${Q}&limit=100&group=day" > out/hits.json; sleep 1
+          for p in browsers systems sizes locations toprefs; do get "stats/${p}?${Q}&limit=20" > "out/${p}.json"; sleep 1; done
+          jq -n --arg gerado "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg inicio "$INICIO" --arg fim "$FIM" \
+            --slurpfile total out/total.json --slurpfile hits out/hits.json \
+            --slurpfile navegadores out/browsers.json --slurpfile sistemas out/systems.json \
+            --slurpfile telas out/sizes.json --slurpfile locais out/locations.json --slurpfile origens out/toprefs.json \
+            '{gerado:$gerado, inicio:$inicio, fim:$fim, total:$total[0], hits:$hits[0],
+              navegadores:$navegadores[0], sistemas:$sistemas[0], telas:$telas[0], locais:$locais[0], origens:$origens[0]}' > estatisticas.json
+          echo "Visualizações nos últimos 30 dias: $(jq '.total.total' estatisticas.json)"
+
+      - name: Guardar no ramo dados-uso
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir dados && cp estatisticas.json dados/ && cd dados
+          git init -q -b dados-uso
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estatisticas.json
+          git commit -qm "Estatísticas $(date -u '+%Y-%m-%d %H:%M') UTC"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" dados-uso
