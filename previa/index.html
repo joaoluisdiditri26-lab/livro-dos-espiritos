@@ -327,11 +327,11 @@ mark{background:#f6e3a1;color:inherit;border-radius:3px;padding:0 2px}
 /* marca-texto: a cor da obra, suave, como tinta de marcador no papel */
 .blocos .t{-webkit-user-select:text;user-select:text}
 mark.mt{color:inherit;padding:.04em .1em;margin:0 -.1em;border-radius:.3em .15em .34em .2em;cursor:pointer;
-  --tinta:color-mix(in srgb,var(--cor) 21%,transparent);--tinta2:color-mix(in srgb,var(--cor) 15%,transparent);
+  --tinta:color-mix(in srgb,var(--cor) 42%,transparent);--tinta2:color-mix(in srgb,var(--cor) 34%,transparent);
   background:linear-gradient(100deg,var(--tinta2),var(--tinta) 6%,var(--tinta) 94%,var(--tinta2)) no-repeat 0 0/100% 100%;
   -webkit-box-decoration-break:clone;box-decoration-break:clone}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) mark.mt{--tinta:color-mix(in srgb,color-mix(in srgb,var(--cor) 66%,#fff) 46%,transparent);--tinta2:color-mix(in srgb,color-mix(in srgb,var(--cor) 66%,#fff) 34%,transparent);background:linear-gradient(100deg,var(--tinta2),var(--tinta) 6%,var(--tinta) 94%,var(--tinta2)) no-repeat 0 0/100% 100%}}
-:root[data-theme=dark] mark.mt{--tinta:color-mix(in srgb,color-mix(in srgb,var(--cor) 66%,#fff) 46%,transparent);--tinta2:color-mix(in srgb,color-mix(in srgb,var(--cor) 66%,#fff) 34%,transparent);background:linear-gradient(100deg,var(--tinta2),var(--tinta) 6%,var(--tinta) 94%,var(--tinta2)) no-repeat 0 0/100% 100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) mark.mt{--tinta:color-mix(in srgb,color-mix(in srgb,var(--cor) 70%,#fff) 62%,transparent);--tinta2:color-mix(in srgb,color-mix(in srgb,var(--cor) 70%,#fff) 52%,transparent);background:linear-gradient(100deg,var(--tinta2),var(--tinta) 6%,var(--tinta) 94%,var(--tinta2)) no-repeat 0 0/100% 100%}}
+:root[data-theme=dark] mark.mt{--tinta:color-mix(in srgb,color-mix(in srgb,var(--cor) 70%,#fff) 62%,transparent);--tinta2:color-mix(in srgb,color-mix(in srgb,var(--cor) 70%,#fff) 52%,transparent);background:linear-gradient(100deg,var(--tinta2),var(--tinta) 6%,var(--tinta) 94%,var(--tinta2)) no-repeat 0 0/100% 100%}
 mark.mt.novo{animation:risca .6s cubic-bezier(.35,0,.2,1) both}
 @keyframes risca{from{background-size:0% 100%}}
 mark.mt.pulsa{animation:realca 1.2s ease-in-out 2}
