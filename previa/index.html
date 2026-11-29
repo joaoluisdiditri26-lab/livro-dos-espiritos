@@ -324,6 +324,56 @@ mark{background:#f6e3a1;color:inherit;border-radius:3px;padding:0 2px}
 .nada-t{font:600 24px/1.25 Literata,Georgia,serif;margin:6px 0 4px;letter-spacing:-.01em}
 .nada .vazio{padding:8px 0 18px}
 
+/* marca-texto: a cor da obra, suave, como tinta de marcador no papel */
+.blocos .t{-webkit-user-select:text;user-select:text}
+mark.mt{color:inherit;padding:.04em .1em;margin:0 -.1em;border-radius:.3em .15em .34em .2em;cursor:pointer;
+  --tinta:color-mix(in srgb,var(--cor) 21%,transparent);--tinta2:color-mix(in srgb,var(--cor) 15%,transparent);
+  background:linear-gradient(100deg,var(--tinta2),var(--tinta) 6%,var(--tinta) 94%,var(--tinta2)) no-repeat 0 0/100% 100%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) mark.mt{--tinta:color-mix(in srgb,color-mix(in srgb,var(--cor) 66%,#fff) 46%,transparent);--tinta2:color-mix(in srgb,color-mix(in srgb,var(--cor) 66%,#fff) 34%,transparent);background:linear-gradient(100deg,var(--tinta2),var(--tinta) 6%,var(--tinta) 94%,var(--tinta2)) no-repeat 0 0/100% 100%}}
+:root[data-theme=dark] mark.mt{--tinta:color-mix(in srgb,color-mix(in srgb,var(--cor) 66%,#fff) 46%,transparent);--tinta2:color-mix(in srgb,color-mix(in srgb,var(--cor) 66%,#fff) 34%,transparent);background:linear-gradient(100deg,var(--tinta2),var(--tinta) 6%,var(--tinta) 94%,var(--tinta2)) no-repeat 0 0/100% 100%}
+mark.mt.novo{animation:risca .6s cubic-bezier(.35,0,.2,1) both}
+@keyframes risca{from{background-size:0% 100%}}
+mark.mt.pulsa{animation:realca 1.2s ease-in-out 2}
+@keyframes realca{50%{box-shadow:0 0 0 .3em color-mix(in srgb,var(--cor) 16%,transparent)}}
+mark.mt .nt{width:.62em;height:.62em;margin-left:.18em;vertical-align:.45em;fill:var(--cor);opacity:.85}
+.mtmenu{position:fixed;z-index:70;display:flex;gap:2px;padding:5px;border-radius:18px;background:rgba(29,26,28,.96);box-shadow:0 14px 34px rgba(0,0,0,.3);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.mtmenu button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:84px;min-height:58px;padding:6px 10px;border:0;border-radius:13px;background:none;color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.mtmenu button:active{background:rgba(255,255,255,.14)}
+.mtmenu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.mtmenu svg .cor{stroke:color-mix(in srgb,var(--cor) 45%,#fff);stroke-width:3}
+.desfaz{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:75;display:flex;align-items:center;gap:14px;max-width:min(92vw,460px);background:rgba(29,26,28,.95);color:#fff;font:500 15px/1.4 Inter,system-ui,sans-serif;padding:6px 6px 6px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translateX(-50%)}
+.desfaz span{white-space:nowrap}
+.desfaz button{font:700 15px Inter,system-ui,sans-serif;color:var(--ouro);background:none;border:0;min-height:44px;padding:0 12px;cursor:pointer;flex:none}
+.veu-rf{position:fixed;inset:0;z-index:60;background:rgba(20,0,8,.5)}
+.veu-rf .ob{transform:none;max-height:92dvh;overflow:auto}
+.rf-ref{display:flex;align-items:center;gap:8px;font:600 15px Inter,system-ui,sans-serif;margin:0 0 12px}
+.rf-ref .tg,.mc .tg{font:700 12px/1.9 Inter,system-ui,sans-serif;color:#fff;background:var(--cor);border-radius:99px;padding:0 10px}
+.rf-tr,.mc-tr{margin:0 0 16px;font:calc(var(--fs)*.95)/1.6 Literata,Georgia,serif;max-height:9.6em;overflow:auto}
+.refl textarea{display:block;width:100%;margin-top:6px;font:18px/1.5 Literata,Georgia,serif;min-height:140px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel);color:var(--ink);resize:vertical}
+.refl textarea:focus{outline:none;border-color:var(--cor);box-shadow:0 0 0 4px color-mix(in srgb,var(--cor) 16%,transparent)}
+.rf-st{font:14px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:-4px 0 14px;min-height:20px}
+.refl .b.cta{background:var(--cor);border-color:var(--cor)}
+.rf-lk{display:flex;justify-content:space-between;gap:12px}
+.lk{font:600 15px Inter,system-ui,sans-serif;color:var(--acento);background:none;border:0;min-height:44px;padding:0;cursor:pointer}
+.comp h2{font:600 24px/1.2 Literata,Georgia,serif;margin:4px 0 14px}
+.card-prev{display:grid;place-items:center;min-height:200px;margin:0 0 16px}
+.card-prev img{display:block;max-height:46dvh;width:auto;max-width:100%;border-radius:14px;box-shadow:0 14px 34px rgba(20,0,8,.25)}
+.comp .lk{display:block;margin:0 auto}
+.est.larga{grid-column:1/-1}
+.est small{margin-left:auto;font:500 14px Inter,system-ui,sans-serif;color:var(--soft)}
+.mc{padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.mc .rf{font:700 17px Inter,system-ui,sans-serif}
+.mc .dt{margin-left:auto;font:500 13px Inter,system-ui,sans-serif;color:var(--soft)}
+.mc .mc-tr{margin:4px 0 12px;max-height:none}
+.mc-nota{font:16px/1.55 Inter,system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.mc-nota .lab{color:var(--soft)}
+.ac.so-ico{width:48px;padding:0}
+.mc .ac span{white-space:nowrap}
+.letra{position:absolute;right:max(5vw,18px);z-index:45;display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 14px;box-shadow:0 14px 34px rgba(20,0,8,.22);font:600 14px Inter,system-ui,sans-serif;color:var(--soft)}
+.letra button{width:46px;height:46px;border-radius:12px;border:1px solid transparent;background:none;color:var(--ink);font-family:Literata,Georgia,serif;font-weight:600;cursor:pointer}
+.letra button[aria-pressed=true]{background:var(--panel);border-color:var(--line)}
+
 /* transições entre telas (View Transitions) */
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:var(--e-move)}
 ::view-transition-old(root){animation:vtSai .22s var(--e-sai) both}
@@ -572,7 +622,7 @@ function trocar(fn, volta) {
 }
 
 function mostrarInicio(semAnimar) {
-  estado = {tela: 'inicio'}; voltaBusca = null;
+  estado = {tela: 'inicio'}; voltaBusca = null; voltaMarcacoes = false; esconderMenu();
   topo.className = 'band'; topo.style.viewTransitionName = 'topo'; topo.style.removeProperty('--cor');
   document.querySelector('meta[name=theme-color]').content = '#5f0321';
   const nome = perfil && perfil.nome;
@@ -590,7 +640,7 @@ function mostrarInicio(semAnimar) {
     <h2 class="sec" style="--i:1">Estante</h2>
     <div class="armario v-${VARIANTE}" id="armario" style="--i:2"><div class="fileira">${LIVROS.map(lombadaHTML).join('')}<span class="apoio"></span></div><div class="prateleira"></div><p class="dica">Toque num livro para abrir</p></div>
     <h2 class="sec" style="--i:3">Meus estudos</h2>
-    <div class="estudos" style="--i:4"><a class="est" id="favs"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a><a class="est"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM6 8h8M6 11h8M6 14h5"/></svg>Aulas</a></div>`;
+    <div class="estudos" style="--i:4"><a class="est larga" id="mts"><svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-8.5 8.5H6v-5z"/><path d="M4 21h16"/></svg><span>Minhas marcações</span><small>${destaques.length ? `${destaques.length} ${destaques.length === 1 ? 'trecho' : 'trechos'}` : 'Marque trechos nos livros'}</small></a><a class="est" id="favs"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a><a class="est"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM6 8h8M6 11h8M6 14h5"/></svg>Aulas</a></div>`;
   ligarTopoInicio();
   tela.querySelectorAll('.lombada').forEach(a => a.onclick = () => puxarLivro(a));
   if (um) $('#cont').onclick = e => abrirLivro(um[0], null, um[1].k, e.currentTarget);
@@ -601,6 +651,7 @@ function mostrarInicio(semAnimar) {
   }));
   $('#dia').onclick = e => abrirLivro('le', null, 'le:908', e.currentTarget);
   $('#favs').onclick = () => mostrarFavoritas();
+  $('#mts').onclick = () => mostrarMarcacoes();
   // o índice da pesquisa é montado em segundo plano, sem atrasar nada na tela
   setTimeout(() => (window.requestIdleCallback || (f => f()))(() => Motor.preparar()), 1500);
   cordaNova = null;
@@ -766,8 +817,9 @@ function desenharLivro(bid, aba, k) {
   topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button><span style="margin-left:auto"></span><button class="circ" title="Tamanho da letra">Aa</button></div>
     <p class="ltit">${esc(B.titulo)}</p><p class="lsub">Allan Kardec · ${B.ano}</p>
     <div class="abas" id="abas"><span class="pilula"></span>${['ler', 'sumario'].map(t => `<button data-t="${t}" aria-pressed="${t === aba}">${t === 'ler' ? 'Ler' : 'Sumário'}</button>`).join('')}<button data-t="busca" aria-pressed="false">Buscar</button></div>`;
-  if (voltaBusca) { $('#vt').lastChild.textContent = 'Pesquisa'; }
-  $('#vt').onclick = () => { if (voltaBusca) voltarParaBusca(); else if (viaEstante === bid && !RM) { viaEstante = null; guardarLivro(bid); } else voltarInicio(bid); };
+  if (voltaBusca) { $('#vt').lastChild.textContent = 'Pesquisa'; } else if (voltaMarcacoes) { $('#vt').lastChild.textContent = 'Marcações'; }
+  ligarAa(); esconderMenu();
+  $('#vt').onclick = () => { if (voltaBusca) voltarParaBusca(); else if (voltaMarcacoes) { voltaMarcacoes = false; mostrarMarcacoes(); } else if (viaEstante === bid && !RM) { viaEstante = null; guardarLivro(bid); } else voltarInicio(bid); };
   posPilula(false);
   topo.querySelectorAll('[data-t]').forEach(b => b.onclick = () => trocarAba(b.dataset.t));
   tela.className = 'band'; tela.style.setProperty('--cor', B.cor);
@@ -818,20 +870,22 @@ function sumario() {
 }
 
 /* ---------- leitura com a folha que vira ---------- */
-function blocos(it) {
-  let pk = true;
+/* blocos do texto: cada um num <span class="t"> com o índice do bloco, para a marcação achar o trecho exato */
+function blocosHTML(it, novo) {
+  const F = faixasDoItem(it); let pk = true;
+  const T = (i, x) => `<span class="t" data-bi="${i}">${pintaTexto(x, F.get(i), novo)}</span>`;
   return it.b.map(([t, x], i) => {
-    if (t === 'pg') return `<h2 class="qt">${esc(x)}</h2>`;
-    if (t === 'r') return `<div class="r">${i && it.b[i - 1][0] === 'r' ? '' : '<span class="lab">Resposta dos Espíritos</span>'}${esc(x)}</div>`;
-    if (t === 'k') { const l = pk ? '<span class="lab">Comentário de Kardec</span>' : ''; pk = false; return `<div class="k">${l}${esc(x)}</div>`; }
-    if (t === 's') return `<p class="tx" style="text-align:right;font-style:italic">— ${esc(x)}</p>`;
-    return `<p class="tx">${esc(x)}</p>`;
+    if (t === 'pg') return `<h2 class="qt">${T(i, x)}</h2>`;
+    if (t === 'r') return `<div class="r">${i && it.b[i - 1][0] === 'r' ? '' : '<span class="lab">Resposta dos Espíritos</span>'}${T(i, x)}</div>`;
+    if (t === 'k') { const l = pk ? '<span class="lab">Comentário de Kardec</span>' : ''; pk = false; return `<div class="k">${l}${T(i, x)}</div>`; }
+    if (t === 's') return `<p class="tx" style="text-align:right;font-style:italic">— ${T(i, x)}</p>`;
+    return `<p class="tx">${T(i, x)}</p>`;
   }).join('');
 }
 function cartaoItem(it, bid = estado.bid) {
   const d = LIB[bid], c = d.caps[it.c];
   return `<div class="num" style="--cor:${BK[bid].cor}">${esc(it.n || '•')}${it.n ? `<small>${bid === 'le' ? 'questão' : 'item'}</small>` : ''}</div>
-    <p class="crumb">${esc([c && c.t, it.s].filter(Boolean).join(' · '))}</p>${blocos(it)}`;
+    <p class="crumb">${esc([c && c.t, it.s].filter(Boolean).join(' · '))}</p><div class="blocos" data-k="${esc(it.k)}" style="--cor:${BK[bid].cor}">${blocosHTML(it)}</div>`;
 }
 let ocupado = false;
 /* passagem de página no estilo da dobra do iPhone Duo: o conteúdo atual se estica e desfoca
@@ -842,7 +896,7 @@ const quadroVem = (p, d) => ({transformOrigin: d > 0 ? 'right center' : 'left ce
 const quadroLuz = (p, d) => ({transform: `translateX(${d > 0 ? (190 - 270 * p) : (-90 + 270 * p)}%)`, opacity: Math.sin(Math.PI * Math.min(1, p)) * .95});
 function leitura(k) {
   const d = LIB[estado.bid], i = Math.max(0, d.itens.findIndex(x => x.k === k)), it = d.itens[i];
-  estado.k = it.k;
+  estado.k = it.k; esconderMenu();
   const marcada = () => marcas[estado.bid] && marcas[estado.bid].k === it.k;
   tela.innerHTML = `<div class="barra"><button class="btn" id="pv"${i ? '' : ' disabled'}>← Anterior</button><button class="btn" id="nx"${d.itens[i + 1] ? '' : ' disabled'}>Próximo →</button>
       <button class="btn mk" id="mk" aria-pressed="${marcada()}">${FITA}<span>${marcada() ? 'Página marcada' : 'Marcar página'}</span></button></div>
@@ -895,7 +949,12 @@ function leitura(k) {
   };
   $('#pv').onclick = () => passa(-1); $('#nx').onclick = () => passa(1);
   let x0 = null, y0 = 0, t0 = 0, dx = 0, lock = null, prog = 0;
-  pager.onpointerdown = e => { if (e.pointerType === 'mouse' || ocupado) return; x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); dx = 0; lock = null; prog = 0; };
+  pager.addEventListener('click', e => { const mk = e.target.closest('.page.atual mark.mt'); if (mk && getSelection().isCollapsed) tocarMarca(mk); });
+  if (focarMarca) {
+    const id = focarMarca; focarMarca = null;
+    setTimeout(() => { const el = pager.querySelector(`mark.mt[data-id="${id}"]`); if (!el) return; el.scrollIntoView({block: 'center', behavior: RM ? 'auto' : 'smooth'}); el.classList.add('pulsa'); setTimeout(() => el.classList.remove('pulsa'), 2600); }, RM ? 0 : 650);
+  }
+  pager.onpointerdown = e => { if (e.pointerType === 'mouse' || ocupado || !getSelection().isCollapsed || (menuMT && !menuMT.hidden)) return; x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); dx = 0; lock = null; prog = 0; };
   pager.onpointermove = e => {
     if (x0 === null) return; const ax = e.clientX - x0, ay = e.clientY - y0;
     if (!lock && (Math.abs(ax) > 10 || Math.abs(ay) > 10)) { lock = Math.abs(ax) > Math.abs(ay) * 1.2 ? 'x' : 'y'; if (lock === 'x') try { pager.setPointerCapture(e.pointerId); } catch (_) {} }
@@ -916,6 +975,7 @@ function leitura(k) {
 
 /* ---------- perfil (toque na foto do topo) ---------- */
 function ligarTopoInicio() {
+  ligarAa();
   const eu = $('.circ.eu', topo), inp = $('.busca input', topo);
   if (eu) eu.onclick = abrirPerfil;
   if (inp) {
@@ -1295,6 +1355,377 @@ async function mostrarFavoritas(semAnimar) {
     scrollTo(0, 0);
   };
   if (semAnimar) desenha(); else trocar(desenha);
+}
+
+/* ================= marca-texto, marcações e reflexões ================= */
+/* Cada marcação guarda o TRECHO, não a posição na tela: livro, item (k), bloco e caractere de início e de fim
+   dentro do texto original, o próprio texto marcado e um pouco do texto ao redor. Por isso ela continua no
+   lugar certo com qualquer tamanho de letra, espaçamento ou aparelho. Se um dia a posição não bater (texto da
+   obra revisado), o trecho é reencontrado pelo próprio texto e pelo contexto. */
+const CH_MT = 'cepa-marcacoes';   // no app: fica no aparelho e, com conta, sincroniza em usuarios/{uid}
+let destaques = (() => { try { return JSON.parse(localStorage.getItem(CH_MT)) || []; } catch (_) { return []; } })();
+const salvarDestaques = () => { try { localStorage.setItem(CH_MT, JSON.stringify(destaques)); } catch (_) { avisar('Não consegui salvar neste aparelho.'); } };
+addEventListener('storage', e => { if (e.key === CH_MT) try { destaques = JSON.parse(e.newValue) || []; } catch (_) {} });
+const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const txtB = (it, b) => (it.b[b] ? it.b[b][1] : '');
+const antesDe = (p, q) => p.b < q.b || (p.b === q.b && p.o < q.o);
+const itemDe = (bid, k) => LIB[bid] && LIB[bid].itens.find(x => x.k === k);
+function trechoEntre(it, a, z) {
+  let s = '';
+  for (let b = a.b; b <= z.b; b++) { const t = txtB(it, b); s += (b > a.b ? '\n' : '') + t.slice(b === a.b ? a.o : 0, b === z.b ? z.o : t.length); }
+  return s;
+}
+/* acha a marcação no texto: primeiro pela posição salva; se não bater, pelo próprio texto (e o contexto desempata) */
+function localizar(m, it) {
+  if (it.b[m.a.b] && it.b[m.z.b] && trechoEntre(it, m.a, m.z) === m.txt) return m;
+  if (m.txt.includes('\n')) return null;
+  let melhor = null, nota = -1;
+  it.b.forEach((bl, b) => {
+    const t = bl[1]; let i = t.indexOf(m.txt);
+    while (i > -1) {
+      const n = (t.slice(Math.max(0, i - 30), i) === m.ctx[0] ? 2 : 0) + (t.slice(i + m.txt.length, i + m.txt.length + 30) === m.ctx[1] ? 2 : 0) + (b === m.a.b ? 1 : 0);
+      if (n > nota) { nota = n; melhor = {a: {b, o: i}, z: {b, o: i + m.txt.length}}; }
+      i = t.indexOf(m.txt, i + 1);
+    }
+  });
+  return melhor;
+}
+function faixasDoItem(it) {
+  const F = new Map();
+  for (const m of destaques) {
+    if (m.k !== it.k) continue;
+    const L = localizar(m, it); if (!L) continue;
+    for (let b = L.a.b; b <= L.z.b; b++) {
+      const ini = b === L.a.b ? L.a.o : 0, fim = b === L.z.b ? L.z.o : txtB(it, b).length;
+      if (fim > ini) (F.get(b) || F.set(b, []).get(b)).push({ini, fim, id: m.id, ult: b === L.z.b, nota: !!(m.nota && m.nota.trim())});
+    }
+  }
+  return F;
+}
+const ICO_NOTA = '<svg class="nt" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h10v8H8l-3 3v-3H3z"/></svg>';
+function pintaTexto(txt, fx, novo) {
+  if (!fx || !fx.length) return esc(txt);
+  fx.sort((a, b) => a.ini - b.ini); let o = '', p = 0;
+  for (const x of fx) {
+    if (x.ini < p) continue;
+    o += esc(txt.slice(p, x.ini)) + `<mark class="mt${x.id === novo ? ' novo' : ''}" data-id="${x.id}">${esc(txt.slice(x.ini, x.fim))}${x.ult && x.nota ? ICO_NOTA : ''}</mark>`;
+    p = x.fim;
+  }
+  return o + esc(txt.slice(p));
+}
+
+/* ---------- da seleção do celular para uma marcação ---------- */
+function posicaoEm(el, node, off) { const r = document.createRange(); r.selectNodeContents(el); r.setEnd(node, off); return r.toString().length; }
+const LETRA = /[\p{L}\p{N}]/u;
+function lerSelecao() {
+  const s = getSelection(); if (!s.rangeCount || s.isCollapsed) return null;
+  const r = s.getRangeAt(0), box = $('.page.atual .blocos'); if (!box || !r.intersectsNode(box)) return null;
+  const ts = [...box.querySelectorAll('.t[data-bi]')].filter(el => r.intersectsNode(el)); if (!ts.length) return null;
+  const f = ts[0], l = ts[ts.length - 1];
+  const a = {b: +f.dataset.bi, o: f.contains(r.startContainer) ? posicaoEm(f, r.startContainer, r.startOffset) : 0};
+  const z = {b: +l.dataset.bi, o: l.contains(r.endContainer) ? posicaoEm(l, r.endContainer, r.endOffset) : l.textContent.length};
+  const it = itemDe(estado.bid, box.dataset.k); if (!it) return null;
+  // ajusta às palavras inteiras, como um marca-texto de verdade, e tira espaços das pontas
+  const ta = txtB(it, a.b), tz = txtB(it, z.b);
+  while (a.o < ta.length && /\s/.test(ta[a.o])) a.o++;
+  while (a.o > 0 && LETRA.test(ta[a.o - 1]) && LETRA.test(ta[a.o] || '')) a.o--;
+  while (z.o > 0 && /\s/.test(tz[z.o - 1])) z.o--;
+  while (z.o < tz.length && LETRA.test(tz[z.o]) && LETRA.test(tz[z.o - 1] || '')) z.o++;
+  if (!antesDe(a, z)) return null;
+  const txt = trechoEntre(it, a, z); if (!txt.trim()) return null;
+  return {bid: estado.bid, k: it.k, a, z, txt, ctx: [ta.slice(Math.max(0, a.o - 30), a.o), tz.slice(z.o, z.o + 30)], rect: r.getBoundingClientRect()};
+}
+/* marca (juntando com marcações que encostam ou se sobrepõem, como o traço do marca-texto) */
+function criarMarcacao(sel) {
+  const it = itemDe(sel.bid, sel.k); let a = sel.a, z = sel.z, notas = [], t0 = Date.now(), id = null;
+  destaques = destaques.filter(m => {
+    if (m.k !== sel.k) return true;
+    const L = localizar(m, it); if (!L) return true;
+    if (antesDe(L.z, a) || antesDe(z, L.a)) return true;     // não encosta: fica como está
+    if (antesDe(L.a, a)) a = L.a; if (antesDe(z, L.z)) z = L.z;
+    if (m.nota && m.nota.trim()) notas.push(m.nota.trim());
+    if (!id) { id = m.id; t0 = m.t; }
+    return false;
+  });
+  const ta = txtB(it, a.b), tz = txtB(it, z.b);
+  const m = {id: id || novoId(), bid: sel.bid, k: sel.k, a, z, txt: trechoEntre(it, a, z), ctx: [ta.slice(Math.max(0, a.o - 30), a.o), tz.slice(z.o, z.o + 30)], nota: notas.join('\n\n'), t: t0, tm: Date.now()};
+  destaques.push(m); salvarDestaques();
+  return m;
+}
+function repintarPagina(novo) {
+  const box = $('.page.atual .blocos'); if (!box) return;
+  const it = itemDe(estado.bid, box.dataset.k); if (it) box.innerHTML = blocosHTML(it, novo);
+}
+
+/* ---------- menu discreto junto da seleção ---------- */
+const ICO = {
+  marcar: '<svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-8.5 8.5H6v-5z"/><path d="M4 21h16" class="cor"/></svg>',
+  refletir: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
+  comp: '<svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8"/></svg>',
+  tirar: '<svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-8.5 8.5H6v-5zM4 4l16 16"/></svg>'
+};
+let menuMT = null, selGuardada = null, tocandoMenu = false, menuDe = null;
+function menuEl() {
+  if (menuMT) return menuMT;
+  menuMT = document.createElement('div'); menuMT.className = 'mtmenu'; menuMT.setAttribute('role', 'toolbar'); menuMT.hidden = true;
+  // tocar no menu não pode desfazer a seleção antes da ação
+  menuMT.addEventListener('pointerdown', e => { tocandoMenu = true; e.preventDefault(); });
+  menuMT.addEventListener('pointercancel', () => { tocandoMenu = false; });
+  menuMT.addEventListener('click', e => { const b = e.target.closest('button'); if (b) acaoMenu(b.dataset.a); tocandoMenu = false; });
+  document.body.append(menuMT); return menuMT;
+}
+function mostrarMenu(rect, botoes, cor, dono) {
+  const m = menuEl(), novo = m.hidden || menuDe !== dono;
+  menuDe = dono;
+  m.style.setProperty('--cor', cor);
+  m.innerHTML = botoes.map(([a, rot]) => `<button type="button" data-a="${a}">${ICO[a === 'ver' ? 'refletir' : a]}<span>${rot}</span></button>`).join('');
+  m.hidden = false;
+  const w = m.offsetWidth, h = m.offsetHeight, toque = matchMedia('(pointer:coarse)').matches;
+  const vv = window.visualViewport, H = vv ? vv.height : innerHeight;
+  // embaixo do trecho (em cima ficam as alças e o menu do próprio celular); sem espaço, vai para cima
+  let top = rect.bottom + (toque ? 38 : 10);
+  if (top + h > H - 12) top = Math.max(12, rect.top - h - (toque ? 50 : 10));
+  const left = Math.min(innerWidth - w - 12, Math.max(12, rect.left + rect.width / 2 - w / 2));
+  m.style.top = top + 'px'; m.style.left = left + 'px';
+  if (novo && !RM) m.animate([{opacity: 0, transform: 'translateY(6px) scale(.94)'}, {opacity: 1, transform: 'none'}], {duration: 220, easing: 'cubic-bezier(.16,1,.3,1)'});
+}
+function esconderMenu() {
+  if (!menuMT || menuMT.hidden) return;
+  const m = menuMT; menuDe = null; selGuardada = null;
+  if (RM) { m.hidden = true; return; }
+  m.animate([{opacity: 1}, {opacity: 0, transform: 'translateY(4px) scale(.97)'}], {duration: 140, easing: 'ease-in'}).finished.then(() => { if (!menuDe) m.hidden = true; }).catch(() => {});
+}
+let tSel = null;
+document.addEventListener('selectionchange', () => {
+  clearTimeout(tSel);
+  if (estado.tela !== 'livro' || estado.aba !== 'ler') return;
+  const s = getSelection();
+  if (s.isCollapsed) {
+    // o toque no menu pode apagar a seleção no celular: espera um instante antes de sumir
+    tSel = setTimeout(() => { if (!tocandoMenu && menuDe === 'sel') esconderMenu(); }, 220);
+    return;
+  }
+  // espera a pessoa terminar de arrastar as alças
+  tSel = setTimeout(() => {
+    const sel = lerSelecao(); if (!sel) { if (menuDe === 'sel') esconderMenu(); return; }
+    selGuardada = sel;
+    mostrarMenu(sel.rect, [['marcar', 'Marcar'], ['refletir', 'Refletir'], ['comp', 'Compartilhar']], BK[sel.bid].cor, 'sel');
+  }, 260);
+});
+addEventListener('scroll', () => {
+  if (!menuMT || menuMT.hidden) return;
+  if (menuDe === 'sel') { const s = getSelection(); if (s.rangeCount && !s.isCollapsed) { const r = s.getRangeAt(0).getBoundingClientRect(); const m = menuMT, toque = matchMedia('(pointer:coarse)').matches; let top = r.bottom + (toque ? 38 : 10); if (top + m.offsetHeight > innerHeight - 12) top = Math.max(12, r.top - m.offsetHeight - (toque ? 50 : 10)); m.style.top = top + 'px'; } }
+  else esconderMenu();    // continuou a leitura: o menu da marcação some
+}, {passive: true});
+document.addEventListener('pointerdown', e => { if (menuDe && menuDe !== 'sel' && menuMT && !menuMT.contains(e.target) && !e.target.closest('mark.mt')) esconderMenu(); }, true);
+
+/* tocar num trecho já marcado */
+function tocarMarca(el) {
+  const m = destaques.find(x => x.id === el.dataset.id); if (!m) return;
+  const rs = [...document.querySelectorAll(`.page.atual mark.mt[data-id="${m.id}"]`)].map(x => x.getBoundingClientRect());
+  const rect = {top: Math.min(...rs.map(r => r.top)), bottom: Math.max(...rs.map(r => r.bottom)), left: Math.min(...rs.map(r => r.left)), right: Math.max(...rs.map(r => r.right))};
+  rect.width = rect.right - rect.left;
+  const temNota = m.nota && m.nota.trim();
+  mostrarMenu(rect, [[temNota ? 'ver' : 'refletir', temNota ? 'Reflexão' : 'Refletir'], ['comp', 'Compartilhar'], ['tirar', 'Desmarcar']], BK[m.bid].cor, m.id);
+}
+function acaoMenu(a) {
+  const dono = menuDe;
+  if (dono === 'sel') {
+    const sel = selGuardada || lerSelecao(); if (!sel) return esconderMenu();
+    getSelection().removeAllRanges(); esconderMenu();
+    if (a === 'comp') return compartilharTrecho({...sel, nova: true});
+    const m = criarMarcacao(sel); repintarPagina(m.id);
+    if (a === 'refletir') abrirReflexao(m.id);
+    else avisarDesfazer('Trecho marcado.', () => { destaques = destaques.filter(x => x.id !== m.id); salvarDestaques(); repintarPagina(); });
+    return;
+  }
+  const m = destaques.find(x => x.id === dono); esconderMenu(); if (!m) return;
+  if (a === 'ver' || a === 'refletir') abrirReflexao(m.id);
+  else if (a === 'comp') compartilharTrecho(m);
+  else if (a === 'tirar') removerMarcacao(m.id);
+}
+function removerMarcacao(id, depois) {
+  const i = destaques.findIndex(x => x.id === id); if (i < 0) return;
+  const m = destaques[i];
+  // a marcação "se apaga" antes de sair
+  const els = [...document.querySelectorAll(`mark.mt[data-id="${id}"]`)];
+  const fim = () => { destaques = destaques.filter(x => x.id !== id); salvarDestaques(); if (estado.tela === 'livro') repintarPagina(); if (depois) depois(); };
+  if (els.length && !RM && estado.tela === 'livro') Promise.all(els.map(e => e.animate([{backgroundSize: '100% 100%'}, {backgroundSize: '0% 100%'}], {duration: 320, easing: 'ease-in', fill: 'forwards'}).finished)).then(fim); else fim();
+  avisarDesfazer(m.nota && m.nota.trim() ? 'Marcação e reflexão removidas.' : 'Marcação removida.', () => {
+    destaques.splice(Math.min(i, destaques.length), 0, m); salvarDestaques();
+    if (estado.tela === 'livro') repintarPagina(m.id); else if (estado.tela === 'marcacoes') mostrarMarcacoes(true);
+  });
+}
+function avisarDesfazer(txt, desfazer) {
+  let a = $('.desfaz');
+  if (!a) { a = document.createElement('div'); a.className = 'desfaz'; a.setAttribute('role', 'status'); document.body.append(a); }
+  a.innerHTML = `<span>${esc(txt)}</span><button type="button">Desfazer</button>`;
+  a.getAnimations().forEach(x => x.cancel());
+  const an = a.animate([{opacity: 0, transform: 'translate(-50%,14px)'}, {opacity: 1, transform: 'translate(-50%,0)', offset: .06}, {opacity: 1, transform: 'translate(-50%,0)', offset: .94}, {opacity: 0, transform: 'translate(-50%,6px)'}], {duration: 5000, easing: 'ease-out', fill: 'forwards'});
+  a.style.pointerEvents = 'auto'; an.finished.then(() => { a.style.pointerEvents = 'none'; }).catch(() => {});
+  $('button', a).onclick = () => { an.cancel(); a.style.pointerEvents = 'none'; desfazer(); };
+}
+
+/* ---------- reflexão: anotação pessoal ligada à marcação ---------- */
+function abrirReflexao(id) {
+  const m = destaques.find(x => x.id === id); if (!m) return;
+  const it = itemDe(m.bid, m.k), B = BK[m.bid];
+  const v = document.createElement('div'); v.id = 'veu'; v.className = 'veu-rf';
+  v.innerHTML = `<section class="ob refl" style="--cor:${B.cor}" role="dialog" aria-label="Reflexão"><div class="alca"></div><div class="passo">
+    <p class="rf-ref"><span class="tg">${B.sig}</span>${esc(it ? rotulo(it) : '')} · ${esc(B.titulo)}</p>
+    <blockquote class="rf-tr"><mark class="mt">${esc(m.txt)}</mark></blockquote>
+    <label class="campo">Minha reflexão<textarea id="rfx" rows="5" placeholder="O que este trecho desperta em você?">${esc(m.nota || '')}</textarea></label>
+    <p class="rf-st" aria-live="polite">${m.nota ? 'Salva. Pode editar quando quiser.' : 'Fica guardada só para você. A marcação não muda o texto da obra.'}</p>
+    <button class="b cta" data-a="ok">Pronto</button>
+    <div class="rf-lk"><button class="lk" data-a="apagar"${m.nota ? '' : ' hidden'}>Excluir reflexão</button><button class="lk" data-a="todas">Minhas marcações</button></div></div></section>`;
+  document.body.append(v);
+  const sh = $('.ob', v), ta = $('#rfx', v), st = $('.rf-st', v);
+  if (!RM) { v.animate([{background: 'rgba(20,0,8,0)'}, {background: 'rgba(20,0,8,.5)'}], {duration: 300}); sh.animate([{transform: 'translateY(100%)'}, {transform: 'none'}], {duration: 520, easing: 'cubic-bezier(.16,1,.3,1)'}); }
+  setTimeout(() => ta.focus({preventScroll: true}), RM ? 0 : 380);
+  let t = null;
+  const salva = () => {
+    const x = destaques.find(d => d.id === id); if (!x) return;
+    const novo = ta.value.replace(/\s+$/, ''); if (novo === (x.nota || '')) return;
+    const tinha = !!(x.nota && x.nota.trim());
+    x.nota = novo; x.tn = Date.now(); salvarDestaques();
+    st.textContent = novo.trim() ? 'Salva automaticamente.' : 'Reflexão vazia.';
+    $('[data-a=apagar]', v).hidden = !novo.trim();
+    if (tinha !== !!novo.trim() && estado.tela === 'livro') repintarPagina();
+  };
+  ta.oninput = () => { clearTimeout(t); st.textContent = 'Salvando…'; t = setTimeout(salva, 450); };
+  const fechar = depois => {
+    clearTimeout(t); salva(); ta.blur();
+    const fim = () => { v.remove(); if (estado.tela === 'livro') repintarPagina(); if (estado.tela === 'marcacoes') mostrarMarcacoes(true); if (depois) depois(); };
+    if (RM) return fim();
+    v.animate([{background: 'rgba(20,0,8,.5)'}, {background: 'rgba(20,0,8,0)'}], {duration: 260, fill: 'forwards'});
+    sh.animate([{transform: 'none'}, {transform: 'translateY(100%)'}], {duration: 300, easing: 'cubic-bezier(.55,0,.75,.2)', fill: 'forwards'}).finished.then(fim);
+  };
+  v.onclick = e => { if (e.target === v) fechar(); };
+  $('[data-a=ok]', v).onclick = () => fechar();
+  $('[data-a=apagar]', v).onclick = () => { const x = destaques.find(d => d.id === id); const antes = x.nota; ta.value = ''; x.nota = ''; salvarDestaques(); fechar(() => avisarDesfazer('Reflexão excluída. O trecho continua marcado.', () => { x.nota = antes; salvarDestaques(); if (estado.tela === 'livro') repintarPagina(); else if (estado.tela === 'marcacoes') mostrarMarcacoes(true); })); };
+  $('[data-a=todas]', v).onclick = () => fechar(() => mostrarMarcacoes());
+}
+
+/* ---------- compartilhar: texto ou card com a cor da obra ---------- */
+const URL_APP = 'https://joaoluisdiditri26-lab.github.io/livro-dos-espiritos/';
+function textoParaEnviar(m) {
+  const it = itemDe(m.bid, m.k), B = BK[m.bid];
+  return `“${m.txt.replace(/\n+/g, ' ')}”\n\n— Allan Kardec, ${B.titulo}${it ? ` (${rotulo(it)})` : ''}`;
+}
+async function desenharCard(m) {
+  const it = itemDe(m.bid, m.k), B = BK[m.bid];
+  await Promise.all(['600 60px Literata', 'italic 500 60px Literata', '600 30px Inter', '500 30px Inter'].map(f => document.fonts.load(f).catch(() => {})));
+  const logo = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = '../icones/logo-splash-192.png'; });
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = B.cor; g.fillRect(0, 0, W, H);
+  const luz = g.createRadialGradient(W * .3, H * .18, 40, W * .3, H * .18, W * .95); luz.addColorStop(0, 'rgba(255,240,215,.22)'); luz.addColorStop(1, 'rgba(255,240,215,0)'); g.fillStyle = luz; g.fillRect(0, 0, W, H);
+  const somb = g.createLinearGradient(0, H * .55, 0, H); somb.addColorStop(0, 'rgba(0,0,0,0)'); somb.addColorStop(1, 'rgba(0,0,0,.28)'); g.fillStyle = somb; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(0, 0, 26, H);  // lombada
+  const M = 110, larg = W - M * 2, txt = m.txt.replace(/\n+/g, ' ');
+  // o maior tamanho em que o trecho inteiro cabe; nada é cortado nem resumido
+  let fs = 92, linhas = [];
+  const quebra = (s, max) => { const out = []; let l = ''; for (const w of s.split(/\s+/)) { const t = l ? l + ' ' + w : w; if (g.measureText(t).width > max && l) { out.push(l); l = w; } else l = t; } if (l) out.push(l); return out; };
+  for (; fs >= 30; fs -= 2) { g.font = `500 ${fs}px Literata, Georgia, serif`; linhas = quebra('“' + txt + '”', larg); if (linhas.length * fs * 1.36 <= 760) break; }
+  if (linhas.length * fs * 1.36 > 760) return null;   // longo demais para virar imagem: vai só como texto
+  g.fillStyle = '#F2CF7E'; g.font = '600 150px Literata, Georgia, serif'; g.fillText('“', M - 14, 300);
+  g.fillStyle = '#FFF8EC'; g.font = `500 ${fs}px Literata, Georgia, serif`; g.textBaseline = 'alphabetic';
+  const alt = linhas.length * fs * 1.36, y0 = 330 + Math.max(0, (760 - alt) / 2) + fs;
+  linhas.forEach((l, i) => g.fillText(l, M, y0 + i * fs * 1.36));
+  const yb = 1140;
+  g.fillStyle = 'rgba(242,207,126,.75)'; g.fillRect(M, yb - 56, 90, 3);
+  g.fillStyle = '#F2CF7E'; g.font = '600 34px Inter, system-ui, sans-serif'; g.fillText('Allan Kardec', M, yb);
+  g.fillStyle = 'rgba(255,248,236,.86)'; g.font = '500 30px Inter, system-ui, sans-serif';
+  const ref = `${B.titulo}${it ? ' · ' + rotulo(it) : ''}`; quebra(ref, larg).slice(0, 2).forEach((l, i) => g.fillText(l, M, yb + 48 + i * 40));
+  if (logo) g.drawImage(logo, W - M - 64, 84, 64, 64);
+  g.fillStyle = 'rgba(255,248,236,.92)'; g.font = '600 34px Literata, Georgia, serif'; g.textAlign = 'right'; g.fillText('Cepa', W - M - 80, 128);
+  return c;
+}
+async function compartilharTrecho(m) {
+  const v = document.createElement('div'); v.id = 'veu'; v.className = 'veu-rf';
+  v.innerHTML = `<section class="ob comp" role="dialog" aria-label="Compartilhar trecho"><div class="alca"></div><div class="passo">
+    <h2>Compartilhar trecho</h2><div class="card-prev"><span class="gira"></span></div>
+    <button class="b cta" data-a="img" disabled>Enviar como imagem</button><button class="b" data-a="txt">Enviar só o texto</button><button class="lk" data-a="fechar">Fechar</button></div></section>`;
+  document.body.append(v);
+  const sh = $('.ob', v);
+  if (!RM) { v.animate([{background: 'rgba(20,0,8,0)'}, {background: 'rgba(20,0,8,.5)'}], {duration: 300}); sh.animate([{transform: 'translateY(100%)'}, {transform: 'none'}], {duration: 520, easing: 'cubic-bezier(.16,1,.3,1)'}); }
+  const fechar = () => { if (RM) return v.remove(); v.animate([{background: 'rgba(20,0,8,.5)'}, {background: 'rgba(20,0,8,0)'}], {duration: 260, fill: 'forwards'}); sh.animate([{transform: 'none'}, {transform: 'translateY(100%)'}], {duration: 300, easing: 'cubic-bezier(.55,0,.75,.2)', fill: 'forwards'}).finished.then(() => v.remove()); };
+  v.onclick = e => { if (e.target === v) fechar(); };
+  $('[data-a=fechar]', v).onclick = fechar;
+  const texto = textoParaEnviar(m);
+  $('[data-a=txt]', v).onclick = async () => {
+    try { if (navigator.share) { await navigator.share({text: texto + '\n\n' + URL_APP}); fechar(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(texto + '\n\n' + URL_APP); fechar(); avisar('Texto copiado. É só colar onde quiser.'); } catch (_) { avisar('Não consegui compartilhar deste aparelho.'); }
+  };
+  const c = await desenharCard(m), prev = $('.card-prev', v), bi = $('[data-a=img]', v);
+  if (!c) { prev.innerHTML = '<p class="vazio">Este trecho é longo demais para caber numa imagem sem cortar. Envie como texto.</p>'; bi.remove(); return; }
+  const blob = await new Promise(ok => c.toBlob(ok, 'image/png'));
+  const url = URL.createObjectURL(blob);
+  prev.innerHTML = `<img src="${url}" alt="Prévia do card com o trecho">`;
+  bi.disabled = false;
+  const it = itemDe(m.bid, m.k), nome = `cepa-${m.bid}-${(it && (it.n || it.k.split(':')[1]) || 'trecho').toString().replace(/[^\w.-]+/g, '-')}.png`;
+  bi.onclick = async () => {
+    const f = new File([blob], nome, {type: 'image/png'});
+    try { if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], text: texto}); fechar(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = url; a.download = nome; document.body.append(a); a.click(); a.remove();
+    avisar('Imagem salva no aparelho.'); fechar();
+  };
+}
+
+/* ---------- Minhas marcações ---------- */
+let filtroMT = '', voltaMarcacoes = false, focarMarca = null;
+async function mostrarMarcacoes(semAnimar) {
+  await Promise.all([...new Set(destaques.map(m => m.bid))].map(carregar));
+  const desenha = () => {
+    estado = {tela: 'marcacoes'};
+    const lista = destaques.slice().sort((a, b) => b.t - a.t), cont = {};
+    lista.forEach(m => cont[m.bid] = (cont[m.bid] || 0) + 1);
+    if (filtroMT && !cont[filtroMT]) filtroMT = '';
+    const vis = filtroMT ? lista.filter(m => m.bid === filtroMT) : lista, obras = Object.keys(cont).length;
+    topo.className = 'band'; topo.style.removeProperty('--cor');
+    topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button></div><p class="ltit">Minhas marcações</p><p class="lsub">${lista.length ? `${lista.length} ${lista.length === 1 ? 'trecho marcado' : 'trechos marcados'}${obras > 1 ? ` em ${obras} obras` : ''}` : 'Nenhum trecho marcado ainda'}</p>`;
+    $('#vt').onclick = () => trocar(() => { mostrarInicio(true); scrollTo(0, 0); }, true);
+    tela.className = 'band';
+    const dia = t => new Date(t).toLocaleDateString('pt-BR', {day: 'numeric', month: 'short'}).replace('.', '');
+    tela.innerHTML = lista.length ? `<div class="lista entra">
+      ${obras > 1 ? `<div class="filtros" role="group" aria-label="Filtrar por obra" style="--i:0"><button data-f="" aria-pressed="${!filtroMT}">Todas <span>${lista.length}</span></button>${LIVROS.filter(b => cont[b.id]).map(b => `<button data-f="${b.id}" style="--cor:${b.cor}" aria-pressed="${filtroMT === b.id}">${b.sig} <span>${cont[b.id]}</span></button>`).join('')}</div>` : ''}
+      ${vis.map((m, n) => { const it = itemDe(m.bid, m.k), B = BK[m.bid], orfa = it && !localizar(m, it);
+        return `<article class="mc" style="--i:${Math.min(n + 1, 6)};--cor:${B.cor}" data-id="${m.id}">
+        <div class="res-t"><span class="tg">${B.sig}</span><b class="rf">${esc(it ? rotulo(it) : m.k)}</b><span class="dt">${dia(m.t)}</span></div>
+        <p class="loc">${esc(B.titulo)}${it ? ' · ' + esc(localDe(it, m.bid).join(' · ')) : ''}</p>
+        <blockquote class="mc-tr"><mark class="mt">${esc(m.txt)}</mark></blockquote>
+        ${orfa ? '<p class="loc">Este trecho não foi encontrado no texto atual da obra; a marcação foi guardada como estava.</p>' : ''}
+        ${m.nota && m.nota.trim() ? `<div class="mc-nota"><span class="lab">Minha reflexão</span>${esc(m.nota.trim()).replace(/\n/g, '<br>')}</div>` : ''}
+        <div class="acoes"><button class="ac" data-a="abrir">${SVGABRIR}Abrir</button><button class="ac" data-a="refl">${ICO.refletir}<span>${m.nota && m.nota.trim() ? 'Editar' : 'Refletir'}</span></button><button class="ac so-ico" data-a="comp" aria-label="Compartilhar" title="Compartilhar">${SVGCOMP}</button><button class="ac so-ico" data-a="tirar" aria-label="Remover marcação" title="Remover marcação">${ICO.tirar}</button></div></article>`; }).join('')}</div>`
+      : `<div class="nada entra"><p class="vazio" style="--i:0">Dentro de um livro, segure o dedo sobre uma palavra, arraste para escolher o trecho e toque em <b>Marcar</b>. As suas marcações e reflexões ficam guardadas aqui.</p><button class="b cta" style="--i:1" id="irlivro">Abrir O Livro dos Espíritos</button></div>`;
+    tela.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filtroMT = b.dataset.f; mostrarMarcacoes(true); });
+    tela.querySelectorAll('.mc').forEach(c => c.onclick = e => {
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      const m = destaques.find(x => x.id === c.dataset.id); if (!m) return;
+      if (b.dataset.a === 'abrir') { voltaMarcacoes = true; focarMarca = m.id; abrirLivro(m.bid, null, m.k, c); }
+      else if (b.dataset.a === 'refl') abrirReflexao(m.id);
+      else if (b.dataset.a === 'comp') compartilharTrecho(m);
+      else if (b.dataset.a === 'tirar') anim(c, [{opacity: 1}, {opacity: 0, transform: 'translateX(-24px)'}], {duration: 260}).then(() => removerMarcacao(m.id, () => mostrarMarcacoes(true)));
+    });
+    const il = $('#irlivro'); if (il) il.onclick = () => abrirLivro('le');
+    if (!semAnimar) scrollTo(0, 0);
+  };
+  if (semAnimar) desenha(); else trocar(desenha);
+}
+
+/* ---------- tamanho da letra (o mesmo do app: 4 tamanhos, guardado no aparelho) ---------- */
+try { const f = localStorage.getItem('cepa-fonte'); if (f) document.documentElement.style.setProperty('--fs', f + 'px'); } catch (_) {}
+function ligarAa() {
+  const aa = topo.querySelector('.circ[title="Tamanho da letra"]'); if (!aa) return;
+  aa.onclick = () => {
+    let p = $('#letra'); if (p) { p.remove(); return; }
+    p = document.createElement('div'); p.id = 'letra'; p.className = 'letra';
+    const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 20;
+    p.innerHTML = '<span>Tamanho da letra</span>' + [[17, 'Pequena', 15], [20, 'Média', 19], [23, 'Grande', 23], [27, 'Muito grande', 27]].map(([v, n, s]) => `<button type="button" data-fs="${v}" aria-label="${n}" aria-pressed="${v === cur}" style="font-size:${s}px">A</button>`).join('');
+    const r = aa.getBoundingClientRect(); p.style.top = (r.bottom + scrollY + 8) + 'px';
+    document.body.append(p);
+    p.querySelectorAll('button').forEach(b => b.onclick = () => { document.documentElement.style.setProperty('--fs', b.dataset.fs + 'px'); try { localStorage.setItem('cepa-fonte', b.dataset.fs); } catch (_) {} p.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    setTimeout(() => document.addEventListener('pointerdown', function f(e) { if (!p.contains(e.target) && e.target !== aa) { p.remove(); document.removeEventListener('pointerdown', f, true); } }, true), 0);
+  };
 }
 
 /* ---------- menu da prévia ---------- */
