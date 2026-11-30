@@ -766,7 +766,7 @@ function trocar(fn, volta) {
 }
 
 function mostrarInicio(semAnimar) {
-  estado = {tela: 'inicio'}; voltaBusca = null; voltaMarcacoes = false; esconderMenu();
+  estado = {tela: 'inicio'}; agendarGuarda(); voltaBusca = null; voltaMarcacoes = false; esconderMenu();
   topo.className = 'band'; topo.style.viewTransitionName = 'topo'; topo.style.removeProperty('--cor');
   document.querySelector('meta[name=theme-color]').content = '#5f0321';
   const nome = perfil && perfil.nome;
@@ -958,7 +958,7 @@ async function guardarLivro(bid) {
 }
 
 function desenharLivro(bid, aba, k) {
-  const B = BK[bid]; estado = {tela: 'livro', bid, aba, k};
+  const B = BK[bid]; estado = {tela: 'livro', bid, aba, k}; agendarGuarda();
   topo.className = 'band livro'; topo.style.setProperty('--cor', B.cor);
   document.querySelector('meta[name=theme-color]').content = B.cor;
   topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button><span style="margin-left:auto"></span><button class="circ" title="Tamanho da letra">Aa</button></div>
@@ -1403,7 +1403,7 @@ async function compartilhar(it, bid) {
 function abrirBusca() {
   Motor.preparar();
   if (estado.tela === 'busca') return;
-  estado = {tela: 'busca'};
+  estado = {tela: 'busca'}; agendarGuarda();
   voltaBusca = null;
   // a saudação recolhe e o campo sobe: a pesquisa ganha a tela
   const sai = [...topo.querySelectorAll('.ola,.ola-sub')];
@@ -1521,7 +1521,7 @@ function voltarParaBusca() {
   limpaNomes();
   trocar(() => {
     mostrarInicio(true);
-    estado = {tela: 'busca'}; topo.classList.add('buscando');
+    estado = {tela: 'busca'}; agendarGuarda(); topo.classList.add('buscando');
     const inp = $('.busca input', topo); inp.value = v.q; inp.placeholder = 'Escreva sua pergunta'; $('.busca .limpa', topo).hidden = false;
     if (B$.q === v.q && (B$.r || B$.numero)) { B$.filtro = v.filtro || ''; B$.mostrar = v.mostrar || 8; if (B$.numero) painelNumero(); else painelResultados(false); }
     else pintarBusca(v.q, !numeroNaBusca(v.q));
@@ -1568,7 +1568,7 @@ let filtroFav = '';
 async function mostrarFavoritas(semAnimar) {
   await Promise.all([...new Set(favoritas.map(f => f.bid))].map(carregar));
   const desenha = () => {
-    estado = {tela: 'favoritas'};
+    estado = {tela: 'favoritas'}; agendarGuarda();
     topo.className = 'band'; topo.style.removeProperty('--cor');
     topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button></div><p class="ltit">Favoritas</p><p class="lsub">${favoritas.length ? `${favoritas.length} ${favoritas.length === 1 ? 'trecho guardado' : 'trechos guardados'}` : 'Nenhum trecho guardado ainda'}</p>`;
     $('#vt').onclick = () => trocar(() => { mostrarInicio(true); scrollTo(0, 0); }, true);
@@ -1914,7 +1914,7 @@ let filtroMT = '', voltaMarcacoes = false, focarMarca = null;
 async function mostrarMarcacoes(semAnimar) {
   await Promise.all([...new Set(destaques.map(m => m.bid))].map(carregar));
   const desenha = () => {
-    estado = {tela: 'marcacoes'};
+    estado = {tela: 'marcacoes'}; agendarGuarda();
     const lista = destaques.slice().sort((a, b) => b.t - a.t), cont = {};
     lista.forEach(m => cont[m.bid] = (cont[m.bid] || 0) + 1);
     if (filtroMT && !cont[filtroMT]) filtroMT = '';
@@ -2216,7 +2216,10 @@ addEventListener('popstate', () => {
   voltarUmPasso();
   setTimeout(armarGuarda, 400);
 });
+function agendarGuarda() { setTimeout(() => { try { armarGuarda(); } catch (_) {} }, 0); }
 document.addEventListener('click', () => setTimeout(armarGuarda, 350), true);
+// janelinhas (perfil, lembrete, reflexão...) e trocas de tela também armam o "voltar", mesmo sem um clique depois
+new MutationObserver(() => agendarGuarda()).observe(document.body, {childList: true});
 document.addEventListener('focusin', e => { if (e.target.matches('.busca input')) setTimeout(armarGuarda, 350); });
 
 /* ================= app offline ================= */
