@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Cepa · nova marca (prévia)</title>
+<style>
+/* VOICE everyday, calmo; marca de um app espírita para um público mais velho
+   IDEA um símbolo só, macio e "inflado" como a referência, que funcione do ícone de 48 px ao selo grande
+   PICTURE os 4 caminhos de símbolo lado a lado, em ícone do app, em selo e pequeno
+   COLOUR vinho da Cepa #5f0321 + ouro #F2C94C; fundo escuro de apresentação
+   TYPE Literata (nome) + Inter (texto)
+   LAYOUT celular: um caminho por bloco, ícone grande em cima e as aplicações embaixo */
+@font-face{font-family:Literata;src:url(../fontes/literata.woff) format('woff');font-weight:200 900}
+@font-face{font-family:Inter;src:url(../fontes/inter.woff) format('woff');font-weight:100 900}
+:root{--capa:#5f0321;--ouro:#F2C94C;--bg:#121011;--ink:#f3ece6;--soft:#b9aea8;--line:#2b2426}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding:24px max(5vw,16px) 80px}
+h1{font:600 34px/1.1 Literata,Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--soft);margin:0 0 28px;max-width:640px}
+.cam{border-top:1px solid var(--line);padding:26px 0 30px}
+.cam h2{font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro);margin:0 0 4px}
+.cam h3{font:600 26px/1.2 Literata,Georgia,serif;margin:0 0 6px}
+.cam p{color:var(--soft);margin:0 0 18px;max-width:560px}
+.vitrine{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.icone{aspect-ratio:1;border-radius:22%;background:radial-gradient(circle at 30% 20%,#86123f,#5f0321 55%,#3e0014);display:grid;place-items:center;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.icone svg{width:78%;height:78%}
+.lado{display:grid;gap:14px}
+.selo{aspect-ratio:1;border-radius:50%;background:#0b0a0a;display:grid;place-items:center;max-width:100%}
+.selo svg{width:70%;height:70%}
+.mini{display:flex;align-items:center;gap:14px;background:#f6f1ea;color:#1d1a1c;border-radius:16px;padding:12px 14px}
+.mini .m{width:44px;height:44px;border-radius:22%;background:var(--capa);display:grid;place-items:center;flex:none}
+.mini .m svg{width:80%;height:80%}
+.mini b{font:600 24px Literata,Georgia,serif}
+.mini small{display:block;font:13px Inter,sans-serif;color:#6b6064}
+.ass{margin-top:14px;display:flex;align-items:center;gap:14px;padding:18px;border-radius:18px;background:var(--capa)}
+.ass svg{width:64px;height:64px;flex:none}
+.ass b{font:600 40px/1 Literata,Georgia,serif;color:#fff;letter-spacing:-.01em}
+.av h3{margin-bottom:14px}
+.avs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.avs figure{margin:0;text-align:center}
+.avs .c{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -6px 14px rgba(0,0,0,.18)}
+.avs .c svg{width:70%;height:70%}
+.avs figcaption{font:13px Inter,sans-serif;color:var(--soft);margin-top:6px}
+.nota{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
+@media (min-width:760px){.vitrine{grid-template-columns:260px 200px 1fr}.lado{grid-template-columns:1fr}.avs{grid-template-columns:repeat(8,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<h1>Nova marca da Cepa</h1>
+<p class="lead">Quatro caminhos para o símbolo, no estilo da sua referência: uma forma só, simples, macia e com volume, que reconhece de longe. Cada um aparece como ícone do app, como selo e pequeno. Embaixo, os avatares no mesmo estilo.</p>
+<div id="cams"></div>
+<section class="cam av"><h2>Avatares</h2><h3>Para a pessoa escolher no perfil</h3><div class="avs" id="avs"></div></section>
+<p class="nota">Prévia de estudo: nada mudou no app. Escolha um caminho (A, B, C ou D) e eu refino forma, cor e proporção antes de aplicar.</p>
+<script>
+/* volume "inflado": o desenho chapado ganha relevo pela luz (desfoque do contorno vira altura) */
+let nF = 0;
+function puff(cor, {altura = 7, brilho = 1.1, sombra = true} = {}) {
+  const id = 'p' + (++nF);
+  return {id, defs: `<filter id="${id}" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="${altura}" result="b"/>
+    <feDiffuseLighting in="b" surfaceScale="${altura * 1.1}" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>
+    <feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>
+    <feBlend in="SourceGraphic" in2="d2" mode="multiply" result="base"/>
+    <feSpecularLighting in="b" surfaceScale="${altura * 1.2}" specularConstant="${brilho}" specularExponent="28" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting>
+    <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+    <feComposite in="base" in2="s2" operator="arithmetic" k2="1" k3=".75" result="luz"/>
+    ${sombra ? `<feGaussianBlur in="SourceAlpha" stdDeviation="9" result="sb"/><feOffset in="sb" dy="12" result="so"/><feFlood flood-color="#000" flood-opacity=".38"/><feComposite in2="so" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="luz"/></feMerge>` : ''}
+  </filter>`};
+}
+/* gota: ponta em (x,y), corpo redondo de raio r na direção do ângulo (graus, 0 = para cima) a uma distância L */
+function gota(x, y, ang, L, r, w = .22) {
+  const a = ang * Math.PI / 180, ux = Math.sin(a), uy = -Math.cos(a), px = -uy, py = ux;
+  const cx = x + ux * L, cy = y + uy * L;
+  const p = (s, t) => `${(x + ux * s + px * t).toFixed(1)} ${(y + uy * s + py * t).toFixed(1)}`;
+  return `<path d="M${p(0, -r * w)} C${p(L * .45, -r * .95)} ${p(L - r * .2, -r * 1.02)} ${p(L, -r)} A${r} ${r} 0 1 1 ${p(L, r)} C${p(L - r * .2, r * 1.02)} ${p(L * .45, r * .95)} ${p(0, r * w)} Z"/>`;
+}
+const bola = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}"/>`;
+
+const SIMB = {
+  // A — cacho de uva: seis bagos e uma folha. A "cepa" é a videira; o cacho é o fruto do estudo.
+  A: cor => { const f = puff(cor); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${cor}" filter="url(#${f.id})">
+      ${bola(108, 118, 34)}${bola(178, 118, 34)}${bola(143, 176, 34)}${bola(73, 176, 0)}${bola(213, 176, 0)}${bola(108, 232, 0)}
+      ${bola(143, 112, 0)}${bola(110, 172, 34)}${bola(176, 172, 34)}${bola(143, 226, 34)}${gota(150, 92, 40, 66, 26)}<rect x="138" y="58" width="12" height="44" rx="6"/></g></svg>`; },
+  // B — broto: um caule e duas folhas que se abrem, com um botão no alto. Crescimento, renovação.
+  B: cor => { const f = puff(cor); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${cor}" filter="url(#${f.id})">
+      <rect x="140" y="132" width="20" height="120" rx="10"/>${gota(150, 196, -60, 84, 30)}${gota(150, 196, 60, 84, 30)}${bola(150, 92, 36)}</g></svg>`; },
+  // C — livro e luz: duas páginas abertas e, acima, uma luz redonda. O estudo que ilumina.
+  C: cor => { const f = puff(cor); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${cor}" filter="url(#${f.id})">
+      <path d="M146 236 C120 214 86 208 50 214 Q40 216 40 206 L40 140 Q40 130 50 128 C88 122 122 130 146 152 Z"/>
+      <path d="M154 236 C180 214 214 208 250 214 Q260 216 260 206 L260 140 Q260 130 250 128 C212 122 178 130 154 152 Z"/>${bola(150, 84, 34)}</g></svg>`; },
+  // D — C de Cepa: um anel aberto com um bago na ponta. Monograma simples, lê "C" e "uva".
+  D: cor => { const f = puff(cor); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${cor}" filter="url(#${f.id})">
+      <path d="M214 92 A88 88 0 1 0 214 208" fill="none" stroke="${cor}" stroke-width="44" stroke-linecap="round"/>${bola(222, 150, 30)}</g></svg>`; }
+};
+// A — cacho limpo: três, dois e um bago, com cabo e folha
+SIMB.A = cor => { const f = puff(cor); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${cor}" filter="url(#${f.id})">
+  ${bola(102, 140, 31)}${bola(150, 140, 31)}${bola(198, 140, 31)}${bola(126, 190, 31)}${bola(174, 190, 31)}${bola(150, 240, 31)}
+  <rect x="143" y="62" width="14" height="60" rx="7"/>${gota(150, 86, 58, 74, 27)}</g></svg>`; };
+const CAMINHOS = [
+  ['A', 'Cacho', 'O fruto da videira: bagos redondos e uma folha. Fica simpático e lembra direto a “cepa”.'],
+  ['B', 'Broto', 'Um caule com duas folhas se abrindo e um botão no alto. Fala de crescimento e renovação, bem simples.'],
+  ['C', 'Livro e luz', 'Duas páginas abertas e uma luz redonda acima. Une o livro com a ideia de esclarecimento.'],
+  ['D', 'C de Cepa', 'Um “C” grosso com um bago na ponta. É o mais “marca”: monograma que funciona em qualquer tamanho.']
+];
+document.getElementById('cams').innerHTML = CAMINHOS.map(([k, nome, txt]) => `<section class="cam">
+  <h2>Caminho ${k}</h2><h3>${nome}</h3><p>${txt}</p>
+  <div class="vitrine"><div class="icone">${SIMB[k]('#F2C94C')}</div>
+    <div class="lado"><div class="selo">${SIMB[k]('#F2C94C')}</div></div>
+    <div><div class="mini"><div class="m">${SIMB[k]('#F2C94C')}</div><div><b>Cepa</b><small>ícone pequeno, como na tela do celular</small></div></div>
+      <div class="ass">${SIMB[k]('#F2C94C')}<b>Cepa</b></div></div></div></section>`).join('');
+
+/* avatares no mesmo estilo: símbolo em ouro claro sobre círculos nas cores das obras */
+const AV = [
+  ['Pomba', '#2C4FA6', c => { const f = puff(c, {altura: 6}); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})">${gota(58, 204, 72, 126, 46, .3)}${bola(214, 122, 32)}${gota(150, 166, -22, 92, 34)}<path d="M242 112 l30 10 -30 10z"/></g></svg>`; }],
+  ['Livro', '#1F6F8C', c => SIMB.C(c).replace(/<circle[^>]*\/>/, '')],
+  ['Coração', '#8C1F3F', c => { const f = puff(c); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})"><path d="M150 244 C96 204 58 172 58 128 C58 98 80 76 108 76 C128 76 142 88 150 104 C158 88 172 76 192 76 C220 76 242 98 242 128 C242 172 204 204 150 244 Z"/></g></svg>`; }],
+  ['Estrela', '#3a3f6e', c => { const f = puff(c); const pts = Array.from({length: 10}, (_, i) => { const a = Math.PI / 5 * i - Math.PI / 2, r = i % 2 ? 46 : 104; return `${150 + Math.cos(a) * r} ${158 + Math.sin(a) * r}`; }).join(' L'); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})" stroke="${c}" stroke-width="22" stroke-linejoin="round"><path d="M${pts} Z"/></g></svg>`; }],
+  ['Sol', '#B5782A', c => { const f = puff(c); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})">${bola(150, 150, 50)}${Array.from({length: 8}, (_, i) => gota(150, 150, i * 45 + 22.5, 112, 20, .6)).join('')}</g></svg>`; }],
+  ['Chama', '#7a2a1c', c => { const f = puff(c); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})">${gota(150, 64, 180, 140, 58, .05)}</g></svg>`; }],
+  ['Árvore', '#2F7D48', c => { const f = puff(c); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})"><rect x="138" y="160" width="24" height="92" rx="12"/>${bola(150, 100, 54)}${bola(104, 146, 44)}${bola(196, 146, 44)}</g></svg>`; }],
+  ['Uva', '#5f0321', c => SIMB.A(c)]
+];
+document.getElementById('avs').innerHTML = AV.map(([n, fundo, f]) => `<figure><div class="c" style="background:radial-gradient(circle at 32% 24%,color-mix(in srgb,${fundo} 70%,#fff),${fundo} 60%)">${f('#FFE7A3')}</div><figcaption>${n}</figcaption></figure>`).join('');
+</script>
+</body>
+</html>
