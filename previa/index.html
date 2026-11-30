@@ -2,14 +2,20 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5f0321">
 <!-- avisa ao navegador (Samsung Internet, Chrome) que o app já tem modo escuro próprio: assim ele não escurece as cores por conta própria -->
 <meta name="color-scheme" content="light dark">
-<meta name="robots" content="noindex">
-<title>Cepa · prévia do novo layout</title>
+<title>Cepa · Obras básicas de Allan Kardec</title>
 <script>try { const t = localStorage.getItem('cepa-tema'); if (t === 'escuro' || t === 'claro') document.documentElement.dataset.theme = t === 'escuro' ? 'dark' : 'light'; } catch (_) {}</script>
+<meta name="description" content="Cepa: as cinco obras básicas de Allan Kardec no celular. Pesquisa inteligente, marca-texto com reflexões, marcador em cada livro, favoritas e lembrete diário. Funciona sem internet.">
 <link rel="icon" type="image/png" href="../icones/favicon-48.png">
+<link rel="apple-touch-icon" href="../icones/icone-apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cepa">
+<link rel="preload" href="../fontes/literata.woff" as="font" type="font/woff" crossorigin>
 <style>
 /* VOICE everyday, calmo: estudo espírita, público mais velho
    IDEA o livro que se abre: o vinho da Cepa é a capa, cada tela é uma página que já sabe qual vem depois
@@ -90,7 +96,7 @@ a{color:inherit}
 /* ---------- estante: parede de madeira quente iluminada por uma luminária em cima ---------- */
 .armario{--w:clamp(48px,12.4vw,70px);position:relative;overflow:hidden;color-scheme:dark;
   margin-inline:calc(-1*max(5vw,18px,env(safe-area-inset-left,0px)));padding:30px max(5vw,18px) 34px;
-  background:url(grao.png),radial-gradient(ellipse 70% 62% at 50% 22%,rgba(255,196,120,.42),rgba(255,170,90,.14) 55%,transparent 80%),linear-gradient(180deg,#6A4529,#4B2F1B);
+  background:url(../icones/grao.png),radial-gradient(ellipse 70% 62% at 50% 22%,rgba(255,196,120,.42),rgba(255,170,90,.14) 55%,transparent 80%),linear-gradient(180deg,#6A4529,#4B2F1B);
   background-size:160px,auto,auto}
 .fileira{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:1px;padding:0 6%;margin-bottom:-5px}
 .prateleira{position:relative;z-index:1;height:20px;margin:0 2%}
@@ -108,6 +114,13 @@ a{color:inherit}
 .lombada::after{content:"";position:absolute;left:6%;right:-6%;bottom:-3px;height:6px;border-radius:50%;background:rgba(20,8,2,.5);filter:blur(2.5px);z-index:-1}
 .lombada:active{transform:translateY(-5px) scale(1.02)}
 .lombada.inclinado{transform:rotate(4deg);transform-origin:100% 100%}
+/* organizar a estante: segura um livro e arrasta para o lado */
+.fileira .lombada{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.fileira.organizando .lombada{transition:none}
+.lombada.erguido{z-index:3;transition:none;filter:brightness(1.08) drop-shadow(0 14px 14px rgba(20,8,2,.45))}
+.fileira.organizando .lombada:not(.erguido){filter:saturate(.85)}
+.dica b{font-weight:700;color:#FFE2A6}
+.dica small{display:block;margin-top:4px;font:500 13px Inter,system-ui,sans-serif;opacity:.88}
 .lombada .nv{position:absolute;left:0;right:0;height:6px;border-radius:2px;background:linear-gradient(180deg,rgba(255,243,220,.18),rgba(255,255,255,0) 45%,rgba(0,0,0,.18))}
 .lombada .nv::before,.lombada .nv::after{content:"";position:absolute;left:12%;right:12%;height:1.5px;background:#F2CF7E;box-shadow:0 1px 1px rgba(40,15,0,.55)}
 .lombada .nv::before{top:-4px}.lombada .nv::after{bottom:-4px}
@@ -427,6 +440,14 @@ html.tema-vt::view-transition-group(*){animation-duration:0s}
 .lemb .b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .lb-msg{font:15px/1.45 Inter,system-ui,sans-serif;color:var(--leaf);margin:2px 0 6px;min-height:22px}
 .lb-msg.erro{color:light-dark(#b3261e,#ff8a80)}
+.ob-msg{font:15px/1.45 Inter,system-ui,sans-serif;color:light-dark(#b3261e,#ff8a80);margin:-2px 0 12px;text-align:center}
+.ob-msg.ok{color:var(--leaf)}
+.ob-msg:empty{display:none}
+.perfil-conta .sinc{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.lk.perigo{color:light-dark(#b3261e,#ff8a80)}
+.inst{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:14px 0 0;padding:14px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);cursor:pointer;font:15px/1.4 Inter,system-ui,sans-serif;color:inherit;text-decoration:none}
+.inst img{width:44px;height:44px;border-radius:12px;flex:none}
+.inst b{display:block;font-size:16px}
 .lemb .lk{display:block;margin:0 auto}
 .relogio{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;height:220px;margin:0 0 18px;border-radius:20px;background:var(--panel);border:1px solid var(--line);overflow:hidden;-webkit-user-select:none;user-select:none}
 .relogio .faixa{position:absolute;left:14px;right:14px;top:50%;height:46px;margin-top:-23px;border-radius:12px;background:color-mix(in srgb,var(--capa2) 12%,transparent);border:1px solid color-mix(in srgb,var(--capa2) 22%,transparent);pointer-events:none}
@@ -447,20 +468,13 @@ html.tema-vt::view-transition-group(*){animation-duration:0s}
 html.volta::view-transition-new(root){animation-name:vtEntraV}
 @keyframes vtEntraV{from{opacity:0;transform:translateY(-14px)}}
 
-/* menu da prévia */
-.pv{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40}
-.pv>button{font:600 13px Inter,system-ui,sans-serif;background:rgba(29,26,28,.85);color:#fff;border:0;border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer;backdrop-filter:blur(6px)}
-.pv .m{position:absolute;left:0;bottom:46px;width:250px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 14px 40px rgba(20,0,8,.25)}
-.pv .m button{display:block;width:100%;text-align:left;font:500 15px/1.35 Inter,system-ui,sans-serif;background:none;border:0;border-radius:10px;padding:12px;cursor:pointer}
-.pv .m button:active{background:var(--panel)}
-.pv .m p{font:12.5px/1.4 Inter,system-ui,sans-serif;color:var(--soft);margin:6px 12px 8px}
 @media (prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div id="palco">
   <div class="luz"></div><div class="brilho"></div>
-  <img class="logo" src="marca-simbolo-512.png" alt="">
+  <img class="logo" src="../icones/marca-simbolo-512.png" alt="">
   <p class="nomeapp">Cepa</p>
   <div class="saud"><p class="oi">Olá!</p><p class="sub">Boas-vindas à Cepa.</p></div>
   <button class="pular" type="button">Pular</button>
@@ -472,18 +486,24 @@ html.volta::view-transition-new(root){animation-name:vtEntraV}
   <main id="tela" class="band"></main>
 </div>
 
-<div class="pv"><button type="button" id="pvb">Prévia ▾</button>
-  <div class="m" id="pvm" hidden>
-    <p>Esta é só uma prévia. O login é simulado e nada é salvo de verdade.</p>
-    <p><b>Versão de 29/11, 23h10</b> · sem a aba de Aulas</p>
-    <button data-pv="novo">Ver de novo como quem acabou de instalar</button>
-    <button data-pv="volta">Ver como quem já usa (abertura do dia a dia)</button>
 
-  </div>
-</div>
-
-<script src="avatares.js"></script>
-<script src="busca.js"></script>
+<script>
+/* Contagem de uso anônima (GoatCounter): sem cookies e sem dados pessoais. Deixe vazio para desligar. */
+window.GOATCOUNTER_CODE = 'livrodosespiritos';
+(function () {
+  const fila = [], feito = new Set();
+  const conta = n => { try { window.goatcounter.count({path: 'evento/' + n, title: n, event: true}); } catch (_) {} };
+  window.ev = function (n) { if (feito.has(n)) return; feito.add(n); const g = window.goatcounter; if (g && g.count) conta(n); else fila.push(n); };
+  const c = window.GOATCOUNTER_CODE; if (!c) return;
+  const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = 'https://' + c + '.goatcounter.com/count';
+  s.onload = () => { const g = window.goatcounter; if (g && g.count) fila.splice(0).forEach(conta); };
+  document.head.appendChild(s);
+})();
+</script>
+<script src="../firebase-config.js"></script>
+<script type="module" src="../conta.js"></script>
+<script src="../avatares.js"></script>
+<script src="../busca.js"></script>
 <script>
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -501,17 +521,40 @@ const LIVROS = [
 ];
 const BK = Object.fromEntries(LIVROS.map(b => [b.id, b]));
 const VIVA = {le: '#e0517f', lm: '#2fb0c8', ese: '#e8a92a', ci: '#6b8cf0', gen: '#5cb847'};
+/* ordem dos livros na estante (a pessoa pode mudar arrastando); vai junto com a conta */
+const ordemValida = o => o && Array.isArray(o.ids) && o.ids.length === LIVROS.length && LIVROS.every(b => o.ids.includes(b.id));
+let ordemEstante = (() => { try { const o = JSON.parse(localStorage.getItem('cepa-estante')); if (ordemValida(o)) return o; } catch (_) {} return {ids: LIVROS.map(b => b.id), t: 0}; })();
+const livrosNaEstante = () => ordemEstante.ids.map(id => BK[id]);
+function salvarEstante(ids, sinc = true) {
+  ordemEstante = {ids, t: Date.now()};
+  try { localStorage.setItem('cepa-estante', JSON.stringify(ordemEstante)); } catch (_) {}
+  if (sinc) { sincronizar(); ev('organizou-estante'); }
+}
 const LIB = {};
 const carregar = id => LIB[id] ? Promise.resolve(LIB[id]) : fetch(`../livros/${id}.json`).then(r => r.json()).then(d => (LIB[id] = d));
 
 /* perfil da prévia (só nesta página) */
-let perfil = (() => { try { return JSON.parse(sessionStorage.getItem('pv-perfil')) || null; } catch (_) { return null; } })();
-const salvarPerfil = () => { try { sessionStorage.setItem('pv-perfil', JSON.stringify(perfil)); } catch (_) {} };
+let perfil = (() => { try { return JSON.parse(localStorage.getItem('cepa-perfil')) || null; } catch (_) { return null; } })();
+const salvarPerfil = (sinc = true) => { try { if (perfil) { if (sinc) perfil.t = Date.now(); localStorage.setItem('cepa-perfil', JSON.stringify(perfil)); } else localStorage.removeItem('cepa-perfil'); } catch (_) {} if (sinc) sincronizar(); };
 const fotoHTML = (p, cls = '') => p && p.foto && p.foto.startsWith('data:') ? `<img class="${cls}" src="${p.foto}" alt="">` : avatarSVG(p && p.foto ? p.foto.replace('av:', '') : 'chico', cls);
 /* um marcador por livro: {le: {k, t}, lm: {k, t}, ...} */
-let marcas = (() => { try { return JSON.parse(sessionStorage.getItem('pv-marcas')) || {le: {k: 'le:886', t: 1}}; } catch (_) { return {le: {k: 'le:886', t: 1}}; } })();
-const salvarMarcas = () => { try { sessionStorage.setItem('pv-marcas', JSON.stringify(marcas)); } catch (_) {} };
+let marcas = (() => {
+  try { const m = JSON.parse(localStorage.getItem('cepa-marcas')); if (m) return m; } catch (_) {}
+  // quem usava o app antigo tinha um marcador só: ele vira o marcador daquele livro
+  try { const k = JSON.parse(localStorage.getItem('cepa-marcador')); if (typeof k === 'string' && /^(le|lm|ese|ci|gen):/.test(k)) return {[k.split(':')[0]]: {k, t: +localStorage.getItem('cepa-marcadorT') || Date.now()}}; } catch (_) {}
+  return {};
+})();
+const salvarMarcas = () => { try { localStorage.setItem('cepa-marcas', JSON.stringify(marcas)); } catch (_) {} sincronizar(); };
 const ultimaMarca = () => Object.entries(marcas).filter(([, m]) => m && m.k).sort((a, b) => b[1].t - a[1].t)[0];
+/* uma questão d'O Livro dos Espíritos por dia (a mesma para todo mundo naquele dia) */
+let QDIA = null;
+function questaoDoDia() {
+  if (!LIB.le) return null;
+  if (!QDIA) QDIA = LIB.le.itens.filter(x => x.n && x.b[0] && x.b[0][0] === 'pg' && x.b[0][1].length < 170 && x.b.some(b => b[0] === 'r'));
+  const dia = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  return QDIA[(dia * 37) % QDIA.length];
+}
+const temMarca = bid => !!(marcas[bid] && marcas[bid].k);
 const rotulo = it => { const s = it.ref.replace(/^[^,]+,\s*/, ''); return s[0].toUpperCase() + s.slice(1); };
 const FITA = '<svg viewBox="0 0 12 17" aria-hidden="true"><path d="M1 1h10v15l-5-4-5 4z"/></svg>';
 
@@ -551,14 +594,16 @@ const PASSOS = {
     <p class="t">Com uma conta, seu marcador, suas favoritas e suas marcações ficam guardados, mesmo se você trocar de celular.</p>
     <button class="b g" data-a="google">${G}Continuar com Google</button>
     <button class="b" data-a="email">Entrar com e-mail</button>
+    <p class="ob-msg" role="alert"></p>
     <button class="lk" data-a="semconta">Continuar sem conta</button>`,
   email: () => `<h2>Entrar com e-mail</h2>
     <p class="t">Use o mesmo e-mail e senha em qualquer celular.</p>
     <label class="campo">E-mail<input type="email" inputmode="email" autocomplete="email" id="em"></label>
-    <label class="campo">Senha<input type="password" autocomplete="current-password" id="pw"></label>
+    <label class="campo">Senha<input type="password" autocomplete="current-password" id="pw" minlength="6"></label>
+    <p class="ob-msg" role="alert"></p>
     <button class="b cta" data-a="entrar-email">Entrar</button>
     <button class="b" data-a="criar">Criar conta nova</button>
-    <button class="lk" data-a="voltar">Voltar</button>`,
+    <div class="rf-lk"><button class="lk" data-a="esqueci">Esqueci a senha</button><button class="lk" data-a="voltar">Voltar</button></div>`,
   perfil: semConta => `<div class="perfil-top"><div class="foto" id="fotoP">${fotoHTML(rascunho)}</div><h2>Como posso te chamar?</h2></div>
     <label class="campo" style="margin-bottom:16px">Seu nome ou apelido<input id="nm" autocomplete="given-name" maxlength="24" value="${esc(rascunho.nome || '')}" placeholder="Ex.: Didi"></label>
     <p class="rot">Escolha uma foto</p>
@@ -583,6 +628,16 @@ async function mostrarPainel() {
   for (const el of [$('.oi', palco), $('.sub', palco)]) anim(el, [{transform: getComputedStyle(el).transform, opacity: getComputedStyle(el).opacity}, {transform: `translateY(${yTxt}px) scale(.8)`, opacity: livre < 300 ? 0 : 1}], {duration: 800, easing: 'cubic-bezier(.65,0,.25,1)'});
   anim($('.brilho', palco), [{opacity: .55}, {opacity: .25}], {duration: 800});
   await anim(ob, [{transform: 'translateY(105%)'}, {transform: 'none'}], {duration: 820, delay: 120, easing: 'cubic-bezier(.16,1,.3,1)'});
+  retomarLogin();
+}
+/* o Google às vezes entra recarregando a página (quando o navegador bloqueia a janelinha): aqui o login continua */
+async function retomarLogin() {
+  let v = null; try { v = sessionStorage.getItem('cepa-login'); sessionStorage.removeItem('cepa-login'); } catch (_) {}
+  if (!v || !conta()) return;
+  const b = $('[data-a=google]', palco); if (b) b.innerHTML = '<span class="spin"></span>Entrando…';
+  await conta().pronto;
+  for (let i = 0; i < 80 && !conta().user; i++) await espera(100);
+  if (conta().user && passoAtual === 'entrar') depoisDeEntrar(b); else if (b) b.innerHTML = G + 'Continuar com Google';
 }
 
 function trocarPasso(nome, dir = 1, extra) {
@@ -623,20 +678,62 @@ function ligarPasso(el, nome) {
   };
 }
 
-async function acao(a, b) {
-  if (a === 'google') {
-    b.innerHTML = '<span class="spin"></span>Abrindo o Google…'; await espera(900);
-    rascunho = {nome: 'Didi', foto: 'av:chico', conta: 'google'}; return trocarPasso('perfil', 1);
+/* login de verdade (conta.js). Sem internet, a pessoa segue sem conta e entra depois pelo perfil. */
+const conta = () => window.CONTA || null;
+const msgConta = e => { const c = conta(); return c ? c.mensagem(e) : 'Sem internet agora. Você pode continuar sem conta e entrar depois pelo seu perfil.'; };
+const lerEmail = r => ({email: ($('#em', r) || {}).value?.trim() || '', senha: ($('#pw', r) || {}).value || ''});
+async function entrarComConta(tipo, b, raiz, criar) {
+  const msg = $('.ob-msg', raiz), txt = b.innerHTML; if (msg) { msg.textContent = ''; msg.classList.remove('ok'); }
+  const c = conta();
+  try {
+    if (!c || !(await c.pronto)) throw new Error('sem-firebase');
+    if (tipo === 'google') {
+      b.innerHTML = '<span class="spin"></span>Abrindo o Google…';
+      try { sessionStorage.setItem('cepa-login', '1'); } catch (_) {}
+      await c.google();
+    } else {
+      const {email, senha} = lerEmail(raiz);
+      if (!email) throw {code: 'auth/missing-email'};
+      if (!senha) throw {code: 'auth/missing-password'};
+      b.innerHTML = `<span class="spin"></span>${criar ? 'Criando sua conta…' : 'Entrando…'}`;
+      await c.email(email, senha, criar);
+    }
+    try { sessionStorage.removeItem('cepa-login'); } catch (_) {}
+    return true;
+  } catch (e) {
+    try { sessionStorage.removeItem('cepa-login'); } catch (_) {}
+    b.innerHTML = txt; const m = msgConta(e); if (msg && m) msg.textContent = m; return false;
   }
+}
+async function esqueciSenha(raiz) {
+  const msg = $('.ob-msg', raiz), {email} = lerEmail(raiz), c = conta(); msg.classList.remove('ok');
+  if (!email) { msg.textContent = 'Digite seu e-mail no campo acima e toque de novo em “Esqueci a senha”.'; return; }
+  try { if (!c || !(await c.pronto)) throw new Error('sem-firebase'); await c.reset(email); msg.classList.add('ok'); msg.textContent = `Pronto! Mandei um link para ${email}. Abra o e-mail e crie uma senha nova.`; }
+  catch (e) { msg.textContent = msgConta(e); }
+}
+/* depois de entrar: se a conta já tinha perfil (outro celular), vai direto para a leitura */
+async function depoisDeEntrar(b) {
+  if (b) b.innerHTML = '<span class="spin"></span>Buscando seus estudos…';
+  await conta().primeiraLeitura();
+  if (perfil && perfil.nome) return terminar();
+  rascunho = {nome: (perfil && perfil.nome) || conta().user?.nome || '', foto: (perfil && perfil.foto) || 'av:chico'};
+  trocarPasso('perfil', 1);
+}
+async function acao(a, b) {
+  const raiz = b && b.closest('.passo');
+  if (a === 'google') { if (await entrarComConta('google', b, raiz)) depoisDeEntrar(b); return; }
   if (a === 'email') return trocarPasso('email', 1);
   if (a === 'voltar') return trocarPasso('entrar', -1);
-  if (a === 'entrar-email' || a === 'criar') {
-    b.innerHTML = `<span class="spin"></span>${a === 'criar' ? 'Criando sua conta…' : 'Entrando…'}`; await espera(800);
-    rascunho = {nome: '', foto: 'av:chico', conta: 'email'}; return trocarPasso('perfil', 1);
-  }
-  if (a === 'semconta') { rascunho = {nome: '', foto: 'av:chico', conta: null}; return trocarPasso('perfil', 1, true); }
+  if (a === 'esqueci') return esqueciSenha(raiz);
+  if (a === 'entrar-email' || a === 'criar') { if (await entrarComConta('email', b, raiz, a === 'criar')) depoisDeEntrar(b); return; }
+  if (a === 'semconta') { rascunho = {nome: '', foto: 'av:chico'}; return trocarPasso('perfil', 1, true); }
   if (a === 'pronto') {
-    perfil = {...rascunho, nome: (rascunho.nome || '').split(/\s+/)[0]}; salvarPerfil();
+    perfil = {nome: (rascunho.nome || '').split(/\s+/)[0], foto: rascunho.foto}; salvarPerfil();
+    return terminar();
+  }
+}
+async function terminar() {
+  {
     document.activeElement && document.activeElement.blur();
     const ob = $('.ob', palco);
     $('.oi', palco).textContent = perfil.nome ? `Tudo pronto, ${perfil.nome}!` : 'Tudo pronto!';
@@ -685,40 +782,104 @@ function trocar(fn, volta) {
 }
 
 function mostrarInicio(semAnimar) {
-  estado = {tela: 'inicio'}; voltaBusca = null; voltaMarcacoes = false; esconderMenu();
+  estado = {tela: 'inicio'}; agendarGuarda(); voltaBusca = null; voltaMarcacoes = false; esconderMenu();
   topo.className = 'band'; topo.style.viewTransitionName = 'topo'; topo.style.removeProperty('--cor');
   document.querySelector('meta[name=theme-color]').content = '#5f0321';
   const nome = perfil && perfil.nome;
-  topo.innerHTML = `<div class="linha"><a class="marca"><img src="marca-simbolo-192.png" alt="">Cepa</a>
+  topo.innerHTML = `<div class="linha"><a class="marca"><img src="../icones/marca-simbolo-192.png" alt="">Cepa</a>
       <button class="circ" title="Tamanho da letra">Aa</button><button class="circ sino${lembrete ? ' ativo' : ''}" id="sino" title="Lembrete diário" aria-label="${lembrete ? 'Lembrete diário ativo' : 'Ativar lembrete diário'}">${SVGSINO}</button><button class="circ eu" title="Meu perfil">${fotoHTML(perfil)}</button></div>
     <p class="ola">${nome ? `Olá, ${esc(nome)}` : 'Olá!'}</p><p class="ola-sub">O que vamos estudar hoje?</p>
     <div class="busca-l"><div class="busca">${SVGBUSCA}<input type="search" placeholder="Pergunte ou digite um número" enterkeyhint="search" aria-label="Pesquisar nas obras de Kardec" autocomplete="off" spellcheck="false"><button class="limpa" type="button" aria-label="Limpar pesquisa" hidden>${SVGX}</button></div><button class="cancelar" type="button">Cancelar</button></div>`;
   tela.className = 'band' + (semAnimar ? '' : ' entra');
   const um = ultimaMarca(), ub = um && BK[um[0]], ui = um && LIB[um[0]] && LIB[um[0]].itens.find(x => x.k === um[1].k);
-  const marcaDe = id => { const m = marcas[id], it = m && LIB[id] && LIB[id].itens.find(x => x.k === m.k); return it ? rotulo(it) : m ? '…' : ''; };
+  const marcaDe = id => { const m = marcas[id], it = m && LIB[id] && LIB[id].itens.find(x => x.k === m.k); return it ? rotulo(it) : m && m.k ? '…' : ''; };
   tela.innerHTML = `
     <div style="--i:0">${um ? `<a class="continuar" id="cont" style="--cor:${ub.cor}"><span class="lomb">${ub.sig}</span>
       <div><small>Continuar de onde parou · ${esc(ub.titulo)}</small><b>${ui ? esc(rotulo(ui)) : '…'}</b><span class="ct">${ui ? esc(ui.b[0][1]) : ''}</span></div></a>` : ''}
-    <a class="dia" id="dia"><small>Questão do dia · LE 908</small><p>Como se poderá determinar o limite onde as paixões deixam de ser boas para se tornarem más?</p><em>Ler a resposta →</em></a></div>
+    <a class="dia" id="dia">${(() => { const q = questaoDoDia(); return q ? `<small>Questão do dia · LE ${q.n}</small><p>${esc(q.b[0][1])}</p><em>Ler a resposta →</em>` : '<small>Questão do dia</small><p>…</p>'; })()}</a></div>
     <h2 class="sec" style="--i:1">Estante</h2>
-    <div class="armario v-${VARIANTE}" id="armario" style="--i:2"><div class="fileira">${LIVROS.map(lombadaHTML).join('')}<span class="apoio"></span></div><div class="prateleira"></div><p class="dica">Toque num livro para abrir</p></div>
+    <div class="armario v-${VARIANTE}" id="armario" style="--i:2"><div class="fileira">${livrosNaEstante().map((b, i, a) => lombadaHTML(b, i === a.length - 1)).join('')}<span class="apoio"></span></div><div class="prateleira"></div><p class="dica">Toque num livro para abrir<br><small>Para mudar a ordem, <b>segure e arraste</b></small></p></div>
     <h2 class="sec" style="--i:3">Meus estudos</h2>
-    <div class="estudos" style="--i:4"><a class="est" id="mts"><svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-8.5 8.5H6v-5z"/><path d="M4 21h16"/></svg><span>Marcações</span><small>${destaques.length || ''}</small></a><a class="est" id="favs"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a></div>`;
+    <div class="estudos" style="--i:4"><a class="est" id="mts"><svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-8.5 8.5H6v-5z"/><path d="M4 21h16"/></svg><span>Marcações</span><small>${destaques.length || ''}</small></a><a class="est" id="favs"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a></div>
+    ${pedidoInstalar ? `<div style="--i:5">${instalarHTML('inst-ini')}</div>` : ''}`;
+  ligarInstalar(tela);
   ligarTopoInicio();
-  tela.querySelectorAll('.lombada').forEach(a => a.onclick = () => puxarLivro(a));
+  tela.querySelectorAll('.lombada').forEach(a => a.onclick = () => { if (!arrastou) puxarLivro(a); });
+  ligarOrganizar($('.fileira', tela));
   if (um) $('#cont').onclick = e => abrirLivro(um[0], null, um[1].k, e.currentTarget);
   // os rótulos dos marcadores dos outros livros aparecem assim que os livros carregam
-  Object.keys(marcas).filter(id => !LIB[id]).forEach(id => carregar(id).then(() => {
+  Object.keys(marcas).filter(id => temMarca(id) && !LIB[id]).forEach(id => carregar(id).then(() => {
     const it = LIB[id].itens.find(x => x.k === marcas[id].k);
     if (um && um[0] === id && it) { const c = $('#cont'); if (c) { $('b', c).textContent = rotulo(it); $('.ct', c).textContent = it.b[0][1]; } }
   }));
-  $('#dia').onclick = e => abrirLivro('le', null, 'le:908', e.currentTarget);
+  $('#dia').onclick = e => { const q = questaoDoDia(); if (q) { ev('questao-do-dia'); abrirLivro('le', null, q.k, e.currentTarget); } };
+  if (!LIB.le) carregar('le').then(() => { const q = questaoDoDia(), d = $('#dia'); if (q && d) d.innerHTML = `<small>Questão do dia · LE ${q.n}</small><p>${esc(q.b[0][1])}</p><em>Ler a resposta →</em>`; }).catch(() => {});
   $('#favs').onclick = () => mostrarFavoritas();
   $('#mts').onclick = () => mostrarMarcacoes();
   // o índice da pesquisa é montado em segundo plano, sem atrasar nada na tela
   setTimeout(() => (window.requestIdleCallback || (f => f()))(() => Motor.preparar()), 1500);
   cordaNova = null;
   if (!semAnimar) scrollTo(0, 0);
+}
+
+/* segurar um livro (meio segundo) e arrastar para o lado muda a ordem da estante */
+let arrastou = false;
+function ligarOrganizar(fil) {
+  if (!fil) return;
+  let alvo = null, x0 = 0, y0 = 0, timer = 0, ativo = false, base = 0, pid = null;
+  const livros = () => [...fil.querySelectorAll('.lombada')];
+  const cancelaEspera = () => { clearTimeout(timer); timer = 0; };
+  const centro = el => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
+  fil.addEventListener('contextmenu', e => { if (alvo) e.preventDefault(); });
+  // enquanto arrasta, a tela não rola
+  fil.addEventListener('touchmove', e => { if (ativo) e.preventDefault(); }, {passive: false});
+  fil.addEventListener('pointerdown', e => {
+    const l = e.target.closest('.lombada'); if (!l || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    alvo = l; x0 = e.clientX; y0 = e.clientY; pid = e.pointerId; arrastou = false;
+    cancelaEspera();
+    timer = setTimeout(() => {
+      timer = 0; ativo = true; arrastou = true;
+      try { fil.setPointerCapture(pid); } catch (_) {}
+      livros().forEach(x => x.classList.remove('inclinado'));
+      fil.classList.add('organizando'); alvo.classList.add('erguido');
+      alvo.style.transform = 'translateY(-16px) scale(1.06)';
+      if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
+      base = x0;
+    }, 450);
+  });
+  fil.addEventListener('pointermove', e => {
+    if (!alvo || e.pointerId !== pid) return;
+    if (!ativo) { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 9) { cancelaEspera(); alvo = null; } return; }
+    const dx = e.clientX - base;
+    alvo.style.transform = `translate(${dx}px,-16px) scale(1.06)`;
+    // passou do meio do vizinho? troca de lugar com ele (os outros deslizam)
+    const ls = livros(), i = ls.indexOf(alvo), cx = centro(alvo);
+    const viz = dx > 0 ? ls[i + 1] : ls[i - 1];
+    if (!viz || (dx > 0 ? cx < centro(viz) : cx > centro(viz))) return;
+    const antes = new Map(ls.map(x => [x, x.getBoundingClientRect().left]));
+    if (dx > 0) viz.after(alvo); else viz.before(alvo);
+    const novo = alvo.getBoundingClientRect().left - antes.get(alvo);   // o livro mudou de lugar no DOM: compensa para continuar sob o dedo
+    base += novo;
+    alvo.style.transform = `translate(${e.clientX - base}px,-16px) scale(1.06)`;
+    const dv = antes.get(viz) - viz.getBoundingClientRect().left;
+    viz.animate([{transform: `translateX(${dv}px)`}, {transform: 'none'}], {duration: RM ? 1 : 220, easing: 'cubic-bezier(.2,.8,.2,1)'});
+  });
+  const solta = e => {
+    cancelaEspera();
+    if (!alvo || (e && e.pointerId !== pid)) return;
+    const l = alvo; alvo = null;
+    if (!ativo) return;
+    ativo = false;
+    const t = l.style.transform; l.style.transform = '';
+    l.classList.remove('erguido'); fil.classList.remove('organizando');
+    l.animate([{transform: t}, {transform: 'none'}], {duration: RM ? 1 : 260, easing: 'cubic-bezier(.2,.8,.2,1)'});
+    const ls = livros(); ls.forEach((x, i) => x.classList.toggle('inclinado', i === ls.length - 1));
+    const ids = ls.map(x => x.dataset.b);
+    if (ids.join() !== ordemEstante.ids.join()) salvarEstante(ids);
+    setTimeout(() => { arrastou = false; }, 60);
+  };
+  fil.addEventListener('pointerup', solta);
+  fil.addEventListener('pointercancel', solta);
 }
 
 async function abrirLivro(bid, cartao, chave, origem) {
@@ -745,7 +906,7 @@ let VARIANTE = 'rotulo';   // versão B escolhida: rótulo de couro atrás do t�
 const corEstante = id => (VARIANTE === 'escuro' ? CORES_ESCURAS : CORES_ESTANTE)[id];
 const ALT = {le: 4.1, lm: 3.85, ese: 4.25, ci: 3.7, gen: 3.95}, LARG = {le: 1, lm: .9, ese: 1.1, ci: .92, gen: .96};
 let cordaNova = null;   // livro cujo marcador acabou de mudar: o cordão sobe na próxima vez que a estante aparecer
-const lombadaHTML = b => `<button class="lombada${b.id === 'gen' ? ' inclinado' : ''}${b.id === 'ese' ? ' escura' : ''}" data-b="${b.id}" style="--cor:${corEstante(b.id)};--rot:${ROTULO[b.id]};--a:${ALT[b.id]};--l:${LARG[b.id]}" aria-label="${esc(b.titulo)}${marcas[b.id] ? ', com marcador' : ''}">${marcas[b.id] ? `<span class="cordw"><span class="cord${cordaNova === b.id ? ' sobe' : ''}"></span></span>` : ''}<span class="nv n1"></span><span class="nv n2"></span><span class="rot"></span><span class="tt">${esc(b.titulo)}</span><span class="nv n3"></span><span class="nv n4"></span><span class="au">KARDEC</span></button>`;
+const lombadaHTML = (b, ultimo) => `<button class="lombada${ultimo ? ' inclinado' : ''}${b.id === 'ese' ? ' escura' : ''}" data-b="${b.id}" style="--cor:${corEstante(b.id)};--rot:${ROTULO[b.id]};--a:${ALT[b.id]};--l:${LARG[b.id]}" aria-label="${esc(b.titulo)}${temMarca(b.id) ? ', com marcador' : ''}">${temMarca(b.id) ? `<span class="cordw"><span class="cord${cordaNova === b.id ? ' sobe' : ''}"></span></span>` : ''}<span class="nv n1"></span><span class="nv n2"></span><span class="rot"></span><span class="tt">${esc(b.titulo)}</span><span class="nv n3"></span><span class="nv n4"></span><span class="au">KARDEC</span></button>`;
 const T3 = (x, y, z, s, a) => `translate3d(${x}px,${y}px,${z}px) scale(${s}) rotateY(${a}deg)`;
 const fase = (el, kf, dur, easing) => el.animate(kf, {duration: RM ? 1 : dur, easing, fill: 'forwards'}).finished.catch(() => {});
 const E_MOVE = 'cubic-bezier(.65,0,.35,1)', E_SAI = 'cubic-bezier(.16,1,.3,1)', E_ENTRA = 'cubic-bezier(.55,0,.25,1)';
@@ -874,15 +1035,15 @@ async function guardarLivro(bid) {
 }
 
 function desenharLivro(bid, aba, k) {
-  const B = BK[bid]; estado = {tela: 'livro', bid, aba, k};
+  const B = BK[bid]; estado = {tela: 'livro', bid, aba, k}; agendarGuarda();
   topo.className = 'band livro'; topo.style.setProperty('--cor', B.cor);
   document.querySelector('meta[name=theme-color]').content = B.cor;
   topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button><span style="margin-left:auto"></span><button class="circ" title="Tamanho da letra">Aa</button></div>
     <p class="ltit">${esc(B.titulo)}</p><p class="lsub">Allan Kardec · ${B.ano}</p>
     <div class="abas" id="abas"><span class="pilula"></span>${['ler', 'sumario'].map(t => `<button data-t="${t}" aria-pressed="${t === aba}">${t === 'ler' ? 'Ler' : 'Sumário'}</button>`).join('')}<button data-t="busca" aria-pressed="false">Buscar</button></div>`;
-  if (voltaBusca) { $('#vt').lastChild.textContent = 'Pesquisa'; } else if (voltaMarcacoes) { $('#vt').lastChild.textContent = ({favoritas: 'Favoritas', aulas: 'Aulas'})[voltaMarcacoes] || 'Marcações'; }
+  if (voltaBusca) { $('#vt').lastChild.textContent = 'Pesquisa'; } else if (voltaMarcacoes) { $('#vt').lastChild.textContent = ({favoritas: 'Favoritas'})[voltaMarcacoes] || 'Marcações'; }
   ligarAa(); esconderMenu();
-  $('#vt').onclick = () => { if (voltaBusca) voltarParaBusca(); else if (voltaMarcacoes) { const v = voltaMarcacoes; voltaMarcacoes = false; if (v === 'favoritas') mostrarFavoritas(); else if (v === 'aulas') mostrarAulas(); else mostrarMarcacoes(); } else if (viaEstante === bid && !RM) { viaEstante = null; guardarLivro(bid); } else voltarInicio(bid); };
+  $('#vt').onclick = () => { if (voltaBusca) voltarParaBusca(); else if (voltaMarcacoes) { const v = voltaMarcacoes; voltaMarcacoes = false; if (v === 'favoritas') mostrarFavoritas(); else mostrarMarcacoes(); } else if (viaEstante === bid && !RM) { viaEstante = null; guardarLivro(bid); } else voltarInicio(bid); };
   posPilula(false);
   topo.querySelectorAll('[data-t]').forEach(b => b.onclick = () => trocarAba(b.dataset.t));
   tela.className = 'band'; tela.style.setProperty('--cor', B.cor);
@@ -976,7 +1137,7 @@ function leitura(k) {
   };
   $('#mk').onclick = () => {
     const B = BK[estado.bid], antes = marcas[estado.bid];
-    if (marcada()) delete marcas[estado.bid]; else marcas[estado.bid] = {k: it.k, t: Date.now()};
+    if (marcada()) marcas[estado.bid] = {k: null, t: Date.now()}; else { marcas[estado.bid] = {k: it.k, t: Date.now()}; ev('marcou-pagina'); }
     salvarMarcas();
     const on = marcada(), b = $('#mk');
     b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Página marcada' : 'Marcar página';
@@ -990,7 +1151,7 @@ function leitura(k) {
         {transform: 'none'}], {duration: 1000, easing: 'cubic-bezier(.3,0,.2,1)'}); }
     else { pager.classList.add('marcado'); cd.animate([{transform: 'none'}, {transform: 'translateY(-100%)'}], {duration: 520, easing: 'cubic-bezier(.55,0,.6,.2)', fill: 'forwards'}).finished.then(() => { pager.classList.remove('marcado'); cd.getAnimations().forEach(a => a.cancel()); }).catch(() => {}); }
     anim(b, [{transform: 'scale(.94)'}, {transform: 'scale(1.04)', offset: .6}, {transform: 'none'}], {duration: 360, fill: 'none'});
-    const it0 = antes && LIB[estado.bid].itens.find(x => x.k === antes.k);
+    const it0 = antes && antes.k && LIB[estado.bid].itens.find(x => x.k === antes.k);
     avisar(on ? (it0 && it0.k !== it.k ? `Marcador de ${B.titulo} movido: ${rotulo(it0).toLowerCase()} → ${rotulo(it).toLowerCase()}.` : `Marcador de ${B.titulo} nesta página.`) : 'Marcador tirado.');
   };
   let vem = null, luz = null, dirVem = 0;
@@ -1068,22 +1229,67 @@ function ligarTopoInicio() {
     $('.busca', topo).onclick = e => { if (!e.target.closest('.limpa')) inp.focus(); };
   }
 }
+const STATUS = {ok: 'Tudo guardado na nuvem.', sincronizando: 'Guardando na nuvem…', offline: 'Sem internet: guardo assim que conectar.', erro: 'Não consegui guardar agora. Tento de novo sozinho.'};
+function contaHTML() {
+  const u = conta() && conta().user;
+  if (u) return `<div class="perfil-conta"><span class="ok"></span><span><b>Conta conectada</b>${u.provedor === 'google' ? 'Google' : 'E-mail'} · ${esc(u.email)}<span class="sinc">${STATUS[conta().status] || STATUS.ok}</span></span></div>
+      <button class="b" data-a="sair">Sair da conta</button>`;
+  return `<div class="perfil-conta"><span><b>Sem conta</b>Seus estudos ficam só neste celular. Entre para não perder nada se trocar de aparelho.</span></div>
+      <div class="ent-pf"><button class="b g" data-a="google">${G}Entrar com Google</button><button class="b" data-a="mostrar-email">Entrar com e-mail</button></div>
+      <div class="ent-em" hidden><label class="campo">E-mail<input type="email" inputmode="email" autocomplete="email" id="em"></label>
+        <label class="campo">Senha<input type="password" autocomplete="current-password" id="pw" minlength="6"></label>
+        <button class="b cta" data-a="entrar-email">Entrar</button><button class="b" data-a="criar">Criar conta nova</button>
+        <div class="rf-lk"><button class="lk" data-a="esqueci">Esqueci a senha</button></div></div>
+      <p class="ob-msg" role="alert"></p>`;
+}
 function abrirPerfil() {
   rascunho = {...(perfil || {nome: '', foto: 'av:chico'})};
   const monta = () => {
     const v = document.createElement('div'); v.id = 'veu';
     v.innerHTML = `<section class="ob"><div class="alca"></div><div class="passo">${PASSOS.perfil(false).replace('<h2>Como posso te chamar?</h2>', '<h2>Meu perfil</h2>').replace('Começar a ler', 'Salvar')}
-      <div class="perfil-conta">${perfil && perfil.conta ? `<span class="ok"></span><span><b>Conta conectada</b>${perfil.conta === 'google' ? 'Entrou com o Google' : 'Entrou com e-mail'}. Tudo fica guardado na nuvem.</span>` : `<span><b>Sem conta</b>Seus dados ficam só neste celular.</span>`}</div>
-      ${perfil && perfil.conta ? '<button class="b" data-a="sair">Sair da conta</button>' : '<button class="b g" data-a="entrar-agora">' + G + 'Entrar para guardar na nuvem</button>'}
+      <div id="pf-conta">${contaHTML()}</div>
+      ${instalarHTML()}
+      <div class="rf-lk"><a class="lk" href="../privacidade.html">Privacidade</a><button class="lk perigo" data-a="apagar"${conta() && conta().user ? '' : ' hidden'}>Apagar minha conta</button></div>
       <button class="lk" data-a="fechar">Fechar</button></div></section>`;
     document.body.append(v);
     $('.foto', v).style.viewTransitionName = 'eu'; const eu = $('.circ.eu', topo); if (eu) eu.style.viewTransitionName = 'none';
     ligarPasso($('.passo', v), 'perfil');
     v.onclick = e => { if (e.target === v) fecharPerfil(); };
-    $('[data-a=pronto]', v).onclick = () => { perfil = {...perfil, ...rascunho, nome: (rascunho.nome || '').split(/\s+/)[0]}; salvarPerfil(); fecharPerfil(true); };
+    $('[data-a=pronto]', v).onclick = () => { perfil = {...perfil, ...rascunho, nome: (rascunho.nome || '').split(/\s+/)[0]}; delete perfil.conta; salvarPerfil(); fecharPerfil(true); };
     $('[data-a=fechar]', v).onclick = () => fecharPerfil();
-    const s = $('[data-a=sair]', v); if (s) s.onclick = () => { perfil = {...perfil, conta: null}; salvarPerfil(); fecharPerfil(true); };
-    const g = $('[data-a=entrar-agora]', v); if (g) g.onclick = async () => { g.innerHTML = '<span class="spin"></span>Abrindo o Google…'; await espera(800); perfil = {...perfil, conta: 'google'}; salvarPerfil(); fecharPerfil(true); };
+    ligarInstalar(v);
+    const caixa = $('#pf-conta', v), ap = $('[data-a=apagar]', v);
+    const liga = () => {
+      const raiz = caixa;
+      caixa.querySelectorAll('[data-a]').forEach(bt => bt.onclick = async () => {
+        const a = bt.dataset.a;
+        if (a === 'mostrar-email') { $('.ent-pf', raiz).hidden = true; $('.ent-em', raiz).hidden = false; $('#em', raiz).focus(); return; }
+        if (a === 'esqueci') return esqueciSenha(raiz);
+        if (a === 'sair') { bt.innerHTML = '<span class="spin"></span>Saindo…'; await conta().sair(); return; }
+        const ok = await entrarComConta(a === 'google' ? 'google' : 'email', bt, raiz, a === 'criar');
+        if (ok) bt.innerHTML = '<span class="spin"></span>Buscando seus estudos…';
+      });
+    };
+    liga();
+    // a conta muda (entrou, saiu, sincronizou): o quadro da conta se atualiza sozinho
+    let antes = JSON.stringify([conta() && conta().user && conta().user.uid, conta() && conta().status]);
+    const tira = conta() ? conta().ouvir(c => {
+      if (!document.body.contains(v)) return tira();
+      const agora = JSON.stringify([c.user && c.user.uid, c.status]); if (agora === antes) return;
+      const mudouConta = JSON.parse(antes)[0] !== (c.user && c.user.uid); antes = agora;
+      if (!mudouConta) { const sc = $('.sinc', caixa); if (sc) sc.textContent = STATUS[c.status] || STATUS.ok; return; }
+      caixa.innerHTML = contaHTML(); liga(); ap.hidden = !c.user;
+      if (c.user) { $('.foto', v).innerHTML = fotoHTML(perfil); rascunho = {...rascunho, ...(perfil || {})}; const nm = $('#nm', v); if (nm && perfil && perfil.nome) nm.value = perfil.nome; }
+    }) : () => {};
+    let confirma = false;
+    ap.onclick = async () => {
+      const msg = $('.ob-msg', caixa) || (() => { const p = document.createElement('p'); p.className = 'ob-msg'; p.setAttribute('role', 'alert'); caixa.append(p); return p; })();
+      if (!confirma) { confirma = true; ap.textContent = 'Toque de novo para apagar'; msg.classList.remove('ok'); msg.textContent = 'Isso apaga sua conta e o que está guardado na nuvem. O que está neste celular continua aqui.'; setTimeout(() => { confirma = false; if (document.body.contains(ap)) ap.textContent = 'Apagar minha conta'; }, 6000); return; }
+      ap.innerHTML = '<span class="spin"></span>Apagando…';
+      try { await conta().apagar(); msg.classList.add('ok'); msg.textContent = 'Conta apagada. Seus estudos continuam neste celular.'; ev('apagou-conta'); }
+      catch (e) { msg.classList.remove('ok'); msg.textContent = msgConta(e); }
+      ap.textContent = 'Apagar minha conta'; confirma = false;
+    };
   };
   vt(monta);
 }
@@ -1129,7 +1335,7 @@ const Motor = (() => {
   function preparar() {
     if (pronto) return pronto;
     try {
-      w = new Worker('busca.js');
+      w = new Worker('../busca.js');
       pronto = new Promise((sim, nao) => {
         w.onmessage = e => {
           const m = e.data;
@@ -1138,7 +1344,7 @@ const Motor = (() => {
           else if (m.tipo === 'resultado') { const f = fila.get(m.id); if (f) { fila.delete(m.id); f(m.r); } }
         };
         w.onerror = ev => { ev.preventDefault(); nao(ev.message); };
-        w.postMessage({tipo: 'preparar', livros: LIVROS.map(b => b.id), base: '../livros/'});
+        w.postMessage({tipo: 'preparar', livros: LIVROS.map(b => b.id), base: 'livros/'});
       }).catch(() => { if (w) w.terminate(); w = null; return local(); });
     } catch (_) { w = null; pronto = local(); }
     pronto.then(() => { ok = true; });
@@ -1153,15 +1359,22 @@ const Motor = (() => {
 })();
 
 /* recentes e favoritas (na prévia, só nesta aba; no app de verdade, no aparelho e na conta) */
-const guarda = (ch, pad) => { try { return JSON.parse(sessionStorage.getItem(ch)) || pad; } catch (_) { return pad; } };
-const grava = (ch, v) => { try { sessionStorage.setItem(ch, JSON.stringify(v)); } catch (_) {} };
-let recentes = guarda('pv-recentes', []);
+const guarda = (ch, pad) => { try { return JSON.parse(localStorage.getItem(ch)) || pad; } catch (_) { return pad; } };
+const grava = (ch, v) => { try { localStorage.setItem(ch, JSON.stringify(v)); } catch (_) {} };
+let recentes = guarda('cepa-recentes', []);
 // favoritas = a questão ou o item inteiro; o marca-texto é para trechos. Ficam guardadas no aparelho.
-let favoritas = (() => { try { return JSON.parse(localStorage.getItem('pv-favoritas')) || []; } catch (_) { return []; } })();
-const gravaFavs = () => { try { localStorage.setItem('pv-favoritas', JSON.stringify(favoritas)); } catch (_) {} };
+let favoritas = (() => {
+  try { const f = JSON.parse(localStorage.getItem('cepa-favoritas2')); if (f) return f; } catch (_) {}
+  // favoritas do app antigo ({k, t}) ganham o livro
+  try { return (JSON.parse(localStorage.getItem('cepa-favoritas')) || []).filter(x => x && /^(le|lm|ese|ci|gen):/.test(x.k)).map(x => ({k: x.k, bid: x.k.split(':')[0], t: +x.t || 0})); } catch (_) { return []; }
+})();
+let favRem = (() => { try { return JSON.parse(localStorage.getItem('cepa-favrem2')) || {}; } catch (_) { return {}; } })();
+const gravaFavs = () => { try { localStorage.setItem('cepa-favoritas2', JSON.stringify(favoritas)); localStorage.setItem('cepa-favrem2', JSON.stringify(favRem)); } catch (_) {} sincronizar(); };
 function alternarFav(k, bid) {
   const on = !ehFav(k);
-  favoritas = on ? [{k, bid, t: Date.now()}, ...favoritas] : favoritas.filter(f => f.k !== k); gravaFavs();
+  if (on) { favoritas = [{k, bid, t: Date.now()}, ...favoritas]; delete favRem[k]; ev('favoritou'); }
+  else { favoritas = favoritas.filter(f => f.k !== k); favRem[k] = Date.now(); }
+  gravaFavs();
   return on;
 }
 /* divisões por obra: Todas + cada livro, com a contagem; em "Todas", a lista vem separada por livro */
@@ -1175,7 +1388,7 @@ function agrupadoHTML(lista, filtro, cartao) {
   return LIVROS.filter(b => lista.some(x => x.bid === b.id)).map(B => { const v = lista.filter(x => x.bid === B.id);
     return `<h2 class="grupo" style="--cor:${B.cor}"><span class="tg">${B.sig}</span>${esc(B.titulo)}<small>${v.length}</small></h2>` + v.map(x => cartao(x, n++)).join(''); }).join('');
 }
-const lembrar = q => { q = q.trim(); if (q.length < 3) return; recentes = [q, ...recentes.filter(x => semAcento(x) !== semAcento(q))].slice(0, 6); grava('pv-recentes', recentes); };
+const lembrar = q => { q = q.trim(); if (q.length < 3) return; recentes = [q, ...recentes.filter(x => semAcento(x) !== semAcento(q))].slice(0, 6); grava('cepa-recentes', recentes); };
 const ehFav = k => favoritas.some(f => f.k === k);
 
 const EXEMPLOS = ['O que acontece depois da morte?', 'A gente encontra nossos familiares depois que morre?', 'Por que existem pessoas que sofrem tanto?',
@@ -1238,7 +1451,7 @@ function ligarCartoes(alvo, deOnde) {
       const a = b.dataset.a, it = LIB[bid].itens.find(i => i.k === k);
       if (a === 'tudo') { $('.txt', c).classList.remove('corta'); b.remove(); }
       else if (a === 'abrir') {
-        if (deOnde) voltaBusca = deOnde(); else if (estado.tela === 'favoritas' || estado.tela === 'aulas') voltaMarcacoes = estado.tela;
+        if (deOnde) voltaBusca = deOnde(); else if (estado.tela === 'favoritas') voltaMarcacoes = estado.tela;
         if (estado.tela === 'livro' && estado.bid === bid) { estado.k = k; trocarAba('ler'); }
         else abrirLivro(bid, null, k, c);
       }
@@ -1267,7 +1480,7 @@ async function compartilhar(it, bid) {
 function abrirBusca() {
   Motor.preparar();
   if (estado.tela === 'busca') return;
-  estado = {tela: 'busca'};
+  estado = {tela: 'busca'}; agendarGuarda();
   voltaBusca = null;
   // a saudação recolhe e o campo sobe: a pesquisa ganha a tela
   const sai = [...topo.querySelectorAll('.ola,.ola-sub')];
@@ -1321,7 +1534,7 @@ function painelSugestoes(curto) {
     <p class="dica-b" style="--i:6">Também dá para ir direto a um número: <b>886</b>, <b>lm 52</b>, <b>ese 10 4</b>.</p>
     <p class="dica-b fonte" style="--i:7">A pesquisa procura nas 5 obras de Allan Kardec e mostra sempre o texto original, com a referência.</p></div>`;
   tela.querySelectorAll('[data-q]').forEach(b => b.onclick = () => usarSugestao(b.dataset.q));
-  const l = $('[data-a=limpar]', tela); if (l) l.onclick = () => { recentes = []; grava('pv-recentes', recentes); painelSugestoes(); };
+  const l = $('[data-a=limpar]', tela); if (l) l.onclick = () => { recentes = []; grava('cepa-recentes', recentes); painelSugestoes(); };
 }
 function usarSugestao(q) {
   const inp = $('.busca input', topo); if (inp) { inp.value = q; inp.blur(); }
@@ -1385,7 +1598,7 @@ function voltarParaBusca() {
   limpaNomes();
   trocar(() => {
     mostrarInicio(true);
-    estado = {tela: 'busca'}; topo.classList.add('buscando');
+    estado = {tela: 'busca'}; agendarGuarda(); topo.classList.add('buscando');
     const inp = $('.busca input', topo); inp.value = v.q; inp.placeholder = 'Escreva sua pergunta'; $('.busca .limpa', topo).hidden = false;
     if (B$.q === v.q && (B$.r || B$.numero)) { B$.filtro = v.filtro || ''; B$.mostrar = v.mostrar || 8; if (B$.numero) painelNumero(); else painelResultados(false); }
     else pintarBusca(v.q, !numeroNaBusca(v.q));
@@ -1432,7 +1645,7 @@ let filtroFav = '';
 async function mostrarFavoritas(semAnimar) {
   await Promise.all([...new Set(favoritas.map(f => f.bid))].map(carregar));
   const desenha = () => {
-    estado = {tela: 'favoritas'};
+    estado = {tela: 'favoritas'}; agendarGuarda();
     topo.className = 'band'; topo.style.removeProperty('--cor');
     topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button></div><p class="ltit">Favoritas</p><p class="lsub">${favoritas.length ? `${favoritas.length} ${favoritas.length === 1 ? 'trecho guardado' : 'trechos guardados'}` : 'Nenhum trecho guardado ainda'}</p>`;
     $('#vt').onclick = () => trocar(() => { mostrarInicio(true); scrollTo(0, 0); }, true);
@@ -1456,7 +1669,17 @@ async function mostrarFavoritas(semAnimar) {
    obra revisado), o trecho é reencontrado pelo próprio texto e pelo contexto. */
 const CH_MT = 'cepa-marcacoes';   // no app: fica no aparelho e, com conta, sincroniza em usuarios/{uid}
 let destaques = (() => { try { return JSON.parse(localStorage.getItem(CH_MT)) || []; } catch (_) { return []; } })();
-const salvarDestaques = () => { try { localStorage.setItem(CH_MT, JSON.stringify(destaques)); } catch (_) { avisar('Não consegui salvar neste aparelho.'); } };
+let destRem = (() => { try { return JSON.parse(localStorage.getItem('cepa-marcacoes-rem')) || {}; } catch (_) { return {}; } })();
+let idsDestaques = new Set(destaques.map(m => m.id));
+// o que saiu da lista vira "removido" (para a remoção valer também nos outros aparelhos da conta)
+const salvarDestaques = (sinc = true) => {
+  const agora = new Set(destaques.map(m => m.id));
+  for (const id of idsDestaques) if (!agora.has(id)) destRem[id] = Date.now();
+  for (const id of agora) delete destRem[id];
+  idsDestaques = agora;
+  try { localStorage.setItem(CH_MT, JSON.stringify(destaques)); localStorage.setItem('cepa-marcacoes-rem', JSON.stringify(destRem)); } catch (_) { avisar('Não consegui salvar neste aparelho.'); }
+  if (sinc) sincronizar();
+};
 addEventListener('storage', e => { if (e.key === CH_MT) try { destaques = JSON.parse(e.newValue) || []; } catch (_) {} });
 const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const txtB = (it, b) => (it.b[b] ? it.b[b][1] : '');
@@ -1541,7 +1764,7 @@ function criarMarcacao(sel) {
   });
   const ta = txtB(it, a.b), tz = txtB(it, z.b);
   const m = {id: id || novoId(), bid: sel.bid, k: sel.k, a, z, txt: trechoEntre(it, a, z), ctx: [ta.slice(Math.max(0, a.o - 30), a.o), tz.slice(z.o, z.o + 30)], nota: notas.join('\n\n'), t: t0, tm: Date.now()};
-  destaques.push(m); salvarDestaques();
+  destaques.push(m); salvarDestaques(); ev('marcou-trecho');
   return m;
 }
 function repintarPagina(novo) {
@@ -1694,7 +1917,7 @@ function abrirReflexao(id) {
   };
   v.onclick = e => { if (e.target === v) fechar(); };
   $('[data-a=ok]', v).onclick = () => fechar();
-  $('[data-a=apagar]', v).onclick = () => { const x = destaques.find(d => d.id === id); const antes = x.nota; ta.value = ''; x.nota = ''; salvarDestaques(); fechar(() => avisarDesfazer('Reflexão excluída. O trecho continua marcado.', () => { x.nota = antes; salvarDestaques(); if (estado.tela === 'livro') repintarPagina(); else if (estado.tela === 'marcacoes') mostrarMarcacoes(true); })); };
+  $('[data-a=apagar]', v).onclick = () => { const x = destaques.find(d => d.id === id); const antes = x.nota; ta.value = ''; x.nota = ''; x.tn = Date.now(); salvarDestaques(); fechar(() => avisarDesfazer('Reflexão excluída. O trecho continua marcado.', () => { x.nota = antes; x.tn = Date.now(); salvarDestaques(); if (estado.tela === 'livro') repintarPagina(); else if (estado.tela === 'marcacoes') mostrarMarcacoes(true); })); };
   $('[data-a=todas]', v).onclick = () => fechar(() => mostrarMarcacoes());
 }
 
@@ -1707,7 +1930,7 @@ function textoParaEnviar(m) {
 async function desenharCard(m) {
   const it = itemDe(m.bid, m.k), B = BK[m.bid];
   await Promise.all(['600 60px Literata', 'italic 500 60px Literata', '600 30px Inter', '500 30px Inter'].map(f => document.fonts.load(f).catch(() => {})));
-  const logo = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = 'marca-simbolo-192.png'; });
+  const logo = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = '../icones/marca-simbolo-192.png'; });
   const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   g.fillStyle = B.cor; g.fillRect(0, 0, W, H);
   const luz = g.createRadialGradient(W * .3, H * .18, 40, W * .3, H * .18, W * .95); luz.addColorStop(0, 'rgba(255,240,215,.22)'); luz.addColorStop(1, 'rgba(255,240,215,0)'); g.fillStyle = luz; g.fillRect(0, 0, W, H);
@@ -1768,7 +1991,7 @@ let filtroMT = '', voltaMarcacoes = false, focarMarca = null;
 async function mostrarMarcacoes(semAnimar) {
   await Promise.all([...new Set(destaques.map(m => m.bid))].map(carregar));
   const desenha = () => {
-    estado = {tela: 'marcacoes'};
+    estado = {tela: 'marcacoes'}; agendarGuarda();
     const lista = destaques.slice().sort((a, b) => b.t - a.t), cont = {};
     lista.forEach(m => cont[m.bid] = (cont[m.bid] || 0) + 1);
     if (filtroMT && !cont[filtroMT]) filtroMT = '';
@@ -1904,7 +2127,7 @@ async function ativarLembrete(hora, minuto, etapa = () => {}) {
 async function desativarLembrete() {
   const id = lembrete && lembrete.id;
   if (id) await fetch(FS + 'lembretes/' + id + '?key=' + FB.chave, {method: 'DELETE'}).catch(() => {});
-  try { const reg = await navigator.serviceWorker.getRegistration('../'); const s = reg && await reg.pushManager.getSubscription(); if (s) await s.unsubscribe(); } catch (_) {}
+  try { const reg = await navigator.serviceWorker.getRegistration('./'); const s = reg && await reg.pushManager.getSubscription(); if (s) await s.unsubscribe(); } catch (_) {}
   lembrete = null; gravaLembrete();
 }
 const ERRO_LEMBRETE = {
@@ -1945,7 +2168,7 @@ function abrirLembrete() {
   v.innerHTML = `<section class="ob lemb" role="dialog" aria-label="Lembrete diário"><div class="alca"></div><div class="passo">
     <h2>Lembrete diário</h2>
     <p class="t" id="lb-st"></p>
-    <div class="notif"><img src="marca-icone-192.png" alt=""><div><small>Cepa · agora</small><b>${LEMBRETE_TIT}</b><span>${LEMBRETE_TXT}</span></div></div>
+    <div class="notif"><img src="../icones/marca-icone-192.png" alt=""><div><small>Cepa · agora</small><b>${LEMBRETE_TIT}</b><span>${LEMBRETE_TXT}</span></div></div>
     <p class="lb-t">Horário</p>
     <div class="relogio"><div class="faixa" aria-hidden="true"></div><div class="roda" id="rd-h" role="listbox" aria-label="Hora"></div><span class="dp">:</span><div class="roda" id="rd-m" role="listbox" aria-label="Minutos"></div></div>
     <div id="lb-bts"></div>
@@ -1979,25 +2202,112 @@ function abrirLembrete() {
 }
 
 
-/* ---------- menu da prévia ---------- */
-$('#pvb').onclick = () => { $('#pvm').hidden = !$('#pvm').hidden; };
-document.querySelectorAll('[data-var]').forEach(b => b.onclick = () => {
-  $('#pvm').hidden = true; VARIANTE = b.dataset.var; try { sessionStorage.setItem('pv-var', VARIANTE); } catch (_) {}
-  if (estado.tela !== 'inicio') mostrarInicio(true);
-  const arm = $('#armario'); if (!arm) return;
-  const novo = document.createElement('div'); novo.innerHTML = `<div class="fileira">${LIVROS.map(lombadaHTML).join('')}<span class="apoio"></span></div>`;
-  arm.className = 'armario v-' + VARIANTE; arm.querySelector('.fileira').replaceWith(novo.firstElementChild);
-  arm.querySelectorAll('.lombada').forEach(a => a.onclick = () => puxarLivro(a));
-  scrollTo({top: Math.max(0, arm.getBoundingClientRect().top + scrollY - innerHeight * .25), behavior: 'smooth'});
+/* ================= conta: o que vai para a nuvem e como junta com o que está no aparelho ================= */
+function sincronizar() { const c = window.CONTA; if (c && c.user) c.push(); }
+// junta duas listas pela chave; o mais novo vence; o que foi apagado (com data mais nova) some dos dois lados
+function juntar(loc, rem, key, ts, tl, tr) {
+  const tomb = {...tl}; for (const k in tr || {}) tomb[k] = Math.max(tomb[k] || 0, +tr[k] || 0);
+  const m = new Map(); for (const x of [...(rem || []), ...loc]) { if (!x || x[key] == null) continue; const k = x[key], q = m.get(k); if (!q || ts(x) >= ts(q)) m.set(k, x); }
+  return {out: [...m.values()].filter(x => !((tomb[x[key]] || 0) >= ts(x))), tomb};
+}
+const tsMarcacao = m => Math.max(m.t || 0, m.tm || 0, m.tn || 0);
+const KEY_OK = k => typeof k === 'string' && /^(le|lm|ese|ci|gen):/.test(k);
+window.APP = {
+  estado: () => ({perfil3: perfil || null, marcas3: marcas, favoritas3: favoritas, favRem3: favRem, marcacoes3: destaques, marcacoesRem3: destRem, estante3: ordemEstante}),
+  aplicar(d) {
+    d = d || {};
+    const antes = JSON.stringify(APP.estado());
+    // perfil: vale o salvo por último
+    const rp = d.perfil3;
+    if (rp && (rp.nome || rp.foto) && (!perfil || (rp.t || 0) > (perfil.t || 0))) { perfil = {...rp}; delete perfil.conta; salvarPerfil(false); }
+    // marcador de cada livro: vale o mais recente
+    const rm = d.marcas3 || (KEY_OK(d.marcador2) ? {[d.marcador2.split(':')[0]]: {k: d.marcador2, t: +d.marcadorT2 || 0}} : {});
+    for (const [bid, m] of Object.entries(rm)) if (BK[bid] && m && (!marcas[bid] || (m.t || 0) > (marcas[bid].t || 0))) marcas[bid] = {k: KEY_OK(m.k) ? m.k : null, t: +m.t || 0};
+    try { localStorage.setItem('cepa-marcas', JSON.stringify(marcas)); } catch (_) {}
+    // favoritas (a do app antigo vem sem o livro)
+    const rf = (d.favoritas3 || d.favoritas2 || []).filter(x => x && KEY_OK(x.k)).map(x => ({k: x.k, bid: x.bid || x.k.split(':')[0], t: +x.t || 0}));
+    const F = juntar(favoritas, rf, 'k', x => x.t || 0, favRem, d.favRem3 || d.favRem2);
+    favoritas = F.out.sort((a, b) => b.t - a.t); favRem = F.tomb;
+    try { localStorage.setItem('cepa-favoritas2', JSON.stringify(favoritas)); localStorage.setItem('cepa-favrem2', JSON.stringify(favRem)); } catch (_) {}
+    // ordem da estante: vale a arrumada por último
+    if (ordemValida(d.estante3) && (+d.estante3.t || 0) > (ordemEstante.t || 0)) { ordemEstante = {ids: [...d.estante3.ids], t: +d.estante3.t}; try { localStorage.setItem('cepa-estante', JSON.stringify(ordemEstante)); } catch (_) {} }
+    // marcações e reflexões
+    const D = juntar(destaques, (d.marcacoes3 || []).filter(m => m && m.id && BK[m.bid]), 'id', tsMarcacao, destRem, d.marcacoesRem3);
+    destaques = D.out; destRem = D.tomb; idsDestaques = new Set(destaques.map(m => m.id));
+    salvarDestaques(false);
+    const depois = JSON.stringify(APP.estado());
+    if (depois !== antes) redesenhar();
+    // diferente da nuvem? então a nuvem precisa receber a versão juntada
+    return JSON.stringify({perfil3: d.perfil3 || null, marcas3: d.marcas3, favoritas3: d.favoritas3, favRem3: d.favRem3, marcacoes3: d.marcacoes3, marcacoesRem3: d.marcacoesRem3, estante3: d.estante3}) !== depois;
+  }
+};
+// chegou coisa de outro aparelho: a tela atual se atualiza sem perder o lugar
+function redesenhar() {
+  if (!$('#app') || $('#app').hidden) return;
+  const eu = $('.circ.eu', topo); if (eu) eu.innerHTML = fotoHTML(perfil);
+  if (estado.tela === 'inicio' && !$('#veu')) mostrarInicio(true);
+  else if (estado.tela === 'inicio') { const o = $('.ola', topo); if (o) o.textContent = perfil && perfil.nome ? `Olá, ${perfil.nome}` : 'Olá!'; }
+  else if (estado.tela === 'favoritas' && !$('#veu')) mostrarFavoritas(true);
+  else if (estado.tela === 'marcacoes' && !$('#veu')) mostrarMarcacoes(true);
+  else if (estado.tela === 'livro' && estado.aba === 'ler') repintarPagina();
+}
+
+/* ================= instalar o app ================= */
+let pedidoInstalar = null;
+const ehInstalado = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ehIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; const c = $('#inst-ini'); if (!c && estado.tela === 'inicio' && !$('#app').hidden) mostrarInicio(true); });
+addEventListener('appinstalled', () => { ev('instalou'); pedidoInstalar = null; document.querySelectorAll('.inst').forEach(x => x.remove()); avisar('Pronto! Procure o ícone da Cepa na tela inicial do celular.'); });
+function instalarHTML(id = '') {
+  if (ehInstalado()) return '';
+  if (pedidoInstalar) return `<button class="inst" ${id ? `id="${id}"` : ''} data-inst><img src="../icones/marca-icone-192.png" alt=""><span><b>Instalar a Cepa no celular</b>Abre direto pelo ícone, como um aplicativo, e funciona sem internet.</span></button>`;
+  if (ehIOS()) return `<div class="inst" ${id ? `id="${id}"` : ''}><img src="../icones/marca-icone-192.png" alt=""><span><b>Instalar no iPhone</b>No Safari, toque em Compartilhar <span aria-hidden="true">⎋</span> e depois em “Adicionar à Tela de Início”.</span></div>`;
+  return '';
+}
+function ligarInstalar(r) {
+  r.querySelectorAll('[data-inst]').forEach(b => b.onclick = async () => {
+    if (!pedidoInstalar) return; const p = pedidoInstalar; pedidoInstalar = null; p.prompt();
+    let ok = false; try { ok = (await p.userChoice).outcome === 'accepted'; } catch (_) {}
+    if (ok) { document.querySelectorAll('.inst').forEach(x => x.remove()); avisar('Instalando… Em alguns segundos o ícone da Cepa aparece na tela inicial.'); }
+    else pedidoInstalar = p;
+  });
+}
+
+/* ================= botão "voltar" do Android ================= */
+// enquanto a pessoa está dentro de um livro, de uma lista ou de uma janelinha, o "voltar" do celular
+// volta um passo dentro do app (em vez de fechar tudo). Na tela inicial, o "voltar" sai do app.
+let guardaAtiva = false, consumindo = false;
+const foraDoInicio = () => !!$('#veu') || (!$('#app').hidden && estado.tela !== 'inicio') || (!palco.hidden && (passoAtual === 'email' || passoAtual === 'perfil'));
+function armarGuarda() {
+  if (foraDoInicio()) { if (!guardaAtiva) { history.pushState({cepa: 1}, ''); guardaAtiva = true; } }
+  else if (guardaAtiva && !consumindo) { consumindo = true; history.back(); }
+}
+function voltarUmPasso() {
+  const v = $('#veu');
+  if (v) { const f = $('[data-a=fechar]', v) || $('[data-a=ok]', v); if (f) f.click(); else v.remove(); return; }
+  if (!palco.hidden) { if (passoAtual === 'email' || passoAtual === 'perfil') trocarPasso('entrar', -1); return; }
+  if (estado.tela === 'busca') { const c = $('.cancelar', topo); if (c) c.click(); else mostrarInicio(); return; }
+  const vb = $('#vt'); if (vb) vb.click(); else mostrarInicio();
+}
+addEventListener('popstate', () => {
+  guardaAtiva = false;
+  if (consumindo) { consumindo = false; return; }
+  voltarUmPasso();
+  setTimeout(armarGuarda, 400);
 });
-document.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => {
-  $('#pvm').hidden = true;
-  if (b.dataset.pv === 'novo') { perfil = null; salvarPerfil(); rascunho = {nome: '', foto: 'av:chico'}; abertura('novo'); }
-  else { if (!perfil) { perfil = {nome: 'Didi', foto: 'av:chico'}; salvarPerfil(); } abertura('volta'); }
-});
+function agendarGuarda() { setTimeout(() => { try { armarGuarda(); } catch (_) {} }, 0); }
+document.addEventListener('click', () => setTimeout(armarGuarda, 350), true);
+// janelinhas (perfil, lembrete, reflexão...) e trocas de tela também armam o "voltar", mesmo sem um clique depois
+new MutationObserver(() => agendarGuarda()).observe(document.body, {childList: true});
+document.addEventListener('focusin', e => { if (e.target.matches('.busca input')) setTimeout(armarGuarda, 350); });
+
+/* ================= app offline ================= */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', {scope: '../'}).catch(() => {});
+if (ehInstalado()) ev('abriu-app-instalado');
 
 carregar('le').catch(() => {});
 abertura(perfil ? 'volta' : 'novo');
 </script>
+<div id="selo-previa" style="position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:calc(6px + env(safe-area-inset-bottom,0px));padding:3px 10px;border-radius:99px;background:#F2C94C;color:#3a2410;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.06em;pointer-events:none;opacity:.92">PRÉVIA</div>
 </body>
 </html>
