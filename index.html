@@ -114,6 +114,13 @@ a{color:inherit}
 .lombada::after{content:"";position:absolute;left:6%;right:-6%;bottom:-3px;height:6px;border-radius:50%;background:rgba(20,8,2,.5);filter:blur(2.5px);z-index:-1}
 .lombada:active{transform:translateY(-5px) scale(1.02)}
 .lombada.inclinado{transform:rotate(4deg);transform-origin:100% 100%}
+/* organizar a estante: segura um livro e arrasta para o lado */
+.fileira .lombada{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.fileira.organizando .lombada{transition:none}
+.lombada.erguido{z-index:3;transition:none;filter:brightness(1.08) drop-shadow(0 14px 14px rgba(20,8,2,.45))}
+.fileira.organizando .lombada:not(.erguido){filter:saturate(.85)}
+.dica b{font-weight:700;color:#FFE2A6}
+.dica small{display:block;margin-top:4px;font:500 13px Inter,system-ui,sans-serif;opacity:.88}
 .lombada .nv{position:absolute;left:0;right:0;height:6px;border-radius:2px;background:linear-gradient(180deg,rgba(255,243,220,.18),rgba(255,255,255,0) 45%,rgba(0,0,0,.18))}
 .lombada .nv::before,.lombada .nv::after{content:"";position:absolute;left:12%;right:12%;height:1.5px;background:#F2CF7E;box-shadow:0 1px 1px rgba(40,15,0,.55)}
 .lombada .nv::before{top:-4px}.lombada .nv::after{bottom:-4px}
@@ -514,6 +521,15 @@ const LIVROS = [
 ];
 const BK = Object.fromEntries(LIVROS.map(b => [b.id, b]));
 const VIVA = {le: '#e0517f', lm: '#2fb0c8', ese: '#e8a92a', ci: '#6b8cf0', gen: '#5cb847'};
+/* ordem dos livros na estante (a pessoa pode mudar arrastando); vai junto com a conta */
+const ordemValida = o => o && Array.isArray(o.ids) && o.ids.length === LIVROS.length && LIVROS.every(b => o.ids.includes(b.id));
+let ordemEstante = (() => { try { const o = JSON.parse(localStorage.getItem('cepa-estante')); if (ordemValida(o)) return o; } catch (_) {} return {ids: LIVROS.map(b => b.id), t: 0}; })();
+const livrosNaEstante = () => ordemEstante.ids.map(id => BK[id]);
+function salvarEstante(ids, sinc = true) {
+  ordemEstante = {ids, t: Date.now()};
+  try { localStorage.setItem('cepa-estante', JSON.stringify(ordemEstante)); } catch (_) {}
+  if (sinc) { sincronizar(); ev('organizou-estante'); }
+}
 const LIB = {};
 const carregar = id => LIB[id] ? Promise.resolve(LIB[id]) : fetch(`livros/${id}.json`).then(r => r.json()).then(d => (LIB[id] = d));
 
@@ -782,13 +798,14 @@ function mostrarInicio(semAnimar) {
       <div><small>Continuar de onde parou · ${esc(ub.titulo)}</small><b>${ui ? esc(rotulo(ui)) : '…'}</b><span class="ct">${ui ? esc(ui.b[0][1]) : ''}</span></div></a>` : ''}
     <a class="dia" id="dia">${(() => { const q = questaoDoDia(); return q ? `<small>Questão do dia · LE ${q.n}</small><p>${esc(q.b[0][1])}</p><em>Ler a resposta →</em>` : '<small>Questão do dia</small><p>…</p>'; })()}</a></div>
     <h2 class="sec" style="--i:1">Estante</h2>
-    <div class="armario v-${VARIANTE}" id="armario" style="--i:2"><div class="fileira">${LIVROS.map(lombadaHTML).join('')}<span class="apoio"></span></div><div class="prateleira"></div><p class="dica">Toque num livro para abrir</p></div>
+    <div class="armario v-${VARIANTE}" id="armario" style="--i:2"><div class="fileira">${livrosNaEstante().map((b, i, a) => lombadaHTML(b, i === a.length - 1)).join('')}<span class="apoio"></span></div><div class="prateleira"></div><p class="dica">Toque num livro para abrir<br><small>Para mudar a ordem, <b>segure e arraste</b></small></p></div>
     <h2 class="sec" style="--i:3">Meus estudos</h2>
     <div class="estudos" style="--i:4"><a class="est" id="mts"><svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-8.5 8.5H6v-5z"/><path d="M4 21h16"/></svg><span>Marcações</span><small>${destaques.length || ''}</small></a><a class="est" id="favs"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a></div>
     ${pedidoInstalar ? `<div style="--i:5">${instalarHTML('inst-ini')}</div>` : ''}`;
   ligarInstalar(tela);
   ligarTopoInicio();
-  tela.querySelectorAll('.lombada').forEach(a => a.onclick = () => puxarLivro(a));
+  tela.querySelectorAll('.lombada').forEach(a => a.onclick = () => { if (!arrastou) puxarLivro(a); });
+  ligarOrganizar($('.fileira', tela));
   if (um) $('#cont').onclick = e => abrirLivro(um[0], null, um[1].k, e.currentTarget);
   // os rótulos dos marcadores dos outros livros aparecem assim que os livros carregam
   Object.keys(marcas).filter(id => temMarca(id) && !LIB[id]).forEach(id => carregar(id).then(() => {
@@ -803,6 +820,66 @@ function mostrarInicio(semAnimar) {
   setTimeout(() => (window.requestIdleCallback || (f => f()))(() => Motor.preparar()), 1500);
   cordaNova = null;
   if (!semAnimar) scrollTo(0, 0);
+}
+
+/* segurar um livro (meio segundo) e arrastar para o lado muda a ordem da estante */
+let arrastou = false;
+function ligarOrganizar(fil) {
+  if (!fil) return;
+  let alvo = null, x0 = 0, y0 = 0, timer = 0, ativo = false, base = 0, pid = null;
+  const livros = () => [...fil.querySelectorAll('.lombada')];
+  const cancelaEspera = () => { clearTimeout(timer); timer = 0; };
+  const centro = el => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
+  fil.addEventListener('contextmenu', e => { if (alvo) e.preventDefault(); });
+  // enquanto arrasta, a tela não rola
+  fil.addEventListener('touchmove', e => { if (ativo) e.preventDefault(); }, {passive: false});
+  fil.addEventListener('pointerdown', e => {
+    const l = e.target.closest('.lombada'); if (!l || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    alvo = l; x0 = e.clientX; y0 = e.clientY; pid = e.pointerId; arrastou = false;
+    cancelaEspera();
+    timer = setTimeout(() => {
+      timer = 0; ativo = true; arrastou = true;
+      try { fil.setPointerCapture(pid); } catch (_) {}
+      livros().forEach(x => x.classList.remove('inclinado'));
+      fil.classList.add('organizando'); alvo.classList.add('erguido');
+      alvo.style.transform = 'translateY(-16px) scale(1.06)';
+      if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
+      base = x0;
+    }, 450);
+  });
+  fil.addEventListener('pointermove', e => {
+    if (!alvo || e.pointerId !== pid) return;
+    if (!ativo) { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 9) { cancelaEspera(); alvo = null; } return; }
+    const dx = e.clientX - base;
+    alvo.style.transform = `translate(${dx}px,-16px) scale(1.06)`;
+    // passou do meio do vizinho? troca de lugar com ele (os outros deslizam)
+    const ls = livros(), i = ls.indexOf(alvo), cx = centro(alvo);
+    const viz = dx > 0 ? ls[i + 1] : ls[i - 1];
+    if (!viz || (dx > 0 ? cx < centro(viz) : cx > centro(viz))) return;
+    const antes = new Map(ls.map(x => [x, x.getBoundingClientRect().left]));
+    if (dx > 0) viz.after(alvo); else viz.before(alvo);
+    const novo = alvo.getBoundingClientRect().left - antes.get(alvo);   // o livro mudou de lugar no DOM: compensa para continuar sob o dedo
+    base += novo;
+    alvo.style.transform = `translate(${e.clientX - base}px,-16px) scale(1.06)`;
+    const dv = antes.get(viz) - viz.getBoundingClientRect().left;
+    viz.animate([{transform: `translateX(${dv}px)`}, {transform: 'none'}], {duration: RM ? 1 : 220, easing: 'cubic-bezier(.2,.8,.2,1)'});
+  });
+  const solta = e => {
+    cancelaEspera();
+    if (!alvo || (e && e.pointerId !== pid)) return;
+    const l = alvo; alvo = null;
+    if (!ativo) return;
+    ativo = false;
+    const t = l.style.transform; l.style.transform = '';
+    l.classList.remove('erguido'); fil.classList.remove('organizando');
+    l.animate([{transform: t}, {transform: 'none'}], {duration: RM ? 1 : 260, easing: 'cubic-bezier(.2,.8,.2,1)'});
+    const ls = livros(); ls.forEach((x, i) => x.classList.toggle('inclinado', i === ls.length - 1));
+    const ids = ls.map(x => x.dataset.b);
+    if (ids.join() !== ordemEstante.ids.join()) salvarEstante(ids);
+    setTimeout(() => { arrastou = false; }, 60);
+  };
+  fil.addEventListener('pointerup', solta);
+  fil.addEventListener('pointercancel', solta);
 }
 
 async function abrirLivro(bid, cartao, chave, origem) {
@@ -829,7 +906,7 @@ let VARIANTE = 'rotulo';   // versão B escolhida: rótulo de couro atrás do t�
 const corEstante = id => (VARIANTE === 'escuro' ? CORES_ESCURAS : CORES_ESTANTE)[id];
 const ALT = {le: 4.1, lm: 3.85, ese: 4.25, ci: 3.7, gen: 3.95}, LARG = {le: 1, lm: .9, ese: 1.1, ci: .92, gen: .96};
 let cordaNova = null;   // livro cujo marcador acabou de mudar: o cordão sobe na próxima vez que a estante aparecer
-const lombadaHTML = b => `<button class="lombada${b.id === 'gen' ? ' inclinado' : ''}${b.id === 'ese' ? ' escura' : ''}" data-b="${b.id}" style="--cor:${corEstante(b.id)};--rot:${ROTULO[b.id]};--a:${ALT[b.id]};--l:${LARG[b.id]}" aria-label="${esc(b.titulo)}${temMarca(b.id) ? ', com marcador' : ''}">${temMarca(b.id) ? `<span class="cordw"><span class="cord${cordaNova === b.id ? ' sobe' : ''}"></span></span>` : ''}<span class="nv n1"></span><span class="nv n2"></span><span class="rot"></span><span class="tt">${esc(b.titulo)}</span><span class="nv n3"></span><span class="nv n4"></span><span class="au">KARDEC</span></button>`;
+const lombadaHTML = (b, ultimo) => `<button class="lombada${ultimo ? ' inclinado' : ''}${b.id === 'ese' ? ' escura' : ''}" data-b="${b.id}" style="--cor:${corEstante(b.id)};--rot:${ROTULO[b.id]};--a:${ALT[b.id]};--l:${LARG[b.id]}" aria-label="${esc(b.titulo)}${temMarca(b.id) ? ', com marcador' : ''}">${temMarca(b.id) ? `<span class="cordw"><span class="cord${cordaNova === b.id ? ' sobe' : ''}"></span></span>` : ''}<span class="nv n1"></span><span class="nv n2"></span><span class="rot"></span><span class="tt">${esc(b.titulo)}</span><span class="nv n3"></span><span class="nv n4"></span><span class="au">KARDEC</span></button>`;
 const T3 = (x, y, z, s, a) => `translate3d(${x}px,${y}px,${z}px) scale(${s}) rotateY(${a}deg)`;
 const fase = (el, kf, dur, easing) => el.animate(kf, {duration: RM ? 1 : dur, easing, fill: 'forwards'}).finished.catch(() => {});
 const E_MOVE = 'cubic-bezier(.65,0,.35,1)', E_SAI = 'cubic-bezier(.16,1,.3,1)', E_ENTRA = 'cubic-bezier(.55,0,.25,1)';
@@ -2136,7 +2213,7 @@ function juntar(loc, rem, key, ts, tl, tr) {
 const tsMarcacao = m => Math.max(m.t || 0, m.tm || 0, m.tn || 0);
 const KEY_OK = k => typeof k === 'string' && /^(le|lm|ese|ci|gen):/.test(k);
 window.APP = {
-  estado: () => ({perfil3: perfil || null, marcas3: marcas, favoritas3: favoritas, favRem3: favRem, marcacoes3: destaques, marcacoesRem3: destRem}),
+  estado: () => ({perfil3: perfil || null, marcas3: marcas, favoritas3: favoritas, favRem3: favRem, marcacoes3: destaques, marcacoesRem3: destRem, estante3: ordemEstante}),
   aplicar(d) {
     d = d || {};
     const antes = JSON.stringify(APP.estado());
@@ -2152,6 +2229,8 @@ window.APP = {
     const F = juntar(favoritas, rf, 'k', x => x.t || 0, favRem, d.favRem3 || d.favRem2);
     favoritas = F.out.sort((a, b) => b.t - a.t); favRem = F.tomb;
     try { localStorage.setItem('cepa-favoritas2', JSON.stringify(favoritas)); localStorage.setItem('cepa-favrem2', JSON.stringify(favRem)); } catch (_) {}
+    // ordem da estante: vale a arrumada por último
+    if (ordemValida(d.estante3) && (+d.estante3.t || 0) > (ordemEstante.t || 0)) { ordemEstante = {ids: [...d.estante3.ids], t: +d.estante3.t}; try { localStorage.setItem('cepa-estante', JSON.stringify(ordemEstante)); } catch (_) {} }
     // marcações e reflexões
     const D = juntar(destaques, (d.marcacoes3 || []).filter(m => m && m.id && BK[m.bid]), 'id', tsMarcacao, destRem, d.marcacoesRem3);
     destaques = D.out; destRem = D.tomb; idsDestaques = new Set(destaques.map(m => m.id));
@@ -2159,7 +2238,7 @@ window.APP = {
     const depois = JSON.stringify(APP.estado());
     if (depois !== antes) redesenhar();
     // diferente da nuvem? então a nuvem precisa receber a versão juntada
-    return JSON.stringify({perfil3: d.perfil3 || null, marcas3: d.marcas3, favoritas3: d.favoritas3, favRem3: d.favRem3, marcacoes3: d.marcacoes3, marcacoesRem3: d.marcacoesRem3}) !== depois;
+    return JSON.stringify({perfil3: d.perfil3 || null, marcas3: d.marcas3, favoritas3: d.favoritas3, favRem3: d.favRem3, marcacoes3: d.marcacoes3, marcacoesRem3: d.marcacoesRem3, estante3: d.estante3}) !== depois;
   }
 };
 // chegou coisa de outro aparelho: a tela atual se atualiza sem perder o lugar
