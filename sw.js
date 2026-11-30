@@ -1,12 +1,12 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'cepa-v7';
+const VERSAO = 'cepa-v8';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
-  './', './index.html', './app.js', './manifest.webmanifest', './conta.js', './firebase-config.js', './privacidade.html',
+  './', './index.html', './busca.js', './avatares.js', './manifest.webmanifest', './conta.js', './firebase-config.js', './privacidade.html',
   './fontes/literata.woff', './fontes/literata-italico.woff', './fontes/inter.woff',
-  './icones/logo-192.png', './icones/logo-512.png', './icones/logo-maskable-512.png',
-  './icones/logo-apple-180.png', './icones/logo-favicon-48.png', './icones/logo-header-240.png'
+  './icones/icone-192.png', './icones/icone-512.png', './icones/icone-maskable-512.png', './icones/icone-apple-180.png', './icones/favicon-48.png',
+  './icones/marca-simbolo-192.png', './icones/marca-simbolo-512.png', './icones/marca-icone-192.png', './icones/grao.png', './icones/badge-96.png'
 ];
 
 // Os livros (uns 4 MB) são guardados em seguida, sem segurar a instalação: assim o app fica pronto na hora
@@ -80,7 +80,7 @@ self.addEventListener('push', e => {
   const titulo = d.titulo || 'Vamos estudar o Evangelho de Jesus hoje?';
   e.waitUntil(self.registration.showNotification(titulo, {
     body: d.corpo || 'Toque para abrir a Cepa e continuar de onde parou.',
-    icon: './icones/logo-192.png', badge: './icones/badge-96.png',
+    icon: './icones/marca-icone-192.png', badge: './icones/badge-96.png',
     tag: 'lembrete-diario', renotify: true, lang: 'pt-BR',
     data: {abrir: d.abrir || './'}
   }));

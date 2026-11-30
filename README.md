@@ -9,11 +9,12 @@ No Android, abra o link no Chrome e toque em **Instalar app** (ou ⋮ → *Insta
 ## O que faz
 
 - **Estante** com *O Livro dos Espíritos*, *O Livro dos Médiuns*, *O Evangelho segundo o Espiritismo*, *O Céu e o Inferno* e *A Gênese*.
-- **Leitura** item por item, arrastando para os lados, com a citação pronta (ex.: *ESE, cap. X, item 4*).
-- **Ir direto** pelo número (LE e LM) ou por capítulo e item (ESE, CI e Gênese).
-- **Busca** em todos os livros de uma vez, com filtro por livro.
-- **Marcador, favoritas e aulas**, guardados no aparelho e, com login opcional, na nuvem.
-- **Aula:** cole o roteiro ou os objetivos e o app junta os trechos ligados a ele, com a fonte de cada um.
+- **Leitura** item por item, arrastando para os lados, com a citação pronta (ex.: *ESE, cap. X, item 4*) e um marcador em cada livro.
+- **Pesquisa inteligente** nos cinco livros: entende perguntas, sinônimos e erros de digitação; também vai direto pelo número.
+- **Marca-texto** com reflexões, **favoritas** e **questão do dia**.
+- **Lembrete diário** de estudo (notificação no horário escolhido).
+- **Modo escuro** próprio do app.
+- Tudo fica no aparelho e, com login opcional (Google ou e-mail), também na nuvem.
 
 Funciona sem internet depois da primeira abertura.
 

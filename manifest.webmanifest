@@ -1,33 +1,41 @@
 {
+  "id": "./",
   "name": "Cepa · Obras básicas de Allan Kardec",
   "short_name": "Cepa",
-  "description": "As cinco obras básicas de Allan Kardec: busca em todos os livros, citação pronta, marcador, favoritas e montagem de aulas. Funciona sem internet.",
+  "description": "As cinco obras básicas de Allan Kardec para ler e estudar: pesquisa inteligente nos cinco livros, marca-texto com reflexões, favoritas, marcador em cada livro, questão do dia e lembrete diário de estudo. Gratuito, sem anúncios e funciona sem internet.",
   "lang": "pt-BR",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#6e1834",
-  "theme_color": "#6e1834",
+  "background_color": "#5f0321",
+  "theme_color": "#5f0321",
   "categories": [
     "books",
     "education"
   ],
   "icons": [
     {
-      "src": "icones/logo-192.png",
+      "src": "icones/icone-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icones/logo-512.png",
+      "src": "icones/icone-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icones/logo-maskable-512.png",
+      "src": "icones/icone-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icones/icone-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
