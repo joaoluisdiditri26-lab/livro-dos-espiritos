@@ -1,79 +1,35 @@
-// Avatares do app: ilustrações simples, uma por símbolo, todas no mesmo estilo
-// (círculo de cor + figura em tons claros). viewBox 0 0 96 96.
-window.AVATARES = [
-  {id: 'videira', nome: 'Videira', svg: `
-    <defs><radialGradient id="g-vid" cx=".35" cy=".3"><stop offset="0" stop-color="#a3284f"/><stop offset="1" stop-color="#6a1230"/></radialGradient></defs>
-    <circle cx="48" cy="48" r="48" fill="url(#g-vid)"/>
-    <path d="M47 82c-1-14 2-25 10-33" fill="none" stroke="#f3dcc0" stroke-width="4" stroke-linecap="round"/>
-    <path d="M57 49c6-6 13-8 20-7" fill="none" stroke="#f3dcc0" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M30 40c-2-10 6-19 17-18 4 9-2 20-12 22-2 0-4-2-5-4z" fill="#7fb24a"/>
-    <path d="M33 41c3-4 7-9 12-17" fill="none" stroke="#4f7d2b" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M66 30c8-3 15 2 15 10-7 4-15 2-17-5 0-2 0-4 2-5z" fill="#94c25a"/>
-    <g fill="#f0c04a" stroke="#c9952a" stroke-width="1"><circle cx="58" cy="57" r="5.2"/><circle cx="68" cy="57" r="5.2"/><circle cx="63" cy="65" r="5.2"/><circle cx="53" cy="65" r="5.2"/><circle cx="58" cy="73" r="5.2"/></g>
-    <g fill="#fff5d6" opacity=".7"><circle cx="56.5" cy="55.3" r="1.4"/><circle cx="66.5" cy="55.3" r="1.4"/><circle cx="61.5" cy="63.3" r="1.4"/><circle cx="51.5" cy="63.3" r="1.4"/><circle cx="56.5" cy="71.3" r="1.4"/></g>`},
-  {id: 'livro', nome: 'Livro aberto', svg: `
-    <defs><radialGradient id="g-liv" cx=".35" cy=".3"><stop offset="0" stop-color="#2f7484"/><stop offset="1" stop-color="#17434c"/></radialGradient></defs>
-    <circle cx="48" cy="48" r="48" fill="url(#g-liv)"/>
-    <path d="M14 36c12-4 24-3 34 4v34c-10-6-22-7-34-4z" fill="#fbf1de"/>
-    <path d="M82 36c-12-4-24-3-34 4v34c10-6 22-7 34-4z" fill="#f2e3c7"/>
-    <path d="M48 40v34" stroke="#d6bf98" stroke-width="1.5"/>
-    <g stroke="#c7ad83" stroke-width="1.6" stroke-linecap="round"><path d="M20 44c8-2 15-1 22 2M20 51c8-2 15-1 22 2M20 58c8-2 15-1 22 2"/><path d="M76 44c-8-2-15-1-22 2M76 51c-8-2-15-1-22 2M76 58c-8-2-15-1-22 2"/></g>
-    <g fill="#f5d77a"><path d="M48 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="34" cy="22" r="1.6"/><circle cx="62" cy="22" r="1.6"/></g>`},
-  {id: 'pomba', nome: 'Pomba', svg: `
-    <defs><radialGradient id="g-pom" cx=".35" cy=".3"><stop offset="0" stop-color="#3d55a0"/><stop offset="1" stop-color="#1f2d5a"/></radialGradient></defs>
-    <circle cx="48" cy="48" r="48" fill="url(#g-pom)"/>
-    <circle cx="70" cy="26" r="9" fill="#f6dd8a" opacity=".9"/>
-    <path d="M22 56c8 1 16-1 22-6 4-3 9-4 14-2l8 3-6 2c-3 9-12 16-24 16-6 0-11-2-14-6l6-1c-3-1-5-3-6-6z" fill="#ffffff"/>
-    <path d="M40 52c-2-12 2-22 12-28 2 10-1 20-8 27z" fill="#e8eefc"/>
-    <path d="M47 50c2-10 9-17 19-19-2 10-8 17-16 20z" fill="#ffffff"/>
-    <circle cx="61" cy="49" r="1.5" fill="#1f2d5a"/>
-    <path d="M66 51l6 1-6 2z" fill="#f0b64a"/>
-    <path d="M68 55c4 2 6 5 6 8" fill="none" stroke="#7fb24a" stroke-width="2" stroke-linecap="round"/>
-    <path d="M73 60c3-1 5 0 6 2-3 1-5 0-6-2z" fill="#7fb24a"/>`},
-  {id: 'lamparina', nome: 'Lamparina', svg: `
-    <defs><radialGradient id="g-lam" cx=".5" cy=".38"><stop offset="0" stop-color="#d79a2c"/><stop offset=".45" stop-color="#a86d14"/><stop offset="1" stop-color="#6f450c"/></radialGradient></defs>
-    <circle cx="48" cy="48" r="48" fill="url(#g-lam)"/>
-    <circle cx="48" cy="34" r="20" fill="#ffe7a3" opacity=".25"/>
-    <path d="M48 20c6 7 7 12 4 16-2 3-6 3-8 0-3-4-2-9 4-16z" fill="#fff4cf"/>
-    <path d="M48 27c3 4 3 7 1 9h-2c-2-2-2-5 1-9z" fill="#f6b73c"/>
-    <path d="M47 38h2v6h-2z" fill="#5a3a10"/>
-    <path d="M24 52c0-6 10-9 24-9s24 3 24 9c0 7-11 12-24 12-7 0-13-1-17-4l-9 2 5-6c-2-1-3-2-3-4z" fill="#f3dcc0"/>
-    <path d="M70 52c5-1 8 2 7 6-1 3-4 4-7 3" fill="none" stroke="#f3dcc0" stroke-width="3" stroke-linecap="round"/>
-    <path d="M34 66h28l-3 6H37z" fill="#e5c79f"/>
-    <path d="M30 52c5 3 12 4 18 4s13-1 18-4" fill="none" stroke="#d4b48a" stroke-width="1.6"/>`},
-  {id: 'sol', nome: 'Sol nascente', svg: `
-    <defs><linearGradient id="g-sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a4a"/><stop offset=".6" stop-color="#c65a3a"/><stop offset="1" stop-color="#8e3a2c"/></linearGradient><clipPath id="c-sol"><circle cx="48" cy="48" r="48"/></clipPath></defs>
-    <g clip-path="url(#c-sol)"><rect width="96" height="96" fill="url(#g-sol)"/>
-    <g stroke="#ffe2a8" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M48 22v-8M30 29l-5-6M66 29l5-6M20 44h-8M76 44h8"/></g>
-    <circle cx="48" cy="52" r="20" fill="#ffd77a"/>
-    <path d="M0 62c16-8 30-8 46-2s32 6 50-2v40H0z" fill="#6e2a35"/>
-    <path d="M0 74c20-8 38-6 56 0s28 4 40-2v26H0z" fill="#4a1a26"/></g>`},
-  {id: 'estrela', nome: 'Estrela', svg: `
-    <defs><radialGradient id="g-est" cx=".35" cy=".3"><stop offset="0" stop-color="#34406e"/><stop offset="1" stop-color="#151b36"/></radialGradient></defs>
-    <circle cx="48" cy="48" r="48" fill="url(#g-est)"/>
-    <path d="M48 20l7.5 16 17.5 2-13 12 3.5 17.5L48 59l-15.5 8.5L36 50 23 38l17.5-2z" fill="#f6d36a"/>
-    <path d="M48 26l5.6 12 12.9 1.5" fill="none" stroke="#fff3c4" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-    <g fill="#fff"><circle cx="22" cy="24" r="1.6"/><circle cx="76" cy="20" r="1.3"/><circle cx="78" cy="66" r="1.8"/><circle cx="20" cy="68" r="1.2"/><circle cx="62" cy="80" r="1.3"/></g>`},
-  {id: 'coracao', nome: 'Coração', svg: `
-    <defs><radialGradient id="g-cor" cx=".35" cy=".3"><stop offset="0" stop-color="#d36a86"/><stop offset="1" stop-color="#8a2b46"/></radialGradient></defs>
-    <circle cx="48" cy="48" r="48" fill="url(#g-cor)"/>
-    <path d="M48 74C30 62 20 52 20 40c0-8 6-14 14-14 6 0 11 3 14 8 3-5 8-8 14-8 8 0 14 6 14 14 0 12-10 22-28 34z" fill="#fff1ec"/>
-    <path d="M48 66c-1-9 2-16 8-21" fill="none" stroke="#7fb24a" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M55 46c1-6 7-9 12-7-1 6-6 9-12 7z" fill="#7fb24a"/>
-    <path d="M30 34c2-3 5-4 8-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>`},
-  {id: 'arvore', nome: 'Árvore', svg: `
-    <defs><radialGradient id="g-arv" cx=".35" cy=".3"><stop offset="0" stop-color="#5a8e37"/><stop offset="1" stop-color="#2f5219"/></radialGradient></defs>
-    <circle cx="48" cy="48" r="48" fill="url(#g-arv)"/>
-    <path d="M45 84V58h6v26z" fill="#7a4e2c"/>
-    <path d="M48 62l-9-8M48 60l8-7" stroke="#7a4e2c" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="48" cy="38" r="20" fill="#9fcf63"/>
-    <circle cx="32" cy="48" r="13" fill="#8cc152"/>
-    <circle cx="64" cy="48" r="13" fill="#8cc152"/>
-    <circle cx="48" cy="52" r="12" fill="#7fb24a"/>
-    <g fill="#f0c04a"><circle cx="40" cy="34" r="2.6"/><circle cx="58" cy="40" r="2.6"/><circle cx="36" cy="50" r="2.6"/><circle cx="62" cy="54" r="2.6"/><circle cx="50" cy="28" r="2.6"/></g>
-    <path d="M30 84h36" stroke="#2a4716" stroke-width="3" stroke-linecap="round"/>`}
-];
-window.avatarSVG = (id, cls = '') => {
-  const a = window.AVATARES.find(x => x.id === id) || window.AVATARES[0];
-  return `<svg class="${cls}" viewBox="0 0 96 96" role="img" aria-label="${a.nome}">${a.svg}</svg>`;
-};
+// Avatares da Cepa: símbolos espíritas em traço dourado sobre um círculo na cor de cada obra.
+// Cada um tem nome (aparece na escolha do perfil). viewBox 0 0 300 300.
+(() => {
+  const O = '#FFE3A0';
+  const CORACAO = 'M150 244 C96 204 58 172 58 128 C58 98 80 76 108 76 C128 76 142 88 150 104 C158 88 172 76 192 76 C220 76 242 98 242 128 C242 172 204 204 150 244 Z';
+  // mão aberta, palma para frente (traço no padrão 24×24, baseado no ícone "hand" da Lucide, licença ISC)
+  const MAO = '<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>';
+  const T = `fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"`;
+  window.AVATARES = [
+    {id: 'chico', nome: 'Boina e óculos do Chico', fundo: '#2C4FA6', desenho: `<g ${T}>
+        <path transform="rotate(-9 150 112)" d="M58 128 C52 92 98 64 152 64 C206 64 250 90 244 124 C242 138 226 140 210 134 C176 124 124 124 90 136 C72 142 60 140 58 128 Z"/><path d="M150 64 v-16" transform="rotate(-9 150 112)"/>
+        <circle cx="102" cy="196" r="40"/><circle cx="198" cy="196" r="40"/><path d="M142 188 Q150 180 158 188M62 192 h-16M238 192 h16"/></g>
+        <g fill="${O}" opacity=".9"><circle cx="102" cy="196" r="26"/><circle cx="198" cy="196" r="26"/></g>`},
+    {id: 'caridade', nome: 'Mão da caridade', fundo: '#8C1F3F', desenho: `<g ${T}>
+        <path d="M36 214 C60 204 84 202 104 206 L150 214 C164 216 166 234 150 236 L118 236 M150 236 L192 240 C214 240 236 226 258 204 C268 194 282 206 274 218 C250 252 220 270 186 270 L104 270 C80 270 58 264 36 256"/>
+        <path transform="translate(150 112) scale(.5) translate(-150 -160)" stroke-width="22" d="${CORACAO}"/></g>`},
+    {id: 'agua', nome: 'Água fluidificada', fundo: '#2C6FA6', desenho: `<g ${T}>
+        <path d="M92 112 L208 112 L192 252 Q190 266 176 266 L124 266 Q110 266 108 252 Z"/><path d="M106 166 C126 156 140 176 160 166 C176 158 186 162 196 166"/>
+        <path d="M150 30 v40M126 44 l10 18M174 44 l-10 18"/></g>`},
+    {id: 'lapis', nome: 'Lápis da psicografia', fundo: '#2F7D48', desenho: `<g ${T}>
+        <path d="M58 92 L196 70 L226 244 L88 266 Z"/><path d="M90 140 L176 126M96 176 L150 168"/>
+        <g transform="rotate(38 196 150)"><path d="M178 20 h40 v186 l-20 46 l-20 -46 Z M178 206 h40"/></g></g>`},
+    {id: 'passe', nome: 'Passe', fundo: '#1F6F8C', desenho: `<g fill="none" stroke="${O}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(150 52) scale(-6 6) rotate(-10 12 12)">${MAO}</g><g transform="translate(150 52) scale(6) rotate(-10 12 12)">${MAO}</g></g>
+        <g fill="none" stroke="${O}" stroke-width="10" stroke-linecap="round"><path d="M110 222 c7 9 -7 18 0 27 s-7 18 0 27"/><path d="M150 226 c7 9 -7 18 0 27 s-7 18 0 27"/><path d="M190 222 c7 9 -7 18 0 27 s-7 18 0 27"/></g>`}
+  ];
+  // os avatares antigos (videira, livro…) passam a mostrar o primeiro da lista
+  const claro = (h, t = .34) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - t) + 255 * t).toString(16).padStart(2, '0')).join('');
+  let n = 0;
+  window.avatarSVG = (id, cls = '') => {
+    const a = window.AVATARES.find(x => x.id === id) || window.AVATARES[0], g = 'av' + (++n);
+    return `<svg class="${cls}" viewBox="0 0 300 300" role="img" aria-label="${a.nome}"><defs><radialGradient id="${g}" cx=".32" cy=".24" r=".9"><stop offset="0" stop-color="${claro(a.fundo)}"/><stop offset=".62" stop-color="${a.fundo}"/></radialGradient></defs>
+      <circle cx="150" cy="150" r="150" fill="${a.fundo}"/><circle cx="150" cy="150" r="150" fill="url(#${g})"/><g transform="translate(150 152) scale(.72) translate(-150 -150)">${a.desenho}</g></svg>`;
+  };
+})();
