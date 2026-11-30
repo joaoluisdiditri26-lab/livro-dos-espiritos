@@ -72,6 +72,8 @@ const OURO = '#FFE3A0', ESC = '#3b2a12';
 const MAO = `<path d="M100 236 C92 206 92 176 96 150 L96 92 C96 80 112 80 112 92 L112 140 L114 72 C114 60 132 60 132 72 L132 138 L136 64 C136 52 154 52 154 64 L154 138 L158 76 C158 64 176 64 176 76 L176 150 L196 118 C204 106 220 114 212 128 L184 196 C176 220 160 236 140 236 Z"/>`;
 // mão de lado, palma para baixo (o gesto do passe): punho à esquerda, dedos à direita, polegar por baixo
 const MAO_LADO = `<path d="M30 112 C64 94 104 86 146 88 L246 96 C262 98 262 118 246 120 L196 122 L236 132 C250 136 246 154 232 152 L176 146 C160 154 142 156 124 152 L132 160 C140 168 132 180 120 174 L96 158 C72 152 50 146 30 146 Z"/>`;
+// mão aberta, palma para frente (desenho de traço no padrão 24×24, ícone "hand" da Lucide, licença ISC)
+const MAO_ABERTA = '<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>';
 const CORACAO = 'M150 244 C96 204 58 172 58 128 C58 98 80 76 108 76 C128 76 142 88 150 104 C158 88 172 76 192 76 C220 76 242 98 242 128 C242 172 204 204 150 244 Z';
 const D = {
   chico: {
@@ -127,17 +129,17 @@ const D = {
   },
   passe: {
     nome: 'Passe', fundo: '#1F6F8C',
-    txt: 'A mão estendida, de palma para baixo, sobre a pessoa, com a luz descendo em ondas suaves.',
-    a: () => { const f = puff(OURO, {altura: 4}); return svg(f.defs, `
-      <g fill="${OURO}" filter="url(#${f.id})">${MAO_LADO}</g>
-      <g fill="none" stroke="${OURO}" stroke-width="9" stroke-linecap="round" opacity=".95"><path d="M110 176 c9 11 -9 22 0 33 s-9 22 0 33"/><path d="M160 180 c9 11 -9 22 0 33 s-9 22 0 33"/><path d="M210 176 c9 11 -9 22 0 33 s-9 22 0 33"/></g>`); },
-    b: () => svg('', `<g fill="none" stroke="${OURO}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">${MAO_LADO.replace('<path ', '<path ')}
-        <path d="M110 176 c9 11 -9 22 0 33 s-9 22 0 33"/><path d="M160 180 c9 11 -9 22 0 33 s-9 22 0 33"/><path d="M210 176 c9 11 -9 22 0 33 s-9 22 0 33"/></g>`)
+    txt: 'A mão aberta, de palma para a pessoa, com a luz saindo dela. Duas versões: uma mão com raios ao redor, ou as duas mãos com a luz descendo.',
+    a: () => svg('', `<g fill="none" stroke="${OURO}" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" transform="translate(46 62) scale(9)">${MAO_ABERTA}</g>
+      <g fill="none" stroke="${OURO}" stroke-width="11" stroke-linecap="round"><path d="M150 40 v-18M96 58 l-12 -14M204 58 l12 -14M62 104 l-18 -8M238 104 l18 -8"/></g>`),
+    b: () => svg('', `<g fill="none" stroke="${OURO}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(2 52) scale(6) rotate(-10 12 12)">${MAO_ABERTA}</g><g transform="translate(298 52) scale(-6 6) rotate(-10 12 12)">${MAO_ABERTA}</g></g>
+      <g fill="none" stroke="${OURO}" stroke-width="10" stroke-linecap="round"><path d="M110 222 c7 9 -7 18 0 27 s-7 18 0 27"/><path d="M150 226 c7 9 -7 18 0 27 s-7 18 0 27"/><path d="M190 222 c7 9 -7 18 0 27 s-7 18 0 27"/></g>`),
+    rot: ['Uma mão com luz', 'Duas mãos']
   }
 };
 const circ = (fundo, conteudo, extra = '') => `<div class="c" style="background:radial-gradient(circle at 32% 24%,color-mix(in srgb,${fundo} 68%,#fff),${fundo} 62%);${extra}">${conteudo}</div>`;
 document.getElementById('lista').innerHTML = Object.values(D).map(x => `<section class="it"><h2>${x.nome}</h2><p>${x.txt}</p>
-  <div class="vs"><figure>${circ(x.fundo, x.a())}<figcaption>Ouro com volume</figcaption></figure><figure>${circ(x.fundo, x.b())}<figcaption>Traço</figcaption></figure></div>
+  <div class="vs"><figure>${circ(x.fundo, x.a())}<figcaption>${x.rot ? x.rot[0] : 'Ouro com volume'}</figcaption></figure><figure>${circ(x.fundo, x.b())}<figcaption>${x.rot ? x.rot[1] : 'Traço'}</figcaption></figure></div>
   <div class="perfil">${circ(x.fundo, x.a())}${circ(x.fundo, x.b())}<span>pequeno, como fica no topo do app</span></div></section>`).join('');
 </script>
 </body>
