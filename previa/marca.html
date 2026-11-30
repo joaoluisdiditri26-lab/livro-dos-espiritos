@@ -39,21 +39,21 @@ h1{font:600 34px/1.1 Literata,Georgia,serif;margin:0 0 6px;letter-spacing:-.01em
 .ass svg{width:64px;height:64px;flex:none}
 .ass b{font:600 40px/1 Literata,Georgia,serif;color:#fff;letter-spacing:-.01em}
 .av h3{margin-bottom:14px}
-.avs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.avs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
 .avs figure{margin:0;text-align:center}
 .avs .c{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -6px 14px rgba(0,0,0,.18)}
 .avs .c svg{width:70%;height:70%}
 .avs figcaption{font:13px Inter,sans-serif;color:var(--soft);margin-top:6px}
 .nota{font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
-@media (min-width:760px){.vitrine{grid-template-columns:260px 200px 1fr}.lado{grid-template-columns:1fr}.avs{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (min-width:760px){.vitrine{grid-template-columns:260px 200px 1fr}.lado{grid-template-columns:1fr}.avs{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <h1>Nova marca da Cepa</h1>
-<p class="lead">Quatro caminhos para o símbolo, no estilo da sua referência: uma forma só, simples, macia e com volume, que reconhece de longe. Cada um aparece como ícone do app, como selo e pequeno. Embaixo, os avatares no mesmo estilo.</p>
+<p class="lead">O “C” com o bago, agora com a videira. Faz sentido com o próprio Kardec: nos Prolegômenos d’O Livro dos Espíritos, os Espíritos pedem a cepa no cabeçalho do livro, “o emblema do trabalho do Criador”: <em>o corpo é a cepa; o espírito é o licor; a alma é o bago</em>. O C é a cepa, o ponto é o bago.</p>
 <div id="cams"></div>
-<section class="cam av"><h2>Avatares</h2><h3>Para a pessoa escolher no perfil</h3><div class="avs" id="avs"></div></section>
-<p class="nota">Prévia de estudo: nada mudou no app. Escolha um caminho (A, B, C ou D) e eu refino forma, cor e proporção antes de aplicar.</p>
+<section class="cam av"><h2>Avatares</h2><h3>Símbolos espíritas para a pessoa escolher</h3><div class="avs" id="avs"></div></section>
+<p class="nota">Prévia de estudo: nada mudou no app. Escolha a versão do símbolo (1, 2 ou 3) e me diga se algum avatar não ficou claro.</p>
 <script>
 /* volume "inflado": o desenho chapado ganha relevo pela luz (desfoque do contorno vira altura) */
 let nF = 0;
@@ -99,29 +99,56 @@ const SIMB = {
 SIMB.A = cor => { const f = puff(cor); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${cor}" filter="url(#${f.id})">
   ${bola(102, 140, 31)}${bola(150, 140, 31)}${bola(198, 140, 31)}${bola(126, 190, 31)}${bola(174, 190, 31)}${bola(150, 240, 31)}
   <rect x="143" y="62" width="14" height="60" rx="7"/>${gota(150, 86, 58, 74, 27)}</g></svg>`; };
+/* folha de videira: três lóbulos (gotas) saindo da mesma base */
+// folha de videira de verdade: cinco lóbulos e o recorte na base, onde entra o talo
+const FOLHA = 'M0 0 C-30 -2 -66 -20 -68 -54 C-54 -52 -46 -60 -44 -74 C-30 -68 -16 -80 -9 -100 Q0 -108 9 -100 C16 -80 30 -68 44 -74 C46 -60 54 -52 68 -54 C66 -20 30 -2 0 0 Z';
+const folha = (x, y, ang, t = 1) => `<g transform="translate(${x} ${y}) rotate(${ang}) scale(${t})"><rect x="-5" y="-6" width="10" height="26" rx="5"/><path d="${FOLHA}"/></g>`;
+/* gavinha: o fio enrolado da videira */
+const gavinha = (x, y, cor, s = 1) => `<path d="M${x} ${y} c${22*s} ${6*s} ${46*s} ${-4*s} ${50*s} ${-28*s} c${3*s} ${-20*s} ${-14*s} ${-34*s} ${-30*s} ${-28*s} c${-14*s} ${5*s} ${-14*s} ${24*s} ${0} ${27*s} c${9*s} ${2*s} ${15*s} ${-6*s} ${12*s} ${-13*s}" fill="none" stroke="${cor}" stroke-width="${11*s}" stroke-linecap="round"/>`;
+const ARCO = cor => `<path d="M206 96 A84 84 0 1 0 206 204" fill="none" stroke="${cor}" stroke-width="42" stroke-linecap="round"/>`;
+/* folha simples (amêndoa) com nervura, saindo da ponta de cima do C; e o "bago" no meio da abertura */
+const FOLHA_C = cor => `<g transform="translate(206 98) rotate(38)"><path d="M0 0 C 26 -18 40 -56 30 -102 C -10 -84 -30 -46 -16 -10 Z"/></g>`;
+const NERVURA = `<path d="M206 98 C 222 80 238 50 232 18" transform="rotate(0)" fill="none" stroke="#b9861c" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>`;
+const GAV = cor => `<path d="M200 104 c -10 -22 -36 -30 -52 -18 c -14 11 -6 32 10 30 c 10 -1 12 -12 4 -16" fill="none" stroke="${cor}" stroke-width="10" stroke-linecap="round"/>`;
+const VERS = {
+  1: cor => { const f = puff(cor); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${cor}" filter="url(#${f.id})">${ARCO(cor)}${FOLHA_C(cor)}${bola(212, 152, 28)}</g></svg>`; },
+  2: cor => { const f = puff(cor); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${cor}" filter="url(#${f.id})">${ARCO(cor)}${FOLHA_C(cor)}${GAV(cor)}${bola(212, 152, 28)}</g></svg>`; },
+  3: cor => { const f = puff(cor); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${cor}" filter="url(#${f.id})">${ARCO(cor)}${FOLHA_C(cor)}${GAV(cor)}${bola(196, 142, 17)}${bola(232, 142, 17)}${bola(214, 174, 17)}</g></svg>`; }
+};
 const CAMINHOS = [
-  ['A', 'Cacho', 'O fruto da videira: bagos redondos e uma folha. Fica simpático e lembra direto a “cepa”.'],
-  ['B', 'Broto', 'Um caule com duas folhas se abrindo e um botão no alto. Fala de crescimento e renovação, bem simples.'],
-  ['C', 'Livro e luz', 'Duas páginas abertas e uma luz redonda acima. Une o livro com a ideia de esclarecimento.'],
-  ['D', 'C de Cepa', 'Um “C” grosso com um bago na ponta. É o mais “marca”: monograma que funciona em qualquer tamanho.']
+  ['1', 'C + folha', 'Uma folha brota da ponta de cima do C, como um ramo novo da cepa. O bago fica no meio da abertura. É o mais limpo.'],
+  ['2', 'C + folha + gavinha', 'Junto da folha, o fio enrolado que só a videira tem (a gavinha). É o que mais diz “videira”, sem pesar.'],
+  ['3', 'C + folha + gavinha + cacho', 'Igual à 2, mas com um pequeno cacho de três bagos no lugar de um. Mais uva; pequeno, perde um pouco de clareza.']
 ];
 document.getElementById('cams').innerHTML = CAMINHOS.map(([k, nome, txt]) => `<section class="cam">
-  <h2>Caminho ${k}</h2><h3>${nome}</h3><p>${txt}</p>
-  <div class="vitrine"><div class="icone">${SIMB[k]('#F2C94C')}</div>
-    <div class="lado"><div class="selo">${SIMB[k]('#F2C94C')}</div></div>
-    <div><div class="mini"><div class="m">${SIMB[k]('#F2C94C')}</div><div><b>Cepa</b><small>ícone pequeno, como na tela do celular</small></div></div>
-      <div class="ass">${SIMB[k]('#F2C94C')}<b>Cepa</b></div></div></div></section>`).join('');
+  <h2>Versão ${k}</h2><h3>${nome}</h3><p>${txt}</p>
+  <div class="vitrine"><div class="icone">${VERS[k]('#F2C94C')}</div>
+    <div class="lado"><div class="selo">${VERS[k]('#F2C94C')}</div></div>
+    <div><div class="mini"><div class="m">${VERS[k]('#F2C94C')}</div><div><b>Cepa</b><small>ícone pequeno, como na tela do celular</small></div></div>
+      <div class="ass">${VERS[k]('#F2C94C')}<b>Cepa</b></div></div></div></section>`).join('');
 
-/* avatares no mesmo estilo: símbolo em ouro claro sobre círculos nas cores das obras */
+/* avatares: símbolos do espiritismo, cada um com o nome */
+const S = (c, corpo, extra = '', o = {}) => { const f = puff(c, o); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})">${corpo}</g>${extra}</svg>`; };
+const ESCURO = '#3b2a12';
+const mao = (c, girar = 0) => `<g transform="rotate(${girar} 150 160)"><rect x="96" y="132" width="108" height="104" rx="44"/>
+  <rect x="98" y="66" width="24" height="96" rx="12"/><rect x="126" y="50" width="24" height="110" rx="12"/><rect x="154" y="54" width="24" height="106" rx="12"/><rect x="182" y="72" width="22" height="90" rx="11"/>
+  <rect x="66" y="128" width="24" height="76" rx="12" transform="rotate(-38 78 166)"/></g>`;
 const AV = [
-  ['Pomba', '#2C4FA6', c => { const f = puff(c, {altura: 6}); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})">${gota(58, 204, 72, 126, 46, .3)}${bola(214, 122, 32)}${gota(150, 166, -22, 92, 34)}<path d="M242 112 l30 10 -30 10z"/></g></svg>`; }],
-  ['Livro', '#1F6F8C', c => SIMB.C(c).replace(/<circle[^>]*\/>/, '')],
-  ['Coração', '#8C1F3F', c => { const f = puff(c); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})"><path d="M150 244 C96 204 58 172 58 128 C58 98 80 76 108 76 C128 76 142 88 150 104 C158 88 172 76 192 76 C220 76 242 98 242 128 C242 172 204 204 150 244 Z"/></g></svg>`; }],
-  ['Estrela', '#3a3f6e', c => { const f = puff(c); const pts = Array.from({length: 10}, (_, i) => { const a = Math.PI / 5 * i - Math.PI / 2, r = i % 2 ? 46 : 104; return `${150 + Math.cos(a) * r} ${158 + Math.sin(a) * r}`; }).join(' L'); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})" stroke="${c}" stroke-width="22" stroke-linejoin="round"><path d="M${pts} Z"/></g></svg>`; }],
-  ['Sol', '#B5782A', c => { const f = puff(c); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})">${bola(150, 150, 50)}${Array.from({length: 8}, (_, i) => gota(150, 150, i * 45 + 22.5, 112, 20, .6)).join('')}</g></svg>`; }],
-  ['Chama', '#7a2a1c', c => { const f = puff(c); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})">${gota(150, 64, 180, 140, 58, .05)}</g></svg>`; }],
-  ['Árvore', '#2F7D48', c => { const f = puff(c); return `<svg viewBox="0 0 300 300"><defs>${f.defs}</defs><g fill="${c}" filter="url(#${f.id})"><rect x="138" y="160" width="24" height="92" rx="12"/>${bola(150, 100, 54)}${bola(104, 146, 44)}${bola(196, 146, 44)}</g></svg>`; }],
-  ['Uva', '#5f0321', c => SIMB.A(c)]
+  ['Boina e óculos do Chico', '#2C4FA6', c => { const f = puff(c), g = puff(ESCURO, {brilho: 1.6, sombra: false}); return `<svg viewBox="0 0 300 300"><defs>${f.defs}${g.defs}</defs>
+      <g fill="${c}" filter="url(#${f.id})"><ellipse cx="150" cy="108" rx="96" ry="40"/><circle cx="150" cy="66" r="11"/><rect x="66" y="118" width="168" height="16" rx="8"/>
+      <circle cx="104" cy="196" r="40"/><circle cx="196" cy="196" r="40"/><rect x="132" y="184" width="36" height="12" rx="6"/></g>
+      <g fill="${ESCURO}" filter="url(#${g.id})"><circle cx="104" cy="196" r="29"/><circle cx="196" cy="196" r="29"/></g></svg>`; }],
+  ['Mão da caridade', '#8C1F3F', c => S(c, mao(c), `<path transform="translate(150 188) scale(.26) translate(-150 -160)" fill="#c0392b" d="M150 244 C96 204 58 172 58 128 C58 98 80 76 108 76 C128 76 142 88 150 104 C158 88 172 76 192 76 C220 76 242 98 242 128 C242 172 204 204 150 244 Z"/>`)],
+  ['Cepa de Kardec', '#5f0321', c => S(c, `${bola(102, 152, 30)}${bola(150, 152, 30)}${bola(198, 152, 30)}${bola(126, 200, 30)}${bola(174, 200, 30)}${bola(150, 248, 30)}<rect x="143" y="70" width="14" height="66" rx="7"/>${folha(152, 92, 50, .62)}`)],
+  ['O Livro dos Espíritos', '#1F6F8C', c => S(c, `<path d="M146 236 C120 214 86 208 50 214 Q40 216 40 206 L40 120 Q40 110 50 108 C88 102 122 110 146 132 Z"/><path d="M154 236 C180 214 214 208 250 214 Q260 216 260 206 L260 120 Q260 110 250 108 C212 102 178 110 154 132 Z"/>`)],
+  ['Água fluidificada', '#2C6FA6', c => S(c, `<path d="M92 70 L208 70 L192 246 Q190 258 178 258 L122 258 Q110 258 108 246 Z" fill="none" stroke="${c}" stroke-width="18" stroke-linejoin="round"/><path d="M104 150 L196 150 L188 240 L112 240 Z"/>`, `<g fill="#fff"><path d="M226 54 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7z"/><circle cx="246" cy="118" r="5"/></g>`)],
+  ['Lamparina da fé', '#B5782A', c => S(c, `<ellipse cx="168" cy="206" rx="78" ry="36"/><path d="M104 196 L56 176 Q46 172 52 184 L96 218 Z"/><path d="M240 192 C276 186 278 236 238 226" fill="none" stroke="${c}" stroke-width="14" stroke-linecap="round"/><rect x="136" y="236" width="64" height="20" rx="9"/>${gota(52, 182, 0, 92, 26, .1)}`)],
+  ['Pomba da paz', '#3a3f6e', c => S(c, `${gota(58, 204, 72, 126, 46, .3)}${bola(214, 122, 32)}${gota(150, 166, -22, 92, 34)}<path d="M242 112 l30 10 -30 10z"/>`)],
+  ['Lápis da psicografia', '#2F7D48', c => S(c, `<g transform="rotate(-42 150 150)"><rect x="126" y="40" width="48" height="170" rx="10"/><path d="M126 206 L174 206 L150 262 Z"/><rect x="126" y="30" width="48" height="30" rx="12"/></g>`)],
+  ['Nosso Lar', '#7a2a1c', c => S(c, `<path d="M58 142 L150 62 L242 142 Q248 150 238 152 L62 152 Q52 150 58 142 Z"/><rect x="82" y="140" width="136" height="104" rx="14"/><rect x="190" y="70" width="22" height="50" rx="6"/>`, `<rect x="134" y="186" width="32" height="58" rx="10" fill="${ESCURO}" opacity=".55"/><circle cx="150" cy="118" r="10" fill="#fff" opacity=".85"/>`)],
+  ['Passe', '#1F6F8C', c => S(c, `<g transform="translate(0 -36)">${mao(c, 180)}</g>${gota(118, 250, 180, 2, 9)}${bola(112, 250, 10)}${bola(150, 262, 11)}${bola(188, 250, 10)}`)],
+  ['Fora da caridade não há salvação', '#8C1F3F', c => S(c, `<path d="M150 248 C96 208 58 176 58 132 C58 102 80 80 108 80 C128 80 142 92 150 108 C158 92 172 80 192 80 C220 80 242 102 242 132 C242 176 204 208 150 248 Z"/>`)],
+  ['Estetoscópio do Dr. Bezerra', '#2F7D48', c => S(c, `<path d="M92 52 L92 120 C92 168 122 190 150 190 C178 190 208 168 208 120 L208 52" fill="none" stroke="${c}" stroke-width="16" stroke-linecap="round"/><path d="M150 190 L150 220 C150 250 186 256 212 238" fill="none" stroke="${c}" stroke-width="16" stroke-linecap="round"/>${bola(92, 52, 14)}${bola(208, 52, 14)}${bola(222, 226, 30)}`)]
 ];
 document.getElementById('avs').innerHTML = AV.map(([n, fundo, f]) => `<figure><div class="c" style="background:radial-gradient(circle at 32% 24%,color-mix(in srgb,${fundo} 70%,#fff),${fundo} 60%)">${f('#FFE7A3')}</div><figcaption>${n}</figcaption></figure>`).join('');
 </script>
