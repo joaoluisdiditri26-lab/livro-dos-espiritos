@@ -1,0 +1,11 @@
+# Carteiro da Cepa (Cloudflare Workers): manda os lembretes diários a cada minuto.
+name = "cepa-carteiro"
+main = "carteiro.js"
+compatibility_date = "2024-09-23"
+workers_dev = false
+
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true
