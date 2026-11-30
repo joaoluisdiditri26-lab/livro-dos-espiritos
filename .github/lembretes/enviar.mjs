@@ -36,7 +36,7 @@ if (!cfg) {
   console.log('Chaves de envio criadas.');
 }
 await db.doc('publico/vapid').set({chave: cfg.publica}, {merge: true});
-webpush.setVapidDetails('https://joaoluisdiditri26-lab.github.io/livro-dos-espiritos/', cfg.publica, cfg.privada);
+webpush.setVapidDetails('https://cepa.app.br/', cfg.publica, cfg.privada);
 
 const agora = new Date();
 const local = fuso => {

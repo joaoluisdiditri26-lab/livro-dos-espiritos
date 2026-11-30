@@ -1469,7 +1469,7 @@ function ligarCartoes(alvo, deOnde) {
 async function compartilhar(it, bid) {
   const B = BK[bid];
   const texto = `${B.titulo} — ${rotulo(it)}\n\n` + it.b.map(([t, x]) => t === 'k' ? `Comentário de Kardec: ${x}` : x).join('\n\n') + '\n\nAllan Kardec · lido na Cepa';
-  const url = 'https://joaoluisdiditri26-lab.github.io/livro-dos-espiritos/';
+  const url = 'https://cepa.app.br/';
   try { if (navigator.share) { await navigator.share({title: `${B.sig} · ${rotulo(it)}`, text: texto, url}); return; } }
   catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(texto + '\n' + url); avisar('Texto copiado. É só colar onde quiser.'); }
@@ -1922,7 +1922,7 @@ function abrirReflexao(id) {
 }
 
 /* ---------- compartilhar: texto ou card com a cor da obra ---------- */
-const URL_APP = 'https://joaoluisdiditri26-lab.github.io/livro-dos-espiritos/';
+const URL_APP = 'https://cepa.app.br/';
 function textoParaEnviar(m) {
   const it = itemDe(m.bid, m.k), B = BK[m.bid];
   return `“${m.txt.replace(/\n+/g, ' ')}”\n\n— Allan Kardec, ${B.titulo}${it ? ` (${rotulo(it)})` : ''}`;
