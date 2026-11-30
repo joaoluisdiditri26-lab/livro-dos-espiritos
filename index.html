@@ -2130,14 +2130,18 @@ async function desativarLembrete() {
   try { const reg = await navigator.serviceWorker.getRegistration('./'); const s = reg && await reg.pushManager.getSubscription(); if (s) await s.unsubscribe(); } catch (_) {}
   lembrete = null; gravaLembrete();
 }
+// no app instalado não tem barra de endereço: a permissão fica nas informações do app
+const COMO_LIBERAR = () => (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true)
+  ? 'Para liberar: segure o dedo no ícone da Cepa na tela inicial → Informações do app (ⓘ) → Notificações → ligue “Permitir notificações”. Depois volte aqui e toque em Adicionar lembrete de novo.'
+  : 'Para liberar: toque no ícone à esquerda do endereço do site (lá em cima) → Permissões → Notificações → Permitir. Depois toque em Adicionar lembrete de novo.';
 const ERRO_LEMBRETE = {
   ios: 'No iPhone, os lembretes funcionam com a Cepa instalada na tela de início: no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Abra a Cepa por lá e ative aqui.',
   nao: 'Este navegador não aceita notificações. Abra a Cepa pelo Chrome e tente de novo.',
-  negado: 'As notificações estão bloqueadas para a Cepa neste navegador. Para liberar: toque no ícone à esquerda do endereço do site (lá em cima) → Permissões → Notificações → Permitir. Depois toque em Adicionar lembrete de novo.',
+  get negado() { return 'As notificações estão bloqueadas para a Cepa. ' + COMO_LIBERAR(); },
   servidor: 'Os lembretes ainda estão sendo preparados. Tente de novo mais tarde.',
   rede: 'Sem internet agora (ou a conexão está lenta). Conecte e tente de novo.',
   sw: 'O app ainda está se preparando neste celular. Espere um minutinho com a internet ligada e tente de novo.',
-  permissao: 'O navegador não mostrou o pedido de permissão. Para liberar: toque no ícone à esquerda do endereço do site (lá em cima) → Permissões → Notificações → Permitir. Depois toque em Adicionar lembrete de novo.',
+  get permissao() { return 'O celular não mostrou o pedido de permissão. ' + COMO_LIBERAR(); },
   push: 'Este navegador não conseguiu ativar as notificações. Tente pelo Google Chrome, com a internet ligada.'
 };
 const dois = n => String(n).padStart(2, '0');
