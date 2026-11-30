@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Cepa · avatares (prévia)</title>
+<style>
+/* VOICE everyday, calmo; ícones para um público espírita mais velho
+   IDEA cada símbolo dito com poucos traços, legível no tamanho de uma foto de perfil
+   PICTURE os 5 símbolos aprovados, em dois estilos lado a lado: ouro com volume e traço fino
+   COLOUR vinho da Cepa e as cores das obras como fundo; ouro #F2C94C / creme #FFE7A3
+   TYPE Literata + Inter
+   LAYOUT uma linha por símbolo: nome, as duas versões grandes e a prévia pequena no perfil */
+@font-face{font-family:Literata;src:url(../fontes/literata.woff) format('woff');font-weight:200 900}
+@font-face{font-family:Inter;src:url(../fontes/inter.woff) format('woff');font-weight:100 900}
+:root{--bg:#121011;--ink:#f3ece6;--soft:#b9aea8;--line:#2b2426;--ouro:#F2C94C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding:24px max(5vw,16px) 80px}
+h1{font:600 32px/1.1 Literata,Georgia,serif;margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 22px;max-width:640px}
+.logo{display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;background:#5f0321;margin:0 0 26px}
+.logo svg{width:72px;height:72px;flex:none}
+.logo b{font:600 38px/1 Literata,Georgia,serif;color:#fff}
+.logo small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.08em;color:var(--ouro);text-transform:uppercase;margin-bottom:4px}
+.it{border-top:1px solid var(--line);padding:22px 0}
+.it h2{font:600 22px/1.2 Literata,Georgia,serif;margin:0 0 4px}
+.it p{color:var(--soft);margin:0 0 14px;font-size:15px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vs figure{margin:0;text-align:center}
+.c{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -8px 18px rgba(0,0,0,.2),0 10px 24px rgba(0,0,0,.35)}
+.c svg{width:72%;height:72%}
+figcaption{font:600 13px Inter,sans-serif;color:var(--soft);margin-top:8px}
+.perfil{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--soft);font-size:13px}
+.perfil .c{width:44px;flex:none;box-shadow:none}
+@media (min-width:700px){.vs{grid-template-columns:repeat(2,240px)}}
+</style>
+</head>
+<body>
+<h1>Avatares, novas versões</h1>
+<p class="lead">Os cinco que você escolheu, redesenhados com mais detalhe e em dois estilos: <b>ouro com volume</b> (como a marca) e <b>traço</b> (mais leve e moderno). Embaixo de cada um, como fica pequeno no perfil.</p>
+<div class="logo" id="logo"></div>
+<div id="lista"></div>
+<script>
+let nF = 0;
+function puff(cor, {altura = 5, brilho = 1.05, sombra = true} = {}) {
+  const id = 'p' + (++nF);
+  return {id, defs: `<filter id="${id}" x="-25%" y="-25%" width="150%" height="160%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="${altura}" result="b"/>
+    <feDiffuseLighting in="b" surfaceScale="${altura * 1.2}" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>
+    <feComposite in="d" in2="SourceAlpha" operator="in" result="d2"/>
+    <feBlend in="SourceGraphic" in2="d2" mode="multiply" result="base"/>
+    <feSpecularLighting in="b" surfaceScale="${altura * 1.3}" specularConstant="${brilho}" specularExponent="30" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="58"/></feSpecularLighting>
+    <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+    <feComposite in="base" in2="s2" operator="arithmetic" k2="1" k3=".7" result="luz"/>
+    ${sombra ? `<feGaussianBlur in="SourceAlpha" stdDeviation="8" result="sb"/><feOffset in="sb" dy="10" result="so"/><feFlood flood-color="#000" flood-opacity=".32"/><feComposite in2="so" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="luz"/></feMerge>` : ''}
+  </filter>`};
+}
+const svg = (defs, corpo) => `<svg viewBox="0 0 300 300" aria-hidden="true"><defs>${defs}</defs>${corpo}</svg>`;
+const OURO = '#FFE3A0', ESC = '#3b2a12';
+
+/* ---------- logo aprovada (versão 2) ---------- */
+(() => { const f = puff('#F2C94C', {altura: 7, brilho: 1.1}); document.getElementById('logo').innerHTML = svg(f.defs, `<g fill="#F2C94C" filter="url(#${f.id})">
+  <path d="M206 96 A84 84 0 1 0 206 204" fill="none" stroke="#F2C94C" stroke-width="42" stroke-linecap="round"/>
+  <g transform="translate(206 98) rotate(38)"><path d="M0 0 C 26 -18 40 -56 30 -102 C -10 -84 -30 -46 -16 -10 Z"/></g>
+  <path d="M200 104 c -10 -22 -36 -30 -52 -18 c -14 11 -6 32 10 30 c 10 -1 12 -12 4 -16" fill="none" stroke="#F2C94C" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="212" cy="152" r="28"/></g>`) + '<div><small>Marca aprovada · versão 2</small><b>Cepa</b></div>'; })();
+
+/* ---------- desenhos ---------- */
+// mão vista de frente, dedos juntos e polegar aberto (usada no passe)
+const MAO = `<path d="M100 236 C92 206 92 176 96 150 L96 92 C96 80 112 80 112 92 L112 140 L114 72 C114 60 132 60 132 72 L132 138 L136 64 C136 52 154 52 154 64 L154 138 L158 76 C158 64 176 64 176 76 L176 150 L196 118 C204 106 220 114 212 128 L184 196 C176 220 160 236 140 236 Z"/>`;
+// mão de lado, palma para baixo (o gesto do passe): punho à esquerda, dedos à direita, polegar por baixo
+const MAO_LADO = `<path d="M30 112 C64 94 104 86 146 88 L246 96 C262 98 262 118 246 120 L196 122 L236 132 C250 136 246 154 232 152 L176 146 C160 154 142 156 124 152 L132 160 C140 168 132 180 120 174 L96 158 C72 152 50 146 30 146 Z"/>`;
+const CORACAO = 'M150 244 C96 204 58 172 58 128 C58 98 80 76 108 76 C128 76 142 88 150 104 C158 88 172 76 192 76 C220 76 242 98 242 128 C242 172 204 204 150 244 Z';
+const D = {
+  chico: {
+    nome: 'Boina e óculos do Chico', fundo: '#2C4FA6',
+    txt: 'A boina caída para o lado e os óculos escuros redondos, do jeito que todo mundo lembra.',
+    a: () => { const f = puff(OURO), g = puff('#1c140a', {brilho: 1.8, sombra: false, altura: 4}); return svg(f.defs + g.defs, `
+      <g fill="${OURO}" filter="url(#${f.id})">
+        <path transform="rotate(-9 150 112)" d="M58 128 C52 92 98 64 152 64 C206 64 250 90 244 124 C242 138 226 140 210 134 C176 124 124 124 90 136 C72 142 60 140 58 128 Z"/>
+        <rect x="144" y="44" width="12" height="24" rx="6" transform="rotate(-9 150 112)"/>
+        <circle cx="102" cy="196" r="44"/><circle cx="198" cy="196" r="44"/><path d="M138 186 Q150 176 162 186" fill="none" stroke="${OURO}" stroke-width="12" stroke-linecap="round"/>
+        <rect x="40" y="188" width="22" height="10" rx="5"/><rect x="238" y="188" width="22" height="10" rx="5"/></g>
+      <g fill="#1c140a" filter="url(#${g.id})"><circle cx="102" cy="196" r="32"/><circle cx="198" cy="196" r="32"/></g>
+      <g fill="#fff" opacity=".55"><ellipse cx="90" cy="184" rx="9" ry="5" transform="rotate(-30 90 184)"/><ellipse cx="186" cy="184" rx="9" ry="5" transform="rotate(-30 186 184)"/></g>`); },
+    b: () => svg('', `<g fill="none" stroke="${OURO}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <path transform="rotate(-9 150 112)" d="M58 128 C52 92 98 64 152 64 C206 64 250 90 244 124 C242 138 226 140 210 134 C176 124 124 124 90 136 C72 142 60 140 58 128 Z"/><path d="M150 64 v-16" transform="rotate(-9 150 112)"/>
+        <circle cx="102" cy="196" r="40"/><circle cx="198" cy="196" r="40"/><path d="M142 188 Q150 180 158 188M62 192 h-16M238 192 h16"/></g>
+      <g fill="${OURO}" opacity=".9"><circle cx="102" cy="196" r="26"/><circle cx="198" cy="196" r="26"/></g>`)
+  },
+  mao: {
+    nome: 'Mão da caridade', fundo: '#8C1F3F',
+    txt: 'Uma mão aberta que oferece um coração: dar de si, sem esperar nada em troca.',
+    a: () => { const f = puff(OURO), g = puff('#E0566F', {altura: 5}); return svg(f.defs + g.defs, `
+      <g fill="${OURO}" filter="url(#${f.id})"><path d="M36 214 C60 204 84 202 104 206 L150 214 C164 216 166 234 150 236 L118 236 L192 240 C214 240 236 226 258 204 C268 194 282 206 274 218 C250 252 220 270 186 270 L104 270 C80 270 58 264 36 256 Z"/></g>
+      <g fill="#E0566F" filter="url(#${g.id})"><path transform="translate(150 112) scale(.5) translate(-150 -160)" d="${CORACAO}"/></g>
+      <g fill="${OURO}" opacity=".9"><circle cx="86" cy="96" r="5"/><circle cx="222" cy="84" r="6"/><circle cx="208" cy="150" r="4"/></g>`); },
+    b: () => svg('', `<g fill="none" stroke="${OURO}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M36 214 C60 204 84 202 104 206 L150 214 C164 216 166 234 150 236 L118 236 M150 236 L192 240 C214 240 236 226 258 204 C268 194 282 206 274 218 C250 252 220 270 186 270 L104 270 C80 270 58 264 36 256"/>
+        <path transform="translate(150 112) scale(.5) translate(-150 -160)" stroke-width="22" d="${CORACAO}"/></g>`)
+  },
+  agua: {
+    nome: 'Água fluidificada', fundo: '#2C6FA6',
+    txt: 'O copo d’água com a luz descendo sobre ela, como na prece antes de beber.',
+    a: () => { const f = puff(OURO, {altura: 4}), g = puff('#9fd3f5', {altura: 6, sombra: false}); return svg(f.defs + g.defs, `
+      <g fill="#9fd3f5" filter="url(#${g.id})"><path d="M106 162 L194 162 L186 248 Q184 258 174 258 L126 258 Q116 258 114 248 Z"/></g>
+      <g fill="none" stroke="${OURO}" stroke-width="13" stroke-linejoin="round" filter="url(#${f.id})"><path d="M92 112 L208 112 L192 252 Q190 266 176 266 L124 266 Q110 266 108 252 Z"/></g>
+      <g fill="${OURO}"><path d="M150 22 l9 26 26 9 -26 9 -9 26 -9 -26 -26 -9 26 -9z"/><path d="M92 50 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" opacity=".85"/><path d="M212 56 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z" opacity=".85"/></g>
+      <path d="M128 178 Q132 210 128 238" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>`); },
+    b: () => svg('', `<g fill="none" stroke="${OURO}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M92 112 L208 112 L192 252 Q190 266 176 266 L124 266 Q110 266 108 252 Z"/><path d="M106 166 C126 156 140 176 160 166 C176 158 186 162 196 166"/>
+        <path d="M150 30 v40M126 44 l10 18M174 44 l-10 18"/></g>`)
+  },
+  lapis: {
+    nome: 'Lápis da psicografia', fundo: '#2F7D48',
+    txt: 'O lápis escrevendo numa folha, como o Chico psicografava as mensagens.',
+    a: () => { const f = puff(OURO, {altura: 4}), g = puff('#fbf4e6', {altura: 3}); return svg(f.defs + g.defs, `
+      <g fill="#fbf4e6" filter="url(#${g.id})"><path d="M58 92 L196 70 L226 244 L88 266 Z"/></g>
+      <g fill="none" stroke="#b8a888" stroke-width="7" stroke-linecap="round"><path d="M86 124 L180 110M90 152 L194 136M94 180 L170 168M98 208 L150 200"/></g>
+      <g filter="url(#${f.id})"><g transform="rotate(38 196 150)"><rect x="176" y="18" width="44" height="190" rx="8" fill="${OURO}"/><rect x="176" y="10" width="44" height="30" rx="12" fill="#E88A8A"/><rect x="176" y="34" width="44" height="12" fill="#cfd4d8"/><path d="M176 206 L220 206 L198 254 Z" fill="#f2d2a2"/><path d="M190 238 L206 238 L198 256 Z" fill="#3b2a12"/></g></g>
+      <path d="M150 200 c10 -8 18 4 28 -4" fill="none" stroke="#3b2a12" stroke-width="5" stroke-linecap="round"/>`); },
+    b: () => svg('', `<g fill="none" stroke="${OURO}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M58 92 L196 70 L226 244 L88 266 Z"/><path d="M90 140 L176 126M96 176 L150 168"/>
+        <g transform="rotate(38 196 150)"><path d="M178 20 h40 v186 l-20 46 l-20 -46 Z M178 206 h40"/></g></g>`)
+  },
+  passe: {
+    nome: 'Passe', fundo: '#1F6F8C',
+    txt: 'A mão estendida, de palma para baixo, sobre a pessoa, com a luz descendo em ondas suaves.',
+    a: () => { const f = puff(OURO, {altura: 4}); return svg(f.defs, `
+      <g fill="${OURO}" filter="url(#${f.id})">${MAO_LADO}</g>
+      <g fill="none" stroke="${OURO}" stroke-width="9" stroke-linecap="round" opacity=".95"><path d="M110 176 c9 11 -9 22 0 33 s-9 22 0 33"/><path d="M160 180 c9 11 -9 22 0 33 s-9 22 0 33"/><path d="M210 176 c9 11 -9 22 0 33 s-9 22 0 33"/></g>`); },
+    b: () => svg('', `<g fill="none" stroke="${OURO}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">${MAO_LADO.replace('<path ', '<path ')}
+        <path d="M110 176 c9 11 -9 22 0 33 s-9 22 0 33"/><path d="M160 180 c9 11 -9 22 0 33 s-9 22 0 33"/><path d="M210 176 c9 11 -9 22 0 33 s-9 22 0 33"/></g>`)
+  }
+};
+const circ = (fundo, conteudo, extra = '') => `<div class="c" style="background:radial-gradient(circle at 32% 24%,color-mix(in srgb,${fundo} 68%,#fff),${fundo} 62%);${extra}">${conteudo}</div>`;
+document.getElementById('lista').innerHTML = Object.values(D).map(x => `<section class="it"><h2>${x.nome}</h2><p>${x.txt}</p>
+  <div class="vs"><figure>${circ(x.fundo, x.a())}<figcaption>Ouro com volume</figcaption></figure><figure>${circ(x.fundo, x.b())}<figcaption>Traço</figcaption></figure></div>
+  <div class="perfil">${circ(x.fundo, x.a())}${circ(x.fundo, x.b())}<span>pequeno, como fica no topo do app</span></div></section>`).join('');
+</script>
+</body>
+</html>
