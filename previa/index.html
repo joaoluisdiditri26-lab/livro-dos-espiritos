@@ -435,6 +435,23 @@ html.tema-vt::view-transition-group(*){animation-duration:0s}
 .roda .rd-pad{height:88px}
 .roda .rd-i{scroll-snap-align:center;height:44px;display:grid;place-items:center;font:600 30px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);cursor:pointer;will-change:transform,opacity}
 .relogio .dp{position:relative;font:700 30px/1 Inter,system-ui,sans-serif;color:var(--ink);margin-top:-4px}
+.aulas .ex-a{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 12px}
+.aulas textarea{display:block;width:100%;font:18px/1.5 Literata,Georgia,serif;min-height:150px;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--panel);color:var(--ink);resize:vertical;margin:0 0 16px}
+.aulas textarea:focus{outline:none;border-color:var(--capa2);box-shadow:0 0 0 4px color-mix(in srgb,var(--capa2) 16%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips button{font:600 15px Inter,system-ui,sans-serif;color:var(--ink);min-height:44px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--cor,var(--capa2));border-color:var(--cor,var(--capa2));color:#fff}
+.aula-r{margin-top:26px;padding-top:20px;border-top:2px solid var(--line)}
+.aula-tit{display:block;width:100%;font:600 26px/1.2 Literata,Georgia,serif;color:var(--ink);background:none;border:0;border-bottom:1.5px dashed var(--line);padding:2px 0 4px;margin:2px 0 4px}
+.aula-tit:focus{outline:none;border-bottom-color:var(--capa2)}
+.aula-n{font:14px Inter,system-ui,sans-serif;color:var(--soft);margin:0 0 14px}
+.aula-ac{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 6px}
+.aula-ac .b{margin:0;font-size:15px;min-height:50px;padding:0 8px}
+.ac.tira{order:9}
+.salva{display:flex;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.salva>div{flex:1}
+.salva b{display:block;font:600 18px/1.3 Literata,Georgia,serif}
+.salva span{font:14px Inter,system-ui,sans-serif;color:var(--soft)}
 /* transições entre telas (View Transitions) */
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:var(--e-move)}
 ::view-transition-old(root){animation:vtSai .22s var(--e-sai) both}
@@ -475,7 +492,7 @@ html.volta::view-transition-new(root){animation-name:vtEntraV}
 <div class="pv"><button type="button" id="pvb">Prévia ▾</button>
   <div class="m" id="pvm" hidden>
     <p>Esta é só uma prévia. O login é simulado e nada é salvo de verdade.</p>
-    <p><b>Versão de 29/11, 21h40</b> · marca nova e avatares espíritas</p>
+    <p><b>Versão de 29/11, 22h00</b> · Aulas na prévia</p>
     <button data-pv="novo">Ver de novo como quem acabou de instalar</button>
     <button data-pv="volta">Ver como quem já usa (abertura do dia a dia)</button>
 
@@ -703,7 +720,7 @@ function mostrarInicio(semAnimar) {
     <h2 class="sec" style="--i:1">Estante</h2>
     <div class="armario v-${VARIANTE}" id="armario" style="--i:2"><div class="fileira">${LIVROS.map(lombadaHTML).join('')}<span class="apoio"></span></div><div class="prateleira"></div><p class="dica">Toque num livro para abrir</p></div>
     <h2 class="sec" style="--i:3">Meus estudos</h2>
-    <div class="estudos" style="--i:4"><a class="est larga" id="mts"><svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-8.5 8.5H6v-5z"/><path d="M4 21h16"/></svg><span>Minhas marcações</span><small>${destaques.length ? `${destaques.length} ${destaques.length === 1 ? 'trecho' : 'trechos'}` : 'Marque trechos nos livros'}</small></a><a class="est" id="favs"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a><a class="est"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM6 8h8M6 11h8M6 14h5"/></svg>Aulas</a></div>`;
+    <div class="estudos" style="--i:4"><a class="est larga" id="mts"><svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-8.5 8.5H6v-5z"/><path d="M4 21h16"/></svg><span>Minhas marcações</span><small>${destaques.length ? `${destaques.length} ${destaques.length === 1 ? 'trecho' : 'trechos'}` : 'Marque trechos nos livros'}</small></a><a class="est" id="favs"><svg viewBox="0 0 20 20"><path d="M10 1.8l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.7l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/></svg>Favoritas</a><a class="est" id="aulas"><svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM6 8h8M6 11h8M6 14h5"/></svg>Aulas</a></div>`;
   ligarTopoInicio();
   tela.querySelectorAll('.lombada').forEach(a => a.onclick = () => puxarLivro(a));
   if (um) $('#cont').onclick = e => abrirLivro(um[0], null, um[1].k, e.currentTarget);
@@ -715,6 +732,7 @@ function mostrarInicio(semAnimar) {
   $('#dia').onclick = e => abrirLivro('le', null, 'le:908', e.currentTarget);
   $('#favs').onclick = () => mostrarFavoritas();
   $('#mts').onclick = () => mostrarMarcacoes();
+  $('#aulas').onclick = () => mostrarAulas();
   // o índice da pesquisa é montado em segundo plano, sem atrasar nada na tela
   setTimeout(() => (window.requestIdleCallback || (f => f()))(() => Motor.preparar()), 1500);
   cordaNova = null;
@@ -880,9 +898,9 @@ function desenharLivro(bid, aba, k) {
   topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button><span style="margin-left:auto"></span><button class="circ" title="Tamanho da letra">Aa</button></div>
     <p class="ltit">${esc(B.titulo)}</p><p class="lsub">Allan Kardec · ${B.ano}</p>
     <div class="abas" id="abas"><span class="pilula"></span>${['ler', 'sumario'].map(t => `<button data-t="${t}" aria-pressed="${t === aba}">${t === 'ler' ? 'Ler' : 'Sumário'}</button>`).join('')}<button data-t="busca" aria-pressed="false">Buscar</button></div>`;
-  if (voltaBusca) { $('#vt').lastChild.textContent = 'Pesquisa'; } else if (voltaMarcacoes) { $('#vt').lastChild.textContent = voltaMarcacoes === 'favoritas' ? 'Favoritas' : 'Marcações'; }
+  if (voltaBusca) { $('#vt').lastChild.textContent = 'Pesquisa'; } else if (voltaMarcacoes) { $('#vt').lastChild.textContent = ({favoritas: 'Favoritas', aulas: 'Aulas'})[voltaMarcacoes] || 'Marcações'; }
   ligarAa(); esconderMenu();
-  $('#vt').onclick = () => { if (voltaBusca) voltarParaBusca(); else if (voltaMarcacoes) { const v = voltaMarcacoes; voltaMarcacoes = false; if (v === 'favoritas') mostrarFavoritas(); else mostrarMarcacoes(); } else if (viaEstante === bid && !RM) { viaEstante = null; guardarLivro(bid); } else voltarInicio(bid); };
+  $('#vt').onclick = () => { if (voltaBusca) voltarParaBusca(); else if (voltaMarcacoes) { const v = voltaMarcacoes; voltaMarcacoes = false; if (v === 'favoritas') mostrarFavoritas(); else if (v === 'aulas') mostrarAulas(); else mostrarMarcacoes(); } else if (viaEstante === bid && !RM) { viaEstante = null; guardarLivro(bid); } else voltarInicio(bid); };
   posPilula(false);
   topo.querySelectorAll('[data-t]').forEach(b => b.onclick = () => trocarAba(b.dataset.t));
   tela.className = 'band'; tela.style.setProperty('--cor', B.cor);
@@ -1238,7 +1256,7 @@ function ligarCartoes(alvo, deOnde) {
       const a = b.dataset.a, it = LIB[bid].itens.find(i => i.k === k);
       if (a === 'tudo') { $('.txt', c).classList.remove('corta'); b.remove(); }
       else if (a === 'abrir') {
-        if (deOnde) voltaBusca = deOnde(); else if (estado.tela === 'favoritas') voltaMarcacoes = 'favoritas';
+        if (deOnde) voltaBusca = deOnde(); else if (estado.tela === 'favoritas' || estado.tela === 'aulas') voltaMarcacoes = estado.tela;
         if (estado.tela === 'livro' && estado.bid === bid) { estado.k = k; trocarAba('ler'); }
         else abrirLivro(bid, null, k, c);
       }
@@ -1976,6 +1994,93 @@ function abrirLembrete() {
   v.onclick = e => { if (e.target === v) fechar(); };
   $('[data-a=fechar]', v).onclick = fechar;
   if (!RM) { v.animate([{background: 'rgba(20,0,8,0)'}, {background: 'rgba(20,0,8,.5)'}], {duration: 300}); sh.animate([{transform: 'translateY(100%)'}, {transform: 'none'}], {duration: 520, easing: 'cubic-bezier(.16,1,.3,1)'}); }
+}
+
+
+/* ================= aulas: do roteiro aos trechos das obras ================= */
+/* A pessoa escreve o roteiro (tema, objetivos, momentos). A pesquisa inteligente procura os trechos ligados
+   ao roteiro; a pessoa revisa, tira o que não servir e salva. Igual ao app, com a pesquisa nova por trás. */
+const PALAVRAS_DE_AULA = new Set('aula aulas tema temas objetivo objetivos abertura fechamento atividade atividades crianca criancas jovens turma momento momentos conversa historia perguntar pergunta roteiro dinamica explicar mostrar falar sobre vamos depois antes inicio final encerramento prece inicial'.split(' '));
+let aulas = (() => { try { return JSON.parse(localStorage.getItem('pv-aulas')) || []; } catch (_) { return []; } })();
+const gravaAulas = () => { try { localStorage.setItem('pv-aulas', JSON.stringify(aulas)); } catch (_) {} };
+let aula = null, rascAula = {r: '', k: 8, livro: ''};
+const tituloDe = r => { const t = (r.split('\n')[0].replace(/^\s*(tema|objetivo)s?\s*:\s*/i, '').split(/[.!?]/)[0].trim().slice(0, 70)) || 'Aula'; return t[0].toUpperCase() + t.slice(1); };
+async function mostrarAulas(semAnimar) {
+  const desenha = () => {
+    estado = {tela: 'aulas'};
+    topo.className = 'band'; topo.style.removeProperty('--cor');
+    topo.innerHTML = `<div class="linha"><button class="voltar" id="vt">${SVGVOLTA}Início</button></div><p class="ltit">Aulas</p><p class="lsub">Do seu roteiro aos trechos das obras, com a fonte de cada um</p>`;
+    $('#vt').onclick = () => trocar(() => { mostrarInicio(true); scrollTo(0, 0); }, true);
+    tela.className = 'band';
+    tela.innerHTML = `<div class="aulas entra">
+      <section class="montar" style="--i:0">
+        <h2 class="sec" style="margin-top:0">Montar uma aula</h2>
+        <p class="ex-a">Escreva o tema e os objetivos, do seu jeito. A Cepa procura nos livros os trechos ligados ao roteiro, para você revisar, tirar o que não servir e salvar.</p>
+        <textarea id="rt" rows="6" placeholder="Ex.: Tema: o perdão. Abertura com a história do filho pródigo. Depois, conversa sobre por que é difícil perdoar. Fechamento com uma prece.">${esc(rascAula.r)}</textarea>
+        <p class="lb-t">Procurar em</p>
+        <div class="chips" id="ch-l"><button data-l="" aria-pressed="${!rascAula.livro}">Todas as obras</button>${LIVROS.map(b => `<button data-l="${b.id}" style="--cor:${b.cor}" aria-pressed="${rascAula.livro === b.id}">${b.sig}</button>`).join('')}</div>
+        <p class="lb-t">Quantos trechos</p>
+        <div class="chips" id="ch-k">${[5, 8, 12].map(k => `<button data-k="${k}" aria-pressed="${rascAula.k === k}">${k}</button>`).join('')}</div>
+        <button class="b cta" id="go">Buscar trechos</button>
+        <p class="lb-msg" id="st" aria-live="polite"></p>
+      </section>
+      <div id="ar"></div><div id="sv"></div></div>`;
+    const rt = $('#rt'); rt.oninput = () => { rascAula.r = rt.value; };
+    tela.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { rascAula.livro = b.dataset.l; tela.querySelectorAll('[data-l]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    tela.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { rascAula.k = +b.dataset.k; tela.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    $('#go').onclick = montarAula;
+    pintarAula(); pintarSalvas();
+    if (!semAnimar) scrollTo(0, 0);
+    Motor.preparar();
+  };
+  if (semAnimar) desenha(); else trocar(desenha);
+}
+async function montarAula() {
+  const r = rascAula.r.trim(), st = $('#st'), g = $('#go');
+  if (r.length < 20) { st.textContent = 'Escreva um pouco mais do roteiro para eu ter o que analisar.'; st.classList.add('erro'); return; }
+  st.classList.remove('erro'); g.disabled = true; g.innerHTML = '<span class="spin"></span>Procurando nos livros…';
+  const q = semAcento(r).split(/[^a-z0-9]+/).filter(w => w && !PALAVRAS_DE_AULA.has(w)).join(' ');
+  const res = await Motor.consultar(q, {livre: true, limite: rascAula.k, livro: rascAula.livro || undefined});
+  await Promise.all([...new Set((res.resultados || []).map(x => x.livro))].map(carregar));
+  g.disabled = false; g.textContent = 'Buscar trechos';
+  const its = res.resultados || [];
+  if (!its.length) { st.textContent = 'Não achei trechos ligados a esse roteiro. Tente descrever o tema com outras palavras.'; st.classList.add('erro'); return; }
+  st.textContent = '';
+  aula = {titulo: tituloDe(r), roteiro: r, itens: its.map(x => ({k: x.k, bid: x.livro})), destaque: res.destaque || []};
+  pintarAula();
+  const ar = $('#ar'); if (ar) ar.scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'});
+}
+const textoDaAula = a => `${a.titulo}\n\n` + a.itens.map(x => { const it = itemDe(x.bid, x.k), B = BK[x.bid]; return it ? `${B.titulo} — ${rotulo(it)}\n\n` + it.b.map(([t, s]) => t === 'k' ? 'Comentário de Kardec: ' + s : s).join('\n\n') : ''; }).filter(Boolean).join('\n\n———\n\n');
+function salvarAulaAtual() { if (aula && aula.id) { aula.u = Date.now(); aulas = aulas.map(a => a.id === aula.id ? aula : a); gravaAulas(); pintarSalvas(); } }
+async function pintarAula() {
+  const ar = $('#ar'); if (!ar) return; if (!aula) { ar.innerHTML = ''; return; }
+  await Promise.all([...new Set(aula.itens.map(x => x.bid))].map(carregar));
+  const mk = marcador(aula.destaque), n = aula.itens.length;
+  ar.innerHTML = `<section class="aula-r">
+    <div class="aula-cab"><div><p class="lb-t" style="margin:0">Aula</p><input class="aula-tit" id="atit" value="${esc(aula.titulo)}" aria-label="Título da aula"><p class="aula-n">${n} ${n === 1 ? 'trecho' : 'trechos'}${aula.id ? ' · salva' : ''}</p></div></div>
+    <div class="aula-ac"><button class="b cta" id="asv"${aula.id ? ' disabled' : ''}>${aula.id ? 'Aula salva' : 'Salvar aula'}</button><button class="b" id="acp">Copiar aula</button><button class="b" id="acm">Compartilhar</button></div>
+    <div class="cartoes">${aula.itens.map((x, i) => cartaoResultado({k: x.k, livro: x.bid}, i, mk).replace('<div class="acoes">', `<div class="acoes"><button class="ac so-ico tira" data-tira="${i}" aria-label="Tirar da aula" title="Tirar da aula">${SVGX}</button>`)).join('')}</div></section>`;
+  ligarCartoes(ar);
+  ar.querySelectorAll('[data-tira]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); const i = +b.dataset.tira, tirado = aula.itens[i], c = b.closest('.res');
+    anim(c, [{opacity: 1}, {opacity: 0, transform: 'translateX(-24px)'}], {duration: 240}).then(() => {
+      aula.itens.splice(i, 1); salvarAulaAtual(); pintarAula();
+      avisarDesfazer('Trecho tirado da aula.', () => { aula.itens.splice(i, 0, tirado); salvarAulaAtual(); pintarAula(); });
+    });
+  }, true));
+  $('#atit').onchange = e => { aula.titulo = e.target.value.trim() || 'Aula'; salvarAulaAtual(); };
+  $('#asv').onclick = () => { if (aula.id) return; aula.id = Date.now().toString(36); aula.t = aula.u = Date.now(); aulas = [aula, ...aulas].slice(0, 30); gravaAulas(); pintarAula(); pintarSalvas(); avisar('Aula salva. Ela fica na lista “Aulas salvas”.'); };
+  $('#acp').onclick = async e => { try { await navigator.clipboard.writeText(textoDaAula(aula)); avisar('Aula copiada. É só colar onde quiser.'); } catch (_) { avisar('Não consegui copiar deste aparelho.'); } };
+  $('#acm').onclick = async () => { const t = textoDaAula(aula); try { if (navigator.share) { await navigator.share({title: aula.titulo, text: t}); return; } } catch (e) { if (e && e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(t); avisar('Aula copiada. É só colar onde quiser.'); } catch (_) {} };
+}
+function pintarSalvas() {
+  const sv = $('#sv'); if (!sv) return; if (!aulas.length) { sv.innerHTML = ''; return; }
+  sv.innerHTML = `<h2 class="sec">Aulas salvas</h2>` + aulas.map(a => `<div class="salva" data-id="${esc(a.id)}"><div><b>${esc(a.titulo)}</b><span>${new Date(a.t).toLocaleDateString('pt-BR')} · ${a.itens.length} ${a.itens.length === 1 ? 'trecho' : 'trechos'}</span></div><button class="ac" data-a="abrir">Abrir</button><button class="ac so-ico" data-a="apagar" aria-label="Apagar aula" title="Apagar aula">${ICO.tirar}</button></div>`).join('');
+  sv.querySelectorAll('.salva').forEach(el => el.onclick = e => {
+    const b = e.target.closest('[data-a]'); if (!b) return; const i = aulas.findIndex(a => a.id === el.dataset.id); if (i < 0) return;
+    if (b.dataset.a === 'abrir') { aula = aulas[i]; rascAula.r = aula.roteiro || ''; const rt = $('#rt'); if (rt) rt.value = rascAula.r; pintarAula(); $('#ar').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'}); }
+    else { const a = aulas[i]; aulas.splice(i, 1); gravaAulas(); if (aula && aula.id === a.id) aula = {...aula, id: undefined}; pintarSalvas(); pintarAula(); avisarDesfazer('Aula apagada.', () => { aulas.splice(i, 0, a); gravaAulas(); pintarSalvas(); }); }
+  });
 }
 
 /* ---------- menu da prévia ---------- */

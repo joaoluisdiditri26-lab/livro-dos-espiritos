@@ -321,9 +321,10 @@
     const top = lista[0];
     // 1–3 conceitos: todos precisam aparecer; 4 ou mais: pelo menos 3 em 4 (ou 60%)
     const minCob = G <= 3 ? .95 : G === 4 ? .7 : .58;
-    const confiavel = top.s >= (opc.minimo || 3.2) && top.cobN >= minCob;
+    // modo livre (roteiro de aula): o texto é longo, nenhum trecho cobre tudo; vale o que tiver mais ligação
+    const confiavel = opc.livre ? top.s >= 2 : top.s >= (opc.minimo || 3.2) && top.cobN >= minCob;
     if (!confiavel) return {resultados: [], assuntos: E.assuntos, correcoes: E.correcoes, vazio: true, fraco: true};
-    lista = lista.filter(x => x.s >= top.s * .18 && x.cobN >= Math.min(minCob, .34)).slice(0, opc.limite || 40);
+    lista = lista.filter(x => opc.livre ? x.s >= top.s * .2 : x.s >= top.s * .18 && x.cobN >= Math.min(minCob, .34)).slice(0, opc.limite || 40);
     const resultados = lista.map(x => {
       const rel = x.s / top.s;
       const nivel = rel >= .72 && x.cob >= .66 ? 3 : rel >= .42 ? 2 : 1;
