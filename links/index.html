@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://cepa.app.br/links/img/compartilhar.png">
 <meta property="og:url" content="https://cepa.app.br/links/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../icones/favicon-48.png">
-<link rel="apple-touch-icon" href="../icones/icone-apple-180.png">
+<link rel="icon" href="../icones/v2/favicon-48.png">
+<link rel="apple-touch-icon" href="../icones/v2/icone-apple-180.png">
 <link rel="preload" href="../fontes/literata.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face{font-family:Literata;src:url(../fontes/literata.woff) format('woff');font-weight:200 900;font-display:swap}
@@ -32,12 +32,14 @@ main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(env(
 
 /* topo */
 .marca{display:flex;flex-direction:column;align-items:center;text-align:center}
-.simbolo{position:relative;width:132px;height:132px;margin-bottom:6px;animation:chega 1.2s var(--entra) both, flutua 6s ease-in-out 1.2s infinite}
-.simbolo img{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.logotipo{display:flex;align-items:center;margin:0 0 4px;animation:flutua 6s ease-in-out 1.6s infinite}
+.logotipo img{display:block;height:min(128px,30vw);filter:drop-shadow(0 10px 22px rgba(0,0,0,.4))}
+.logotipo .c{width:min(128px,30vw);animation:chega 1.2s var(--entra) both}
+.logotipo .epa{width:min(192px,45vw);margin-left:calc(min(128px,30vw) * -.1);opacity:0;animation:epa .9s var(--entra) .55s forwards}
+@keyframes epa{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 @keyframes chega{from{opacity:0;transform:scale(.6) rotate(-18deg)}to{opacity:1;transform:none}}
 @keyframes flutua{50%{transform:translateY(-7px)}}
-h1{margin:0;font:700 54px/1 Literata,Georgia,serif;letter-spacing:-.02em;color:#fff}
-h1 span{display:inline-block;opacity:0;transform:translateY(18px);animation:letra .7s var(--entra) forwards}
+h1{margin:0}
 @keyframes letra{to{opacity:1;transform:none}}
 .lema{margin:12px 0 0;font:500 18px/1.45 Inter,system-ui,sans-serif;color:var(--creme);opacity:0;animation:aparece .8s var(--entra) .75s forwards;max-width:30ch}
 .lema b{color:var(--ouro2);font-weight:600}
@@ -136,8 +138,7 @@ footer a{color:var(--ouro2)}
 
 <main>
   <header class="marca">
-    <div class="simbolo"><img src="../icones/marca-simbolo-512.png" alt="Símbolo da Cepa: a letra C formando uma videira" width="132" height="132"></div>
-    <h1 aria-label="Cepa"><span>C</span><span>e</span><span>p</span><span>a</span></h1>
+    <h1 class="logotipo" aria-label="Cepa"><img class="c" src="../icones/v2/simbolo-512.png" alt=""><img class="epa" src="../icones/v2/epa.svg" alt=""></h1>
     <p class="lema">As cinco obras básicas de <b>Allan Kardec</b> no seu celular. Grátis e sem anúncios.</p>
   </header>
 
@@ -243,7 +244,6 @@ const PLAY_URL = '';
   }
 
   // título entra letra por letra
-  document.querySelectorAll('h1 span').forEach((s, i) => s.style.animationDelay = (.35 + i * .09) + 's');
 
 
   // iPhone: abre e fecha o passo a passo

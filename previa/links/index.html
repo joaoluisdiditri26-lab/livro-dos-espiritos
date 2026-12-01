@@ -44,6 +44,7 @@ h1{margin:0}
 @keyframes letra{to{opacity:1;transform:none}}
 .lema{margin:12px 0 0;font:500 18px/1.45 Inter,system-ui,sans-serif;color:var(--creme);opacity:0;animation:aparece .8s var(--entra) .75s forwards;max-width:30ch}
 .lema b{color:var(--ouro2);font-weight:600}
+.lema small{display:block;margin-top:6px;font-size:15px;color:var(--ouro);letter-spacing:.02em}
 @keyframes aparece{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* botões de link */
@@ -140,7 +141,7 @@ footer a{color:var(--ouro2)}
 <main>
   <header class="marca">
     <h1 class="logotipo" aria-label="Cepa"><img class="c" src="../../icones/v2/simbolo-512.png" alt=""><img class="epa" src="../../icones/v2/epa.svg" alt=""></h1>
-    <p class="lema">As cinco obras básicas de <b>Allan Kardec</b> no seu celular. Grátis e sem anúncios.</p>
+    <p class="lema">O estudo das obras básicas de Kardec <b>como você nunca viu</b>.<small>Grátis e sem anúncios</small></p>
   </header>
 
   <nav class="links" aria-label="Links da Cepa">
@@ -165,29 +166,16 @@ footer a{color:var(--ouro2)}
       <li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li>
       <li>Toque em <b>Adicionar à Tela de Início</b>. Pronto: a Cepa vira um app no seu iPhone.</li>
     </ol></div></div>
-    <a class="lk" href="#historia">
+    <a class="lk" href="#app">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-8-6.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4.5-4 8-8 11z"/></svg></span>
-      <span class="tx"><b>Conhecer a Cepa</b><small>A história do nome e o que tem no app</small></span>
+      <span class="tx"><b>Conhecer a Cepa</b><small>Veja tudo o que o app faz</small></span>
       <svg class="seta" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
     </a>
   </nav>
 
-  <section id="historia" class="rv">
-    <span class="olho">Por que Cepa?</span>
-    <h2>O nome veio do próprio Livro dos Espíritos</h2>
-    <p>Nos Prolegômenos, os Espíritos pedem a Kardec que coloque no começo do livro o desenho de uma cepa, o tronco da videira:</p>
-    <blockquote>Porás no cabeçalho do livro a cepa que te desenhamos, porque é o emblema do trabalho do Criador. [...] O corpo é a cepa; o espírito é o licor; a alma ou espírito ligado à matéria é o bago.<cite>O Livro dos Espíritos, Prolegômenos</cite></blockquote>
-    <div class="videira">
-      <div><b>Cepa</b><small>o corpo</small></div>
-      <div><b>Licor</b><small>o espírito</small></div>
-      <div><b>Bago</b><small>a alma ligada à matéria</small></div>
-    </div>
-    <p style="margin-top:16px">Por isso o símbolo do app é um <b style="color:var(--ouro2)">C</b> que forma uma videira, com folha, gavinha e bago.</p>
-  </section>
-
   <section class="rv" id="app">
     <span class="olho">O que tem no app</span>
-    <h2>Feito para estudar todo dia</h2>
+    <h2>Feito para facilitar o estudo do Evangelho de Jesus no dia a dia</h2>
     <div class="cel" aria-label="Telas do app"><div class="tela">
       <img src="../../links/img/tela1.webp" alt="Tela inicial da Cepa com a pesquisa e a mensagem do dia" class="ativo">
       <img src="../../links/img/tela2.webp" alt="Estante com os cinco livros">
@@ -204,27 +192,6 @@ footer a{color:var(--ouro2)}
       <li><span><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></span><div><b>Modo escuro e letra ajustável</b><small>Leitura confortável de dia e de noite.</small></div></li>
       <li><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>Grátis, sem anúncios, funciona sem internet</b><small>Com conta opcional para guardar seus estudos em outro celular.</small></div></li>
     </ul>
-  </section>
-
-  <section class="rv">
-    <span class="olho">As cinco obras</span>
-    <h2>A Codificação inteira, na fonte</h2>
-    <p>Texto completo de Allan Kardec, na tradução de Guillon Ribeiro.</p>
-    <div class="estante" id="estante">
-      <div class="fila">
-        <div class="lv" style="--c:#7a1c3a;height:92%;transition-delay:.05s"><span>O Livro dos Espíritos</span></div>
-        <div class="lv" style="--c:#1f5560;height:84%;transition-delay:.15s"><span>O Livro dos Médiuns</span></div>
-        <div class="lv" style="--c:#9a6a12;height:100%;transition-delay:.25s"><span>O Evangelho segundo o Espiritismo</span></div>
-        <div class="lv" style="--c:#283a6b;height:82%;transition-delay:.35s"><span>O Céu e o Inferno</span></div>
-        <div class="lv" style="--c:#3f6b26;height:88%;transition-delay:.45s"><span>A Gênese</span></div>
-      </div>
-      <div class="prateleira"></div>
-    </div>
-    <a class="lk voltar" href="https://cepa.app.br/" style="opacity:1;transform:none;animation:none">
-      <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg></span>
-      <span class="tx"><b>Começar a estudar</b><small>cepa.app.br</small></span>
-      <svg class="seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
   </section>
 
   <footer>
@@ -251,8 +218,8 @@ const PLAY_URL = '';
   const bi = document.getElementById('btn-ios'), ios = document.getElementById('ios');
   bi.onclick = () => { const a = ios.classList.toggle('aberto'); bi.setAttribute('aria-expanded', a); bi.querySelector('.seta').style.transform = a ? 'rotate(180deg)' : ''; };
 
-  // "Conhecer a Cepa" desce suave até a história
-  document.querySelector('a[href="#historia"]').onclick = e => { e.preventDefault(); document.getElementById('historia').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  // "Conhecer a Cepa" desce suave até o que tem no app
+  document.querySelector('a[href="#app"]').onclick = e => { e.preventDefault(); document.getElementById('app').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
 
   // seções aparecem ao rolar
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold: .18});
