@@ -173,7 +173,6 @@ a{color:inherit}
 .linha{display:flex;align-items:center;gap:12px;min-height:48px}
 .marca{display:flex;align-items:center;text-decoration:none;margin-right:auto}
 .marca img{width:60px;height:60px;margin:-6px 0 -6px -4px}
-.marca img.epa{width:90px;height:60px;margin-left:-6px}
 .circ{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;font:700 17px Literata,Georgia,serif;padding:0;overflow:hidden}
 .circ.eu{border:2px solid var(--ouro);view-transition-name:eu}
 .circ.eu svg,.circ.eu img{width:100%;height:100%;object-fit:cover}
@@ -840,7 +839,7 @@ function mostrarInicio(semAnimar) {
   topo.className = 'band'; topo.style.viewTransitionName = 'topo'; topo.style.removeProperty('--cor');
   document.querySelector('meta[name=theme-color]').content = '#5f0321';
   const nome = perfil && perfil.nome;
-  topo.innerHTML = `<div class="linha"><a class="marca" aria-label="Cepa"><img src="../icones/v2/simbolo-192.png" alt=""><img class="epa" src="../icones/v2/epa.svg" alt=""></a>
+  topo.innerHTML = `<div class="linha"><a class="marca" aria-label="Cepa"><img src="../icones/v2/simbolo-192.png" alt=""></a>
       <button class="circ" title="Tamanho da letra">Aa</button><button class="circ sino${lembrete ? ' ativo' : ''}" id="sino" title="Lembrete diário" aria-label="${lembrete ? 'Lembrete diário ativo' : 'Ativar lembrete diário'}">${SVGSINO}</button><button class="circ eu" title="Meu perfil">${fotoHTML(perfil)}</button></div>
     <p class="ola">${nome ? `Olá, ${esc(nome)}` : 'Olá!'}</p><p class="ola-sub">O que vamos estudar hoje?</p>
     <div class="busca-l"><div class="busca">${KARDEC}<input type="search" placeholder="Pergunte ou digite um número" enterkeyhint="search" aria-label="Pesquisar nas obras de Kardec" autocomplete="off" spellcheck="false"><button class="limpa" type="button" aria-label="Limpar pesquisa" hidden>${SVGX}</button></div><button class="cancelar" type="button">Cancelar</button></div>`;
