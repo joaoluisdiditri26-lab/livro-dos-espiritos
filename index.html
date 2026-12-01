@@ -1249,6 +1249,8 @@ function leitura(k) {
 function ligarTopoInicio() {
   ligarAa();
   const sn = $('#sino', topo); if (sn) sn.onclick = abrirLembrete;
+  // veio do botão "Ativar pelo Chrome": já abre a janelinha do lembrete
+  if (location.hash === '#lembrete') { history.replaceState(null, '', location.pathname); setTimeout(abrirLembrete, 700); }
   const eu = $('.circ.eu', topo), inp = $('.busca input', topo);
   if (eu) eu.onclick = abrirPerfil;
   if (inp) {
@@ -2230,7 +2232,17 @@ function abrirLembrete() {
     if (at) at.onclick = async () => {
       at.disabled = true; at.innerHTML = '<span class="spin"></span>Ativando…'; msg.textContent = ''; msg.classList.remove('erro');
       try { await ativarLembrete(hora, minuto, t => { at.innerHTML = `<span class="spin"></span>${t}`; }); pintarSino(); botoes(); msg.textContent = `Pronto! Todo dia às ${nomeHora(hora, minuto)} você recebe o lembrete.`; }
-      catch (e) { botoes(); msg.textContent = (ERRO_LEMBRETE[e.message] || 'Não deu certo agora. Tente de novo.') + ` (código: ${e.message}${e.cod ? ' ' + e.cod : ''})`; msg.classList.add('erro'); }
+      catch (e) {
+        botoes(); msg.textContent = (ERRO_LEMBRETE[e.message] || 'Não deu certo agora. Tente de novo.') + ` (código: ${e.message}${e.cod ? ' ' + e.cod : ''})`; msg.classList.add('erro');
+        // no app instalado do Android, às vezes o pedido de permissão não aparece; pelo Chrome ele aparece,
+        // e o lembrete ativado lá vale para o app também (é o mesmo endereço)
+        if ((e.message === 'permissao' || e.message === 'negado') && ehInstalado() && /Android/i.test(navigator.userAgent)) {
+          const a = document.createElement('a'); a.className = 'b cta'; a.style.marginTop = '8px';
+          a.href = `intent://${location.host}${location.pathname}#lembrete#Intent;scheme=https;package=com.android.chrome;end`;
+          a.textContent = 'Ativar pelo Chrome'; $('#lb-bts', v).append(a);
+          msg.textContent = 'O celular não mostrou o pedido de permissão aqui no app. Toque em “Ativar pelo Chrome”: a Cepa abre no navegador, você toca em Adicionar lembrete e depois em Permitir. Vale para o app também.';
+        }
+      }
     };
     const de = $('[data-a=desligar]', bx); if (de) de.onclick = async () => { await desativarLembrete(); pintarSino(); botoes(); msg.classList.remove('erro'); msg.textContent = 'Lembrete desativado. Pode ativar de novo quando quiser.'; };
   };
