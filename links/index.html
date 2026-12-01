@@ -24,32 +24,18 @@
 *{box-sizing:border-box}
 html{background:var(--escuro);-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100dvh;color:var(--creme);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;
-  background:radial-gradient(120% 70% at 50% 0%,#8a1240 0%,var(--vinho) 45%,var(--escuro) 100%) fixed}
+  background:linear-gradient(180deg,var(--vinho) 0%,#4a0219 100%) fixed}
 a{color:inherit}
 
-/* brilhos que passeiam no fundo */
-.fundo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.fundo i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:passeia 18s ease-in-out infinite alternate}
-.fundo i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;background:#a3164e}
-.fundo i:nth-child(2){width:46vmax;height:46vmax;right:-18vmax;top:30vh;background:#c08a2a;opacity:.18;animation-duration:22s}
-.fundo i:nth-child(3){width:50vmax;height:50vmax;left:10vmax;bottom:-30vmax;background:#45061f;animation-duration:26s}
-@keyframes passeia{to{transform:translate(8vmax,6vmax) scale(1.12)}}
-/* poeirinha dourada subindo */
-.poeira{position:fixed;inset:0;pointer-events:none;z-index:0}
-.poeira b{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--ouro2);box-shadow:0 0 8px 2px rgba(242,201,76,.55);opacity:0;animation:sobe linear infinite}
-@keyframes sobe{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.85}70%{opacity:.5}100%{transform:translateY(-105vh) translateX(var(--dx,20px));opacity:0}}
 
 main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 44px) max(5vw,18px) calc(env(safe-area-inset-bottom,0px) + 36px)}
 
 /* topo */
 .marca{display:flex;flex-direction:column;align-items:center;text-align:center}
 .simbolo{position:relative;width:132px;height:132px;margin-bottom:6px;animation:chega 1.2s var(--entra) both, flutua 6s ease-in-out 1.2s infinite}
-.simbolo img{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(242,201,76,.25))}
-.simbolo::after{content:"";position:absolute;inset:0;-webkit-mask:url(../icones/marca-simbolo-512.png) center/contain no-repeat;mask:url(../icones/marca-simbolo-512.png) center/contain no-repeat;
-  background:linear-gradient(115deg,transparent 35%,rgba(255,250,225,.85) 50%,transparent 65%) -160% 0/250% 100% no-repeat;animation:brilho 4.5s ease-in-out 1.4s infinite}
+.simbolo img{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
 @keyframes chega{from{opacity:0;transform:scale(.6) rotate(-18deg)}to{opacity:1;transform:none}}
 @keyframes flutua{50%{transform:translateY(-7px)}}
-@keyframes brilho{0%,55%{background-position:-160% 0}85%,100%{background-position:160% 0}}
 h1{margin:0;font:700 54px/1 Literata,Georgia,serif;letter-spacing:-.02em;color:#fff}
 h1 span{display:inline-block;opacity:0;transform:translateY(18px);animation:letra .7s var(--entra) forwards}
 @keyframes letra{to{opacity:1;transform:none}}
@@ -78,9 +64,6 @@ h1 span{display:inline-block;opacity:0;transform:translateY(18px);animation:letr
 .lk.destaque small{color:#5a3d0a}
 .lk.breve{cursor:default}
 .selo{flex:none;font:700 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--vinho);padding:7px 10px;border-radius:99px}
-/* reflexo que passa no botão principal */
-.lk.destaque::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%) -200% 0/250% 100% no-repeat;animation:reflexo 3.8s ease-in-out 2s infinite}
-@keyframes reflexo{0%,60%{background-position:-200% 0}100%{background-position:200% 0}}
 
 /* passo a passo do iPhone (abre e fecha) */
 .ios{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--entra),margin .5s var(--entra);margin-top:-12px}
@@ -146,13 +129,10 @@ footer a{color:var(--ouro2)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .poeira{display:none}
 }
 </style>
 </head>
 <body>
-<div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="poeira" aria-hidden="true"></div>
 
 <main>
   <header class="marca">
@@ -265,17 +245,6 @@ const PLAY_URL = '';
   // título entra letra por letra
   document.querySelectorAll('h1 span').forEach((s, i) => s.style.animationDelay = (.35 + i * .09) + 's');
 
-  // poeirinha dourada
-  const po = document.querySelector('.poeira');
-  for (let i = 0; i < 16; i++) {
-    const b = document.createElement('b');
-    b.style.left = (Math.random() * 100) + '%';
-    b.style.animationDuration = (9 + Math.random() * 10) + 's';
-    b.style.animationDelay = (-Math.random() * 16) + 's';
-    b.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
-    const t = 2 + Math.random() * 3; b.style.width = b.style.height = t + 'px';
-    po.append(b);
-  }
 
   // iPhone: abre e fecha o passo a passo
   const bi = document.getElementById('btn-ios'), ios = document.getElementById('ios');
