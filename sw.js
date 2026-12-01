@@ -1,6 +1,6 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'cepa-v11';
+const VERSAO = 'cepa-v12';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
   './', './index.html', './busca.js', './avatares.js', './manifest.webmanifest', './conta.js', './firebase-config.js', './privacidade.html',
@@ -15,7 +15,18 @@ const LIVROS = ['./livros/le.json', './livros/lm.json', './livros/ese.json', './
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
 });
-const guardarLivros = () => caches.open(VERSAO).then(c => Promise.all(LIVROS.map(u => c.match(u).then(h => h || c.add(u).catch(() => {})))));
+// REV_LIVROS: aumente quando o texto de algum livro for corrigido; aí os livros guardados são baixados de novo
+const REV_LIVROS = '2';
+const guardarLivros = () => caches.open(VERSAO).then(async c => {
+  const marca = await c.match('./livros/_rev'), rev = marca ? await marca.text() : '';
+  if (rev !== REV_LIVROS) {
+    // baixa a versão corrigida; se falhar (sem internet), fica com a guardada até a próxima vez
+    const ok = await Promise.all(LIVROS.map(u => fetch(u, {cache: 'reload'}).then(r => r.ok ? c.put(u, r).then(() => true) : false).catch(() => false)));
+    if (ok.every(Boolean)) await c.put('./livros/_rev', new Response(REV_LIVROS));
+    return;
+  }
+  await Promise.all(LIVROS.map(u => c.match(u).then(h => h || c.add(u).catch(() => {}))));
+});
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
@@ -24,7 +35,7 @@ self.addEventListener('activate', e => {
       if (k === VERSAO || k === FONTES) continue;
       // os livros já baixados passam para a versão nova (continuam funcionando sem internet)
       const velho = await caches.open(k);
-      for (const u of LIVROS) { const h = await velho.match(u); if (h && !(await novo.match(u))) await novo.put(u, h); }
+      for (const u of [...LIVROS, './livros/_rev']) { const h = await velho.match(u); if (h && !(await novo.match(u))) await novo.put(u, h); }
       await caches.delete(k);
     }
     await self.clients.claim();
