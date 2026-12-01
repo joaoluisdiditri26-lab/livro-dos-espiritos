@@ -1,6 +1,6 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'cepa-v15';
+const VERSAO = 'cepa-v16';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
   './', './index.html', './busca.js', './avatares.js', './manifest.webmanifest', './conta.js', './firebase-config.js', './privacidade.html',
@@ -69,7 +69,8 @@ self.addEventListener('fetch', e => {
   // Páginas: tenta a rede (para pegar atualizações) e cai no guardado sem internet.
   if (req.mode === 'navigate') {
     // só a página do app vira a cópia sem internet (outras páginas não podem tomar o lugar dela)
-    const ehApp = /\/(index\.html)?$/.test(url.pathname);
+    const raiz = new URL(self.registration.scope).pathname;
+    const ehApp = url.pathname === raiz || url.pathname === raiz + 'index.html';
     e.respondWith(fetch(req).then(r => {
       if (ehApp && r.ok) { const copy = r.clone(); caches.open(VERSAO).then(c => c.put('./index.html', copy)); }
       return r;

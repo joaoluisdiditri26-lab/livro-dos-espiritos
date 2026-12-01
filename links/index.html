@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cepa · As obras básicas de Allan Kardec no seu celular</title>
+<meta name="description" content="Cepa: as cinco obras básicas de Allan Kardec para ler e estudar no celular. Pesquisa inteligente, marcações, mensagem do dia e lembrete de estudo. Grátis e sem anúncios.">
+<meta name="theme-color" content="#5f0321">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cepa · As obras básicas de Allan Kardec no seu celular">
+<meta property="og:description" content="Leia e estude O Livro dos Espíritos, O Evangelho segundo o Espiritismo e as outras obras de Kardec. Grátis e sem anúncios.">
+<meta property="og:image" content="https://cepa.app.br/links/img/compartilhar.png">
+<meta property="og:url" content="https://cepa.app.br/links/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icones/favicon-48.png">
+<link rel="apple-touch-icon" href="../icones/icone-apple-180.png">
+<link rel="preload" href="../fontes/literata.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Literata;src:url(../fontes/literata.woff) format('woff');font-weight:200 900;font-display:swap}
+@font-face{font-family:Literata;src:url(../fontes/literata-italico.woff) format('woff');font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(../fontes/inter.woff) format('woff');font-weight:100 900;font-display:swap}
+:root{--vinho:#5f0321;--vinho2:#7a0d36;--escuro:#2c0110;--ouro:#e9c46a;--ouro2:#f2c94c;--creme:#fbe9cf;--papel:#fffdfa;--tinta:#1d1a1c;--suave:#5d5458;
+  --entra:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{background:var(--escuro);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;color:var(--creme);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(120% 70% at 50% 0%,#8a1240 0%,var(--vinho) 45%,var(--escuro) 100%) fixed}
+a{color:inherit}
+
+/* brilhos que passeiam no fundo */
+.fundo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fundo i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:passeia 18s ease-in-out infinite alternate}
+.fundo i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;background:#a3164e}
+.fundo i:nth-child(2){width:46vmax;height:46vmax;right:-18vmax;top:30vh;background:#c08a2a;opacity:.18;animation-duration:22s}
+.fundo i:nth-child(3){width:50vmax;height:50vmax;left:10vmax;bottom:-30vmax;background:#45061f;animation-duration:26s}
+@keyframes passeia{to{transform:translate(8vmax,6vmax) scale(1.12)}}
+/* poeirinha dourada subindo */
+.poeira{position:fixed;inset:0;pointer-events:none;z-index:0}
+.poeira b{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--ouro2);box-shadow:0 0 8px 2px rgba(242,201,76,.55);opacity:0;animation:sobe linear infinite}
+@keyframes sobe{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.85}70%{opacity:.5}100%{transform:translateY(-105vh) translateX(var(--dx,20px));opacity:0}}
+
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 44px) max(5vw,18px) calc(env(safe-area-inset-bottom,0px) + 36px)}
+
+/* topo */
+.marca{display:flex;flex-direction:column;align-items:center;text-align:center}
+.simbolo{position:relative;width:132px;height:132px;margin-bottom:6px;animation:chega 1.2s var(--entra) both, flutua 6s ease-in-out 1.2s infinite}
+.simbolo img{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45)) drop-shadow(0 0 26px rgba(242,201,76,.25))}
+.simbolo::after{content:"";position:absolute;inset:0;-webkit-mask:url(../icones/marca-simbolo-512.png) center/contain no-repeat;mask:url(../icones/marca-simbolo-512.png) center/contain no-repeat;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,250,225,.85) 50%,transparent 65%) -160% 0/250% 100% no-repeat;animation:brilho 4.5s ease-in-out 1.4s infinite}
+@keyframes chega{from{opacity:0;transform:scale(.6) rotate(-18deg)}to{opacity:1;transform:none}}
+@keyframes flutua{50%{transform:translateY(-7px)}}
+@keyframes brilho{0%,55%{background-position:-160% 0}85%,100%{background-position:160% 0}}
+h1{margin:0;font:700 54px/1 Literata,Georgia,serif;letter-spacing:-.02em;color:#fff}
+h1 span{display:inline-block;opacity:0;transform:translateY(18px);animation:letra .7s var(--entra) forwards}
+@keyframes letra{to{opacity:1;transform:none}}
+.lema{margin:12px 0 0;font:500 18px/1.45 Inter,system-ui,sans-serif;color:var(--creme);opacity:0;animation:aparece .8s var(--entra) .75s forwards;max-width:30ch}
+.lema b{color:var(--ouro2);font-weight:600}
+@keyframes aparece{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* botões de link */
+.links{display:grid;gap:12px;margin:30px 0 0}
+.lk{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:70px;padding:12px 16px;border-radius:20px;border:1px solid rgba(233,196,106,.35);
+  background:linear-gradient(180deg,rgba(255,249,236,.98),rgba(251,233,207,.96));color:var(--tinta);text-decoration:none;font:inherit;text-align:left;cursor:pointer;
+  box-shadow:0 10px 28px rgba(20,0,8,.35),inset 0 1px 0 #fff;overflow:hidden;opacity:0;transform:translateY(22px);animation:aparece .7s var(--entra) forwards;
+  transition:transform .25s var(--entra),box-shadow .25s}
+.lk:nth-child(1){animation-delay:1s}.lk:nth-child(2){animation-delay:1.1s}.lk:nth-child(3){animation-delay:1.2s}.lk:nth-child(4){animation-delay:1.3s}
+.lk:active{transform:scale(.97)}
+@media (hover:hover){.lk:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(20,0,8,.45),inset 0 1px 0 #fff}}
+.lk .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--vinho);color:var(--ouro2)}
+.lk .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lk .tx{flex:1;min-width:0}
+.lk b{display:block;font:700 17.5px/1.25 Inter,system-ui,sans-serif}
+.lk small{display:block;font:500 14px/1.35 Inter,system-ui,sans-serif;color:var(--suave);margin-top:2px}
+.lk .seta{flex:none;width:20px;height:20px;fill:none;stroke:var(--vinho2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--entra)}
+@media (hover:hover){.lk:hover .seta{transform:translateX(4px)}}
+.lk.destaque{background:linear-gradient(180deg,#f7d983,#e9b949);border-color:#fff3c4}
+.lk.destaque .ic{background:#2c0110}
+.lk.destaque small{color:#5a3d0a}
+.lk.breve{cursor:default}
+.selo{flex:none;font:700 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--vinho);padding:7px 10px;border-radius:99px}
+/* reflexo que passa no botão principal */
+.lk.destaque::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%) -200% 0/250% 100% no-repeat;animation:reflexo 3.8s ease-in-out 2s infinite}
+@keyframes reflexo{0%,60%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* passo a passo do iPhone (abre e fecha) */
+.ios{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--entra),margin .5s var(--entra);margin-top:-12px}
+.ios.aberto{grid-template-rows:1fr;margin-top:0}
+.ios>div{overflow:hidden}
+.ios ol{margin:0;padding:16px 18px 16px 40px;border-radius:18px;background:rgba(255,249,236,.1);border:1px solid rgba(233,196,106,.3);color:var(--creme);font-size:16px}
+.ios li{margin:4px 0}
+.ios li b{color:var(--ouro2)}
+
+/* seções da história */
+section{margin:56px 0 0}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--entra),transform .9s var(--entra)}
+.rv.visto{opacity:1;transform:none}
+h2{margin:0 0 14px;font:700 30px/1.15 Literata,Georgia,serif;color:#fff;letter-spacing:-.01em}
+.olho{display:block;font:700 12px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro);margin-bottom:10px}
+p{margin:0 0 14px}
+blockquote{margin:18px 0 10px;padding:20px 20px 18px;border-radius:20px;background:rgba(255,249,236,.08);border:1px solid rgba(233,196,106,.28);
+  font:italic 400 19px/1.55 Literata,Georgia,serif;color:#fff6e3;position:relative}
+blockquote::before{content:"“";position:absolute;top:-22px;left:14px;font:700 64px/1 Literata,Georgia,serif;color:var(--ouro2)}
+cite{display:block;font:600 13.5px/1.3 Inter,system-ui,sans-serif;font-style:normal;color:var(--ouro);letter-spacing:.02em}
+.videira{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0;text-align:center}
+.videira div{padding:14px 6px;border-radius:16px;background:rgba(255,249,236,.07);border:1px solid rgba(233,196,106,.2)}
+.videira b{display:block;font:700 19px/1.2 Literata,Georgia,serif;color:var(--ouro2)}
+.videira small{font-size:13.5px;color:var(--creme)}
+
+/* celular com as telas do app */
+.cel{position:relative;width:min(270px,72vw);aspect-ratio:390/780;margin:24px auto 0;border-radius:38px;padding:10px;background:linear-gradient(145deg,#3a2a2f,#120a0d);
+  box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.08)}
+.cel .tela{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden;background:#fffdfa}
+.cel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;z-index:0}
+.cel img.antes{opacity:1;z-index:1}
+.cel img.ativo{opacity:1;z-index:2;animation:troca .8s var(--entra)}
+@keyframes troca{from{opacity:0;transform:translateX(14%) scale(.98)}to{opacity:1;transform:none}}
+.cel::before{content:"";position:absolute;top:18px;left:50%;width:70px;height:20px;margin-left:-35px;border-radius:12px;background:#0b0608;z-index:2}
+.pontos{display:flex;justify-content:center;gap:8px;margin:14px 0 0}
+.pontos i{width:8px;height:8px;border-radius:99px;background:rgba(251,233,207,.35);transition:width .4s var(--entra),background .4s}
+.pontos i.ativo{width:24px;background:var(--ouro2)}
+.legenda{text-align:center;min-height:52px;margin:12px 0 0;font:600 16px/1.4 Inter,system-ui,sans-serif;color:#fff}
+.legenda small{display:block;font-weight:500;color:var(--creme);opacity:.85}
+
+.recursos{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.recursos li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(255,249,236,.07);border:1px solid rgba(233,196,106,.18)}
+.recursos li span{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(242,201,76,.16);color:var(--ouro2)}
+.recursos li span svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.recursos b{display:block;color:#fff;font-weight:650}
+.recursos small{display:block;color:var(--creme);opacity:.85;font-size:14.5px;line-height:1.4}
+
+/* estante dos cinco livros */
+.estante{position:relative;margin:22px 0 0;padding:26px 14px 0;border-radius:20px;background:linear-gradient(180deg,#4a2c1a,#2e1a0f);box-shadow:inset 0 10px 30px rgba(0,0,0,.4)}
+.fila{display:flex;justify-content:center;align-items:flex-end;gap:6px;height:190px}
+.lv{position:relative;width:15%;border-radius:6px 6px 3px 3px;background:var(--c);box-shadow:inset 6px 0 10px rgba(255,255,255,.12),inset -8px 0 12px rgba(0,0,0,.35);
+  transform:translateY(110%);transition:transform .9s var(--entra)}
+.estante.visto .lv{transform:none}
+.lv::before,.lv::after{content:"";position:absolute;left:10%;right:10%;height:4px;background:var(--ouro);border-radius:2px;opacity:.9}
+.lv::before{top:12px}.lv::after{bottom:14px}
+.lv span{position:absolute;inset:26px 0 26px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);
+  font:700 11px/1.1 Literata,Georgia,serif;letter-spacing:.04em;color:#f8e2a6;text-transform:uppercase;text-align:center;padding:0 2px}
+.prateleira{height:14px;margin:0 -14px;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#a67445,#6b4524)}
+
+footer{margin:56px 0 0;text-align:center;font-size:14px;color:var(--creme);opacity:.8}
+footer a{color:var(--ouro2)}
+.voltar{margin:26px 0 0}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .poeira{display:none}
+}
+</style>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="poeira" aria-hidden="true"></div>
+
+<main>
+  <header class="marca">
+    <div class="simbolo"><img src="../icones/marca-simbolo-512.png" alt="Símbolo da Cepa: a letra C formando uma videira" width="132" height="132"></div>
+    <h1 aria-label="Cepa"><span>C</span><span>e</span><span>p</span><span>a</span></h1>
+    <p class="lema">As cinco obras básicas de <b>Allan Kardec</b> no seu celular. Grátis e sem anúncios.</p>
+  </header>
+
+  <nav class="links" aria-label="Links da Cepa">
+    <!-- quando o app estiver na Google Play, é só colocar o endereço em PLAY_URL (no fim da página) -->
+    <a class="lk destaque breve" id="play" aria-disabled="true">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 3.5v17l15-8.5z"/></svg></span>
+      <span class="tx"><b>Baixar na Google Play</b><small id="play-sub">O app para Android chega em breve</small></span>
+      <span class="selo" id="play-selo">Em breve</span>
+    </a>
+    <a class="lk" href="https://cepa.app.br/">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg></span>
+      <span class="tx"><b>Usar agora</b><small>Abre direto no navegador e funciona até sem internet</small></span>
+      <svg class="seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <button class="lk" id="btn-ios" aria-expanded="false" aria-controls="ios">
+      <span class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>
+      <span class="tx"><b>Tenho iPhone</b><small>Veja como instalar em 3 toques</small></span>
+      <svg class="seta" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="ios" id="ios"><div><ol>
+      <li>Abra <b>cepa.app.br</b> no <b>Safari</b>.</li>
+      <li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li>
+      <li>Toque em <b>Adicionar à Tela de Início</b>. Pronto: a Cepa vira um app no seu iPhone.</li>
+    </ol></div></div>
+    <a class="lk" href="#historia">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-8-6.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4.5-4 8-8 11z"/></svg></span>
+      <span class="tx"><b>Conhecer a Cepa</b><small>A história do nome e o que tem no app</small></span>
+      <svg class="seta" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </nav>
+
+  <section id="historia" class="rv">
+    <span class="olho">Por que Cepa?</span>
+    <h2>O nome veio do próprio Livro dos Espíritos</h2>
+    <p>Nos Prolegômenos, os Espíritos pedem a Kardec que coloque no começo do livro o desenho de uma cepa, o tronco da videira:</p>
+    <blockquote>Porás no cabeçalho do livro a cepa que te desenhamos, porque é o emblema do trabalho do Criador. [...] O corpo é a cepa; o espírito é o licor; a alma ou espírito ligado à matéria é o bago.<cite>O Livro dos Espíritos, Prolegômenos</cite></blockquote>
+    <div class="videira">
+      <div><b>Cepa</b><small>o corpo</small></div>
+      <div><b>Licor</b><small>o espírito</small></div>
+      <div><b>Bago</b><small>a alma ligada à matéria</small></div>
+    </div>
+    <p style="margin-top:16px">Por isso o símbolo do app é um <b style="color:var(--ouro2)">C</b> que forma uma videira, com folha, gavinha e bago.</p>
+  </section>
+
+  <section class="rv" id="app">
+    <span class="olho">O que tem no app</span>
+    <h2>Feito para estudar todo dia</h2>
+    <div class="cel" aria-label="Telas do app"><div class="tela">
+      <img src="img/tela1.webp" alt="Tela inicial da Cepa com a pesquisa e a mensagem do dia" class="ativo">
+      <img src="img/tela2.webp" alt="Estante com os cinco livros">
+      <img src="img/tela3.webp" alt="Pesquisa inteligente nos cinco livros">
+      <img src="img/tela4.webp" alt="Leitura de uma questão d'O Livro dos Espíritos">
+    </div></div>
+    <div class="pontos" aria-hidden="true"><i class="ativo"></i><i></i><i></i><i></i></div>
+    <p class="legenda" id="legenda" aria-live="polite"></p>
+    <ul class="recursos">
+      <li><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><b>Pesquisa inteligente</b><small>Pergunte do seu jeito ou digite o número da questão. Ela procura nos cinco livros.</small></div></li>
+      <li><span><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><div><b>Marca-texto e reflexões</b><small>Destaque trechos, escreva o que sentiu e compartilhe como imagem.</small></div></li>
+      <li><span><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></span><div><b>Mensagem e questão do dia</b><small>Uma mensagem dos Espíritos e uma questão para refletir, todo dia.</small></div></li>
+      <li><span><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div><b>Lembrete de estudo</b><small>Escolha o horário e a Cepa te chama para estudar.</small></div></li>
+      <li><span><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></span><div><b>Modo escuro e letra ajustável</b><small>Leitura confortável de dia e de noite.</small></div></li>
+      <li><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>Grátis, sem anúncios, funciona sem internet</b><small>Com conta opcional para guardar seus estudos em outro celular.</small></div></li>
+    </ul>
+  </section>
+
+  <section class="rv">
+    <span class="olho">As cinco obras</span>
+    <h2>A Codificação inteira, na fonte</h2>
+    <p>Texto completo de Allan Kardec, na tradução de Guillon Ribeiro.</p>
+    <div class="estante" id="estante">
+      <div class="fila">
+        <div class="lv" style="--c:#7a1c3a;height:92%;transition-delay:.05s"><span>O Livro dos Espíritos</span></div>
+        <div class="lv" style="--c:#1f5560;height:84%;transition-delay:.15s"><span>O Livro dos Médiuns</span></div>
+        <div class="lv" style="--c:#9a6a12;height:100%;transition-delay:.25s"><span>O Evangelho segundo o Espiritismo</span></div>
+        <div class="lv" style="--c:#283a6b;height:82%;transition-delay:.35s"><span>O Céu e o Inferno</span></div>
+        <div class="lv" style="--c:#3f6b26;height:88%;transition-delay:.45s"><span>A Gênese</span></div>
+      </div>
+      <div class="prateleira"></div>
+    </div>
+    <a class="lk voltar" href="https://cepa.app.br/" style="opacity:1;transform:none;animation:none">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg></span>
+      <span class="tx"><b>Começar a estudar</b><small>cepa.app.br</small></span>
+      <svg class="seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <footer>
+    <p>Feito com carinho em Teófilo Otoni, MG.<br><a href="../privacidade.html">Política de privacidade</a></p>
+  </footer>
+</main>
+
+<script>
+// endereço do app na Google Play: quando estiver publicado, coloque aqui e o botão se ativa sozinho
+const PLAY_URL = '';
+
+(() => {
+  const play = document.getElementById('play');
+  if (PLAY_URL) {
+    play.href = PLAY_URL; play.classList.remove('breve'); play.removeAttribute('aria-disabled');
+    document.getElementById('play-sub').textContent = 'Instale grátis no seu Android';
+    document.getElementById('play-selo').outerHTML = '<svg class="seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  }
+
+  // título entra letra por letra
+  document.querySelectorAll('h1 span').forEach((s, i) => s.style.animationDelay = (.35 + i * .09) + 's');
+
+  // poeirinha dourada
+  const po = document.querySelector('.poeira');
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('b');
+    b.style.left = (Math.random() * 100) + '%';
+    b.style.animationDuration = (9 + Math.random() * 10) + 's';
+    b.style.animationDelay = (-Math.random() * 16) + 's';
+    b.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+    const t = 2 + Math.random() * 3; b.style.width = b.style.height = t + 'px';
+    po.append(b);
+  }
+
+  // iPhone: abre e fecha o passo a passo
+  const bi = document.getElementById('btn-ios'), ios = document.getElementById('ios');
+  bi.onclick = () => { const a = ios.classList.toggle('aberto'); bi.setAttribute('aria-expanded', a); bi.querySelector('.seta').style.transform = a ? 'rotate(180deg)' : ''; };
+
+  // "Conhecer a Cepa" desce suave até a história
+  document.querySelector('a[href="#historia"]').onclick = e => { e.preventDefault(); document.getElementById('historia').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+
+  // seções aparecem ao rolar
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold: .18});
+  document.querySelectorAll('.rv, .estante').forEach(el => io.observe(el));
+
+  // telas do app trocando sozinhas
+  const imgs = [...document.querySelectorAll('.cel img')], pts = [...document.querySelectorAll('.pontos i')], leg = document.getElementById('legenda');
+  const textos = [['Tudo começa na tela inicial', 'Pesquisa, mensagem do dia e de onde você parou'], ['Sua estante', 'Os cinco livros, na ordem que você quiser'], ['Pesquisa inteligente', 'Pergunte do seu jeito, ela acha nos cinco livros'], ['Leitura confortável', 'Questão por questão, com a resposta dos Espíritos']];
+  let n = 0;
+  let ant = -1;
+  const mostra = i => { imgs.forEach((im, j) => { im.classList.toggle('ativo', j === i); im.classList.toggle('antes', j === ant && j !== i); }); ant = i; pts.forEach((p, j) => p.classList.toggle('ativo', j === i)); leg.innerHTML = `${textos[i][0]}<small>${textos[i][1]}</small>`; };
+  mostra(0);
+  setInterval(() => { if (!document.hidden) mostra(n = (n + 1) % imgs.length); }, 3200);
+})();
+</script>
+</body>
+</html>
