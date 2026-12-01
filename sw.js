@@ -1,6 +1,6 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'cepa-v12';
+const VERSAO = 'cepa-v13';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
   './', './index.html', './busca.js', './avatares.js', './manifest.webmanifest', './conta.js', './firebase-config.js', './privacidade.html',

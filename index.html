@@ -206,6 +206,15 @@ main{padding-block:22px 90px}
 .dia small{font:700 13px Inter,system-ui,sans-serif;letter-spacing:.03em;text-transform:uppercase;opacity:.75}
 .dia p{margin:6px 0 10px;font:600 20px/1.35 Literata,Georgia,serif}
 .dia em{font:600 15px Inter,system-ui,sans-serif;font-style:normal}
+.dia h3{margin:6px 0 2px;font:700 21px/1.25 Literata,Georgia,serif}
+.dia .msg{margin:8px 0 10px;font:400 17.5px/1.55 Literata,Georgia,serif;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.dia .msg::before{content:"“"}.dia .msg::after{content:"”"}
+.dia .assin{display:block;margin:0 0 12px;font:italic 500 15.5px/1.35 Literata,Georgia,serif;opacity:.85}
+.dia .assin::before{content:"— "}
+.dia.qd{background:var(--panel);border:1px solid var(--line);color:inherit;padding:16px 18px 14px}
+.dia.qd small{color:var(--soft);opacity:1}
+.dia.qd p{font-size:18px}
+.dia .rf{display:block;margin:-6px 0 12px;font:500 13px/1.3 Inter,system-ui,sans-serif;opacity:.7}
 .estante{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .livro-c{position:relative;border-radius:8px 18px 18px 8px;padding:16px 14px 14px 24px;color:#fff;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;background:var(--cor);overflow:hidden;cursor:pointer;transition:transform .2s var(--e-entra);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--cor) 80%,transparent)}
 .livro-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,.08))}
@@ -546,14 +555,42 @@ let marcas = (() => {
 })();
 const salvarMarcas = () => { try { localStorage.setItem('cepa-marcas', JSON.stringify(marcas)); } catch (_) {} sincronizar(); };
 const ultimaMarca = () => Object.entries(marcas).filter(([, m]) => m && m.k).sort((a, b) => b[1].t - a[1].t)[0];
-/* uma questão d'O Livro dos Espíritos por dia (a mesma para todo mundo naquele dia) */
+/* mensagem do dia: uma das "Instruções dos Espíritos" d'O Evangelho segundo o Espiritismo (3 dias em 4)
+   ou das "Dissertações espíritas" d'O Livro dos Médiuns (1 dia em 4). A mesma para todo mundo naquele dia. */
+const MSG = {};
+const diaDeHoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+const fonteDoDia = () => (diaDeHoje() % 4 === 3 ? 'lm' : 'ese');
+function mensagensDe(bid) {
+  if (MSG[bid] || !LIB[bid]) return MSG[bid] || null;
+  const L = LIB[bid];
+  let lista;
+  if (bid === 'ese') lista = L.itens.filter(x => x.s === 'Instruções dos Espíritos');
+  else { const c = L.caps.findIndex(c => c.num === 'XXXI'); lista = L.itens.filter(x => x.c === c && x.s); }
+  MSG[bid] = lista.map(x => {
+    const ps = x.b.filter(b => b[0] === 'p' || b[0] === 'q').map(b => b[1]);
+    let ass = '';
+    const s = x.b.find(b => b[0] === 's'); if (s) ass = s[1];
+    // n'O Livro dos Médiuns a assinatura vem como o último parágrafo curto ("Santo Agostinho")
+    if (!ass && ps.length > 1 && ps[ps.length - 1].length < 60 && !/[.!?:;]\s*$/.test(ps[ps.length - 1])) ass = ps.pop();
+    else if (ass && ps[ps.length - 1] === ass) ps.pop();
+    ass = ass.replace(/\s*\.\s*$/, '').replace(/\.\s*\(/, ' (').replace(/\.\)/, ')');
+    const titulo = bid === 'ese' ? (x.ss || 'Instruções dos Espíritos') : x.s;
+    return {k: x.k, bid, titulo, texto: ps.join(' '), ass, ref: x.ref};
+  }).filter(m => m.ass && m.texto.length > 120);   // só mensagens assinadas e completas
+  return MSG[bid];
+}
+/* e uma questão d'O Livro dos Espíritos por dia (a mesma para todo mundo naquele dia) */
 let QDIA = null;
 function questaoDoDia() {
   if (!LIB.le) return null;
   if (!QDIA) QDIA = LIB.le.itens.filter(x => x.n && x.b[0] && x.b[0][0] === 'pg' && x.b[0][1].length < 170 && x.b.some(b => b[0] === 'r'));
-  const dia = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
-  return QDIA[(dia * 37) % QDIA.length];
+  return QDIA[(diaDeHoje() * 37) % QDIA.length];
 }
+const cartaoQuestao = q => q ? `<small>Questão do dia · LE ${q.n}</small><p>${esc(q.b[0][1])}</p><em>Ler a resposta →</em>` : '<small>Questão do dia</small><p>…</p>';
+function mensagemDoDia() { const l = mensagensDe(fonteDoDia()); return l && l.length ? l[(diaDeHoje() * 37) % l.length] : null; }
+const cartaoMensagem = m => m
+  ? `<small>Mensagem do dia</small><h3>${esc(m.titulo)}</h3><p class="msg">${esc(m.texto)}</p><span class="assin">${esc(m.ass)}</span><span class="rf">${esc(m.ref)}</span><em>Ler a mensagem →</em>`
+  : '<small>Mensagem do dia</small><p class="msg">…</p>';
 const temMarca = bid => !!(marcas[bid] && marcas[bid].k);
 const rotulo = it => { const s = it.ref.replace(/^[^,]+,\s*/, ''); return s[0].toUpperCase() + s.slice(1); };
 const FITA = '<svg viewBox="0 0 12 17" aria-hidden="true"><path d="M1 1h10v15l-5-4-5 4z"/></svg>';
@@ -796,7 +833,8 @@ function mostrarInicio(semAnimar) {
   tela.innerHTML = `
     <div style="--i:0">${um ? `<a class="continuar" id="cont" style="--cor:${ub.cor}"><span class="lomb">${ub.sig}</span>
       <div><small>Continuar de onde parou · ${esc(ub.titulo)}</small><b>${ui ? esc(rotulo(ui)) : '…'}</b><span class="ct">${ui ? esc(ui.b[0][1]) : ''}</span></div></a>` : ''}
-    <a class="dia" id="dia">${(() => { const q = questaoDoDia(); return q ? `<small>Questão do dia · LE ${q.n}</small><p>${esc(q.b[0][1])}</p><em>Ler a resposta →</em>` : '<small>Questão do dia</small><p>…</p>'; })()}</a></div>
+    <a class="dia" id="dia">${cartaoMensagem(mensagemDoDia())}</a>
+    <a class="dia qd" id="qdia">${cartaoQuestao(questaoDoDia())}</a></div>
     <h2 class="sec" style="--i:1">Estante</h2>
     <div class="armario v-${VARIANTE}" id="armario" style="--i:2"><div class="fileira">${livrosNaEstante().map((b, i, a) => lombadaHTML(b, i === a.length - 1)).join('')}<span class="apoio"></span></div><div class="prateleira"></div><p class="dica">Toque num livro para abrir<br><small>Para mudar a ordem, <b>segure e arraste</b></small></p></div>
     <h2 class="sec" style="--i:3">Meus estudos</h2>
@@ -812,8 +850,10 @@ function mostrarInicio(semAnimar) {
     const it = LIB[id].itens.find(x => x.k === marcas[id].k);
     if (um && um[0] === id && it) { const c = $('#cont'); if (c) { $('b', c).textContent = rotulo(it); $('.ct', c).textContent = it.b[0][1]; } }
   }));
-  $('#dia').onclick = e => { const q = questaoDoDia(); if (q) { ev('questao-do-dia'); abrirLivro('le', null, q.k, e.currentTarget); } };
-  if (!LIB.le) carregar('le').then(() => { const q = questaoDoDia(), d = $('#dia'); if (q && d) d.innerHTML = `<small>Questão do dia · LE ${q.n}</small><p>${esc(q.b[0][1])}</p><em>Ler a resposta →</em>`; }).catch(() => {});
+  $('#dia').onclick = e => { const m = mensagemDoDia(); if (m) { ev('mensagem-do-dia'); abrirLivro(m.bid, null, m.k, e.currentTarget); } };
+  $('#qdia').onclick = e => { const q = questaoDoDia(); if (q) { ev('questao-do-dia'); abrirLivro('le', null, q.k, e.currentTarget); } };
+  if (!LIB.le) carregar('le').then(() => { const d = $('#qdia'); if (d) d.innerHTML = cartaoQuestao(questaoDoDia()); }).catch(() => {});
+  if (!LIB[fonteDoDia()]) carregar(fonteDoDia()).then(() => { const d = $('#dia'); if (d) d.innerHTML = cartaoMensagem(mensagemDoDia()); }).catch(() => {});
   $('#favs').onclick = () => mostrarFavoritas();
   $('#mts').onclick = () => mostrarMarcacoes();
   // o índice da pesquisa é montado em segundo plano, sem atrasar nada na tela
