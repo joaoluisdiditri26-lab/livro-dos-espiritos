@@ -1,12 +1,12 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'cepa-v14';
+const VERSAO = 'cepa-v15';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
   './', './index.html', './busca.js', './avatares.js', './manifest.webmanifest', './conta.js', './firebase-config.js', './privacidade.html',
   './fontes/literata.woff', './fontes/literata-italico.woff', './fontes/inter.woff',
   './icones/icone-192.png', './icones/icone-512.png', './icones/icone-maskable-512.png', './icones/icone-apple-180.png', './icones/favicon-48.png',
-  './icones/marca-simbolo-192.png', './icones/marca-simbolo-512.png', './icones/marca-icone-192.png', './icones/grao.png', './icones/badge-96.png'
+  './icones/marca-simbolo-192.png', './icones/marca-simbolo-512.png', './icones/marca-icone-192.png', './icones/grao.png', './icones/badge-96.png', './icones/kardec-livro.webp?v=4', './icones/kardec-lupa.webp?v=4'
 ];
 
 // Os livros (uns 4 MB) são guardados em seguida, sem segurar a instalação: assim o app fica pronto na hora

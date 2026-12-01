@@ -180,6 +180,15 @@ a{color:inherit}
 .ola-sub{margin:6px 0 0;font:500 17px/1.4 Inter,system-ui,sans-serif;opacity:.85}
 .busca{margin-top:16px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:0 8px 0 16px;min-height:56px;color:#1d1a1c}
 .busca svg{width:22px;height:22px;flex:none;fill:none;stroke:#7a6f73;stroke-width:2}
+/* Kardec no lugar da lupa: olhando o livro; a lupa vai do olho para o livro e volta (mais rápido enquanto pesquisa) */
+.kardec{position:relative;width:38px;height:46px;flex:none;align-self:center;margin-left:-4px;margin-right:2px}
+.kardec img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;-webkit-user-select:none;user-select:none}
+.kardec .lp{transform-origin:68.7% 62.9%;animation:kd-lupa 3.2s ease-in-out infinite}
+.kardec.procura .lp{animation-duration:1.1s}
+.kardec.achou{animation:kd-achou .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes kd-lupa{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-8deg)}}
+@keyframes kd-achou{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.kardec .lp,.kardec.achou{animation:none}}
 .busca input{flex:1;border:0;background:none;font:18px Inter,system-ui,sans-serif;color:#1d1a1c;min-height:52px;outline:none}
 .voltar{display:inline-flex;align-items:center;gap:8px;font:600 16px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:999px;padding:0 16px 0 12px;min-height:44px;cursor:pointer}
 .voltar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2}
@@ -807,6 +816,13 @@ async function entrarNoApp() {
 /* ================= app ================= */
 const topo = $('#topo'), tela = $('#tela');
 const SVGBUSCA = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+const KARDEC = '<span class="kardec" aria-hidden="true"><img src="icones/kardec-livro.webp?v=4" alt="" decoding="async" draggable="false"><img class="lp" src="icones/kardec-lupa.webp?v=4" alt="" decoding="async" draggable="false"></span>';
+/* a lupa do Kardec acompanha a pesquisa: procura rápido enquanto busca e ele dá um pulinho quando acha */
+function kd(estado) {
+  const k = $('.kardec', topo); if (!k) return;
+  k.classList.toggle('procura', estado === 'procura');
+  if (estado === 'achou') { k.classList.remove('achou'); void k.offsetWidth; k.classList.add('achou'); }
+}
 const SVGVOLTA = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 let estado = {tela: 'inicio'};
 
@@ -826,7 +842,7 @@ function mostrarInicio(semAnimar) {
   topo.innerHTML = `<div class="linha"><a class="marca"><img src="icones/marca-simbolo-192.png" alt="">Cepa</a>
       <button class="circ" title="Tamanho da letra">Aa</button><button class="circ sino${lembrete ? ' ativo' : ''}" id="sino" title="Lembrete diário" aria-label="${lembrete ? 'Lembrete diário ativo' : 'Ativar lembrete diário'}">${SVGSINO}</button><button class="circ eu" title="Meu perfil">${fotoHTML(perfil)}</button></div>
     <p class="ola">${nome ? `Olá, ${esc(nome)}` : 'Olá!'}</p><p class="ola-sub">O que vamos estudar hoje?</p>
-    <div class="busca-l"><div class="busca">${SVGBUSCA}<input type="search" placeholder="Pergunte ou digite um número" enterkeyhint="search" aria-label="Pesquisar nas obras de Kardec" autocomplete="off" spellcheck="false"><button class="limpa" type="button" aria-label="Limpar pesquisa" hidden>${SVGX}</button></div><button class="cancelar" type="button">Cancelar</button></div>`;
+    <div class="busca-l"><div class="busca">${KARDEC}<input type="search" placeholder="Pergunte ou digite um número" enterkeyhint="search" aria-label="Pesquisar nas obras de Kardec" autocomplete="off" spellcheck="false"><button class="limpa" type="button" aria-label="Limpar pesquisa" hidden>${SVGX}</button></div><button class="cancelar" type="button">Cancelar</button></div>`;
   tela.className = 'band' + (semAnimar ? '' : ' entra');
   const um = ultimaMarca(), ub = um && BK[um[0]], ui = um && LIB[um[0]] && LIB[um[0]].itens.find(x => x.k === um[1].k);
   const marcaDe = id => { const m = marcas[id], it = m && LIB[id] && LIB[id].itens.find(x => x.k === m.k); return it ? rotulo(it) : m && m.k ? '…' : ''; };
@@ -1541,7 +1557,8 @@ function fecharBusca() {
 async function pintarBusca(q, confirmou) {
   q = q.trim(); const vez = ++B$.vez;
   const limpa = $('.busca .limpa', topo); if (limpa) limpa.hidden = !q;
-  if (!q) { B$.q = ''; B$.r = null; return painelSugestoes(); }
+  if (!q) { B$.q = ''; B$.r = null; kd('parado'); return painelSugestoes(); }
+  kd('procura');
   // número de questão: mostra o trecho na hora; o Enter abre direto no livro
   const nb = numeroNaBusca(q);
   if (nb) {
@@ -1549,9 +1566,10 @@ async function pintarBusca(q, confirmou) {
     const k = achar(nb.bid, nb.v);
     if (k && confirmou) { voltaBusca = {q}; lembrar(q); return abrirLivro(nb.bid, null, k); }
     B$ = {...B$, q, r: null, numero: k ? {k, bid: nb.bid} : {erro: nb}};
+    kd(k ? 'achou' : 'parado');
     return painelNumero();
   }
-  if (q.length < 3) return painelSugestoes(q);
+  if (q.length < 3) { kd('parado'); return painelSugestoes(q); }
   if (!Motor.pronto) painelCarregando();
   const r = await Motor.consultar(q, {limite: 40});
   if (vez !== B$.vez) return;   // a pessoa já digitou outra coisa
@@ -1559,6 +1577,8 @@ async function pintarBusca(q, confirmou) {
   if (vez !== B$.vez) return;
   const mudou = B$.q !== q;
   B$ = {...B$, q, r, numero: null, filtro: mudou ? '' : B$.filtro, mostrar: mudou ? 8 : B$.mostrar};
+  const achou = !r.vazio && (r.resultados || []).length;
+  kd(achou ? 'achou' : 'parado');
   if (confirmou) lembrar(q);
   else { clearTimeout(pintarBusca.t); pintarBusca.t = setTimeout(() => { if (B$.q === q && B$.r && !B$.r.vazio) lembrar(q); }, 2500); }
   painelResultados(mudou);
