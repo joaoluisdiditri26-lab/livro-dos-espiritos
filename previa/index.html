@@ -10,8 +10,8 @@
 <title>Cepa · Obras básicas de Allan Kardec</title>
 <script>try { const t = localStorage.getItem('cepa-tema'); if (t === 'escuro' || t === 'claro') document.documentElement.dataset.theme = t === 'escuro' ? 'dark' : 'light'; } catch (_) {}</script>
 <meta name="description" content="Cepa: as cinco obras básicas de Allan Kardec no celular. Pesquisa inteligente, marca-texto com reflexões, marcador em cada livro, favoritas e lembrete diário. Funciona sem internet.">
-<link rel="icon" type="image/png" href="../icones/favicon-48.png">
-<link rel="apple-touch-icon" href="../icones/icone-apple-180.png">
+<link rel="icon" type="image/png" href="../icones/v2/favicon-48.png">
+<link rel="apple-touch-icon" href="../icones/v2/icone-apple-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cepa">
@@ -46,7 +46,7 @@ a{color:inherit}
 #palco .brilho{position:absolute;left:50%;top:50%;width:min(110vw,520px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
   background:radial-gradient(circle,rgba(255,214,120,.30),rgba(255,214,120,0) 60%);opacity:0;pointer-events:none}
 #palco .logo{position:absolute;left:50%;top:50%;width:168px;height:168px;margin:-84px 0 0 -84px;will-change:transform}
-#palco .nomeapp{position:absolute;left:0;right:0;top:calc(50% + 120px);text-align:center;font:500 30px/1.2 Inter,system-ui,sans-serif;color:#fff;margin:0}
+#palco .nomeapp{position:absolute;left:50%;top:calc(50% + 112px);height:58px;width:auto;translate:-50% 0;margin:0}
 #palco .saud{position:absolute;left:0;right:0;top:calc(50% + 104px);text-align:center;padding:0 24px}
 #palco .oi{margin:0;font:600 clamp(36px,10vw,52px)/1.1 Literata,Georgia,serif;letter-spacing:-.015em;opacity:0}
 #palco .sub{margin:8px 0 0;font:500 clamp(18px,4.8vw,22px)/1.4 Inter,system-ui,sans-serif;opacity:0}
@@ -171,8 +171,9 @@ a{color:inherit}
 #topo{background:var(--capa);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:22px;position:relative;view-transition-name:topo;--cor:var(--capa)}
 #topo.livro{background:var(--cor)}
 .linha{display:flex;align-items:center;gap:12px;min-height:48px}
-.marca{display:flex;align-items:center;gap:10px;font:600 22px Literata,Georgia,serif;text-decoration:none;color:#fff;margin-right:auto}
-.marca img{width:44px;height:44px}
+.marca{display:flex;align-items:center;text-decoration:none;margin-right:auto}
+.marca img{width:60px;height:60px;margin:-6px 0 -6px -4px}
+.marca img.epa{width:90px;height:60px;margin-left:-6px}
 .circ{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;cursor:pointer;font:700 17px Literata,Georgia,serif;padding:0;overflow:hidden}
 .circ.eu{border:2px solid var(--ouro);view-transition-name:eu}
 .circ.eu svg,.circ.eu img{width:100%;height:100%;object-fit:cover}
@@ -492,8 +493,8 @@ html.volta::view-transition-new(root){animation-name:vtEntraV}
 <body>
 <div id="palco">
   <div class="luz"></div><div class="brilho"></div>
-  <img class="logo" src="../icones/marca-simbolo-512.png" alt="">
-  <p class="nomeapp">Cepa</p>
+  <img class="logo" src="../icones/v2/simbolo-512.png" alt="">
+  <img class="nomeapp" src="../icones/v2/marca.svg" alt="Cepa">
   <div class="saud"><p class="oi">Olá!</p><p class="sub">Boas-vindas à Cepa.</p></div>
   <button class="pular" type="button">Pular</button>
   <section class="ob" aria-live="polite"><div class="alca"></div><div class="passos"></div></section>
@@ -839,7 +840,7 @@ function mostrarInicio(semAnimar) {
   topo.className = 'band'; topo.style.viewTransitionName = 'topo'; topo.style.removeProperty('--cor');
   document.querySelector('meta[name=theme-color]').content = '#5f0321';
   const nome = perfil && perfil.nome;
-  topo.innerHTML = `<div class="linha"><a class="marca"><img src="../icones/marca-simbolo-192.png" alt="">Cepa</a>
+  topo.innerHTML = `<div class="linha"><a class="marca" aria-label="Cepa"><img src="../icones/v2/simbolo-192.png" alt=""><img class="epa" src="../icones/v2/epa.svg" alt=""></a>
       <button class="circ" title="Tamanho da letra">Aa</button><button class="circ sino${lembrete ? ' ativo' : ''}" id="sino" title="Lembrete diário" aria-label="${lembrete ? 'Lembrete diário ativo' : 'Ativar lembrete diário'}">${SVGSINO}</button><button class="circ eu" title="Meu perfil">${fotoHTML(perfil)}</button></div>
     <p class="ola">${nome ? `Olá, ${esc(nome)}` : 'Olá!'}</p><p class="ola-sub">O que vamos estudar hoje?</p>
     <div class="busca-l"><div class="busca">${KARDEC}<input type="search" placeholder="Pergunte ou digite um número" enterkeyhint="search" aria-label="Pesquisar nas obras de Kardec" autocomplete="off" spellcheck="false"><button class="limpa" type="button" aria-label="Limpar pesquisa" hidden>${SVGX}</button></div><button class="cancelar" type="button">Cancelar</button></div>`;
@@ -1992,7 +1993,7 @@ function textoParaEnviar(m) {
 async function desenharCard(m) {
   const it = itemDe(m.bid, m.k), B = BK[m.bid];
   await Promise.all(['600 60px Literata', 'italic 500 60px Literata', '600 30px Inter', '500 30px Inter'].map(f => document.fonts.load(f).catch(() => {})));
-  const logo = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = '../icones/marca-simbolo-192.png'; });
+  const logo = await new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = '../icones/v2/marca.svg'; });
   const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   g.fillStyle = B.cor; g.fillRect(0, 0, W, H);
   const luz = g.createRadialGradient(W * .3, H * .18, 40, W * .3, H * .18, W * .95); luz.addColorStop(0, 'rgba(255,240,215,.22)'); luz.addColorStop(1, 'rgba(255,240,215,0)'); g.fillStyle = luz; g.fillRect(0, 0, W, H);
@@ -2013,8 +2014,7 @@ async function desenharCard(m) {
   g.fillStyle = '#F2CF7E'; g.font = '600 34px Inter, system-ui, sans-serif'; g.fillText('Allan Kardec', M, yb);
   g.fillStyle = 'rgba(255,248,236,.86)'; g.font = '500 30px Inter, system-ui, sans-serif';
   const ref = `${B.titulo}${it ? ' · ' + rotulo(it) : ''}`; quebra(ref, larg).slice(0, 2).forEach((l, i) => g.fillText(l, M, yb + 48 + i * 40));
-  if (logo) g.drawImage(logo, W - M - 64, 84, 64, 64);
-  g.fillStyle = 'rgba(255,248,236,.92)'; g.font = '600 34px Literata, Georgia, serif'; g.textAlign = 'right'; g.fillText('Cepa', W - M - 80, 128);
+  if (logo) { const lh = 96, lw = lh * logo.width / logo.height; g.drawImage(logo, W - M - lw, 70, lw, lh); }
   return c;
 }
 async function compartilharTrecho(m) {
@@ -2234,7 +2234,7 @@ function abrirLembrete() {
   v.innerHTML = `<section class="ob lemb" role="dialog" aria-label="Lembrete diário"><div class="alca"></div><div class="passo">
     <h2>Lembrete diário</h2>
     <p class="t" id="lb-st"></p>
-    <div class="notif"><img src="../icones/marca-icone-192.png" alt=""><div><small>Cepa · agora</small><b>${LEMBRETE_TIT}</b><span>${LEMBRETE_TXT}</span></div></div>
+    <div class="notif"><img src="../icones/v2/marca-icone-192.png" alt=""><div><small>Cepa · agora</small><b>${LEMBRETE_TIT}</b><span>${LEMBRETE_TXT}</span></div></div>
     <p class="lb-t">Horário</p>
     <div class="relogio"><div class="faixa" aria-hidden="true"></div><div class="roda" id="rd-h" role="listbox" aria-label="Hora"></div><span class="dp">:</span><div class="roda" id="rd-m" role="listbox" aria-label="Minutos"></div></div>
     <div id="lb-bts"></div>
@@ -2336,8 +2336,8 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstala
 addEventListener('appinstalled', () => { ev('instalou'); pedidoInstalar = null; document.querySelectorAll('.inst').forEach(x => x.remove()); avisar('Pronto! Procure o ícone da Cepa na tela inicial do celular.'); });
 function instalarHTML(id = '') {
   if (ehInstalado()) return '';
-  if (pedidoInstalar) return `<button class="inst" ${id ? `id="${id}"` : ''} data-inst><img src="../icones/marca-icone-192.png" alt=""><span><b>Instalar a Cepa no celular</b>Abre direto pelo ícone, como um aplicativo, e funciona sem internet.</span></button>`;
-  if (ehIOS()) return `<div class="inst" ${id ? `id="${id}"` : ''}><img src="../icones/marca-icone-192.png" alt=""><span><b>Instalar no iPhone</b>No Safari, toque em Compartilhar <span aria-hidden="true">⎋</span> e depois em “Adicionar à Tela de Início”.</span></div>`;
+  if (pedidoInstalar) return `<button class="inst" ${id ? `id="${id}"` : ''} data-inst><img src="../icones/v2/marca-icone-192.png" alt=""><span><b>Instalar a Cepa no celular</b>Abre direto pelo ícone, como um aplicativo, e funciona sem internet.</span></button>`;
+  if (ehIOS()) return `<div class="inst" ${id ? `id="${id}"` : ''}><img src="../icones/v2/marca-icone-192.png" alt=""><span><b>Instalar no iPhone</b>No Safari, toque em Compartilhar <span aria-hidden="true">⎋</span> e depois em “Adicionar à Tela de Início”.</span></div>`;
   return '';
 }
 function ligarInstalar(r) {
