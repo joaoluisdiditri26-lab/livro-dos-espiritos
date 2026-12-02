@@ -34,11 +34,14 @@ jobs:
           get "stats/total?${Q}" > out/total.json; sleep 1
           get "stats/hits?${Q}&limit=100&group=day" > out/hits.json; sleep 1
           for p in browsers systems sizes locations toprefs; do get "stats/${p}?${Q}&limit=20" > "out/${p}.json"; sleep 1; done
-          jq -n --arg gerado "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg inicio "$INICIO" --arg fim "$FIM" \
+          # arquivo enxuto: o painel recebe a resposta inteira do GitHub, e arquivo grande chega cortado
+          jq -nc --arg gerado "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg inicio "$INICIO" --arg fim "$FIM" \
             --slurpfile total out/total.json --slurpfile hits out/hits.json \
             --slurpfile navegadores out/browsers.json --slurpfile sistemas out/systems.json \
             --slurpfile telas out/sizes.json --slurpfile locais out/locations.json --slurpfile origens out/toprefs.json \
-            '{gerado:$gerado, inicio:$inicio, fim:$fim, total:$total[0], hits:$hits[0],
+            '{gerado:$gerado, inicio:$inicio, fim:$fim,
+              total:($total[0] | .stats |= map({day, daily})),
+              hits:($hits[0] | .hits |= map({path, event, count, title})),
               navegadores:$navegadores[0], sistemas:$sistemas[0], telas:$telas[0], locais:$locais[0], origens:$origens[0]}' > estatisticas.json
           echo "Visualizações nos últimos 30 dias: $(jq '.total.total' estatisticas.json)"
 
