@@ -1,6 +1,6 @@
 // Guarda o app e o livro no aparelho para funcionar sem internet.
 // Ao mudar qualquer arquivo, aumente a versão abaixo.
-const VERSAO = 'cepa-v18';
+const VERSAO = 'cepa-v19';
 const FONTES = 'lde-fontes';
 const ARQUIVOS = [
   './', './index.html', './busca.js', './avatares.js', './manifest.webmanifest', './conta.js', './firebase-config.js', './privacidade.html',
@@ -43,6 +43,10 @@ self.addEventListener('activate', e => {
   })());
 });
 
+// Busca no site sem usar cópia velha do navegador. Se o endereço redireciona (ex.: /links -> /links/),
+// devolve o redirecionamento para o navegador seguir (o Chrome recusa página "já redirecionada" vinda do service worker).
+const daRede = req => fetch(req.url, {cache: 'no-cache', credentials: 'same-origin'}).then(r => r.redirected ? Response.redirect(r.url, 302) : r);
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
@@ -62,7 +66,7 @@ self.addEventListener('fetch', e => {
 
   // A prévia do novo layout não usa nada guardado: sempre a versão mais nova do site.
   if (url.pathname.includes('/previa/')) {
-    e.respondWith(fetch(req.url, {cache: 'no-cache', credentials: 'same-origin'}));
+    e.respondWith(daRede(req));
     return;
   }
 
@@ -72,8 +76,8 @@ self.addEventListener('fetch', e => {
     const raiz = new URL(self.registration.scope).pathname;
     const ehApp = url.pathname === raiz || url.pathname === raiz + 'index.html';
     // no-cache: confere com o site a cada abertura (sem ficar preso numa cópia velha do navegador)
-    e.respondWith(fetch(req.url, {cache: 'no-cache', credentials: 'same-origin'}).then(r => {
-      if (ehApp && r.ok) { const copy = r.clone(); caches.open(VERSAO).then(c => c.put('./index.html', copy)); }
+    e.respondWith(daRede(req).then(r => {
+      if (ehApp && r.ok && r.type !== 'opaqueredirect' && r.status === 200) { const copy = r.clone(); caches.open(VERSAO).then(c => c.put('./index.html', copy)); }
       return r;
     }).catch(() => caches.match(ehApp ? './index.html' : req).then(h => h || caches.match('./index.html'))));
     return;
