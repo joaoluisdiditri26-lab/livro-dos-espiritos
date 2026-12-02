@@ -108,6 +108,11 @@ cite{display:block;font:600 13.5px/1.3 Inter,system-ui,sans-serif;font-style:nor
 .legenda{text-align:center;min-height:52px;margin:12px 0 0;font:600 16px/1.4 Inter,system-ui,sans-serif;color:#fff}
 .legenda small{display:block;font-weight:500;color:var(--creme);opacity:.85}
 
+.video{position:relative;width:min(320px,82vw);aspect-ratio:9/16;margin:22px auto 0;border-radius:28px;overflow:hidden;background:#3e0014;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(233,196,106,.3)}
+.video video{display:block;width:100%;height:100%;object-fit:cover}
+.som{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:6px;padding:9px 14px 9px 11px;border:0;border-radius:99px;background:rgba(20,0,8,.62);color:#fff;font:600 13.5px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.som svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.som[aria-pressed="false"] .on,.som[aria-pressed="true"] .x{display:none}
 .recursos{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
 .recursos li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(255,249,236,.07);border:1px solid rgba(233,196,106,.18)}
 .recursos li span{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(242,201,76,.16);color:var(--ouro2)}
@@ -176,14 +181,10 @@ footer a{color:var(--ouro2)}
   <section class="rv" id="app">
     <span class="olho">O que tem no app</span>
     <h2>Feito para facilitar o estudo do Evangelho de Jesus no dia a dia</h2>
-    <div class="cel" aria-label="Telas do app"><div class="tela">
-      <img src="../../links/img/tela1.webp" alt="Tela inicial da Cepa com a pesquisa e a mensagem do dia" class="ativo">
-      <img src="../../links/img/tela2.webp" alt="Estante com os cinco livros">
-      <img src="../../links/img/tela3.webp" alt="Pesquisa inteligente nos cinco livros">
-      <img src="../../links/img/tela4.webp" alt="Leitura de uma questão d'O Livro dos Espíritos">
-    </div></div>
-    <div class="pontos" aria-hidden="true"><i class="ativo"></i><i></i><i></i><i></i></div>
-    <p class="legenda" id="legenda" aria-live="polite"></p>
+    <div class="video">
+      <video id="vd" src="../../links/img/cepa-video.mp4" poster="../../links/img/cepa-video-capa.webp" muted loop playsinline preload="metadata" aria-label="Vídeo mostrando como a Cepa funciona"></video>
+      <button class="som" id="som" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="x" d="M16 9l5 6M21 9l-5 6"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ativar som</span></button>
+    </div>
     <ul class="recursos">
       <li><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><b>Pesquisa inteligente</b><small>Pergunte do seu jeito ou digite o número da questão. Ela procura nos cinco livros.</small></div></li>
       <li><span><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><div><b>Marca-texto e reflexões</b><small>Destaque trechos, escreva o que sentiu e compartilhe como imagem.</small></div></li>
@@ -225,14 +226,10 @@ const PLAY_URL = '';
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold: .18});
   document.querySelectorAll('.rv, .estante').forEach(el => io.observe(el));
 
-  // telas do app trocando sozinhas
-  const imgs = [...document.querySelectorAll('.cel img')], pts = [...document.querySelectorAll('.pontos i')], leg = document.getElementById('legenda');
-  const textos = [['Tudo começa na tela inicial', 'Pesquisa, mensagem do dia e de onde você parou'], ['Sua estante', 'Os cinco livros, na ordem que você quiser'], ['Pesquisa inteligente', 'Pergunte do seu jeito, ela acha nos cinco livros'], ['Leitura confortável', 'Questão por questão, com a resposta dos Espíritos']];
-  let n = 0;
-  let ant = -1;
-  const mostra = i => { imgs.forEach((im, j) => { im.classList.toggle('ativo', j === i); im.classList.toggle('antes', j === ant && j !== i); }); ant = i; pts.forEach((p, j) => p.classList.toggle('ativo', j === i)); leg.innerHTML = `${textos[i][0]}<small>${textos[i][1]}</small>`; };
-  mostra(0);
-  setInterval(() => { if (!document.hidden) mostra(n = (n + 1) % imgs.length); }, 3200);
+  // vídeo: toca sem som quando aparece na tela e pausa quando sai; o botão liga e desliga o som
+  const vd = document.getElementById('vd'), som = document.getElementById('som');
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) vd.play().catch(() => {}); else vd.pause(); }), {threshold: .35}).observe(vd);
+  som.onclick = () => { vd.muted = !vd.muted; if (!vd.muted) { vd.play().catch(() => {}); } som.setAttribute('aria-pressed', !vd.muted); som.querySelector('span').textContent = vd.muted ? 'Ativar som' : 'Som ligado'; };
 })();
 </script>
 </body>
