@@ -42,7 +42,8 @@ main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(env(
 h1{margin:0}
 @keyframes letra{to{opacity:1;transform:none}}
 .lema{margin:12px 0 0;font:500 18px/1.45 Inter,system-ui,sans-serif;color:var(--creme);opacity:0;animation:aparece .8s var(--entra) .75s forwards;max-width:30ch}
-.lema b{color:var(--ouro2);font-weight:600}
+.lema b{color:var(--ouro2);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.lema small{display:block;margin-top:6px;font-size:15px;color:var(--ouro);letter-spacing:.02em}
 @keyframes aparece{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* botões de link */
@@ -106,6 +107,11 @@ cite{display:block;font:600 13.5px/1.3 Inter,system-ui,sans-serif;font-style:nor
 .legenda{text-align:center;min-height:52px;margin:12px 0 0;font:600 16px/1.4 Inter,system-ui,sans-serif;color:#fff}
 .legenda small{display:block;font-weight:500;color:var(--creme);opacity:.85}
 
+.video{position:relative;width:min(320px,82vw);aspect-ratio:9/16;margin:22px auto 0;border-radius:28px;overflow:hidden;background:#3e0014;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 1px rgba(233,196,106,.3)}
+.video video{display:block;width:100%;height:100%;object-fit:cover}
+.som{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:6px;padding:9px 14px 9px 11px;border:0;border-radius:99px;background:rgba(20,0,8,.62);color:#fff;font:600 13.5px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.som svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.som[aria-pressed="false"] .on,.som[aria-pressed="true"] .x{display:none}
 .recursos{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
 .recursos li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(255,249,236,.07);border:1px solid rgba(233,196,106,.18)}
 .recursos li span{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(242,201,76,.16);color:var(--ouro2)}
@@ -139,7 +145,7 @@ footer a{color:var(--ouro2)}
 <main>
   <header class="marca">
     <h1 class="logotipo" aria-label="Cepa"><img class="c" src="../icones/v2/simbolo-512.png" alt=""><img class="epa" src="../icones/v2/epa.svg" alt=""></h1>
-    <p class="lema">As cinco obras básicas de <b>Allan Kardec</b> no seu celular. Grátis e sem anúncios.</p>
+    <p class="lema">O estudo das obras básicas de Kardec <b>como você nunca viu</b>.<small>Grátis e sem anúncios</small></p>
   </header>
 
   <nav class="links" aria-label="Links da Cepa">
@@ -164,37 +170,20 @@ footer a{color:var(--ouro2)}
       <li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima).</li>
       <li>Toque em <b>Adicionar à Tela de Início</b>. Pronto: a Cepa vira um app no seu iPhone.</li>
     </ol></div></div>
-    <a class="lk" href="#historia">
+    <a class="lk" href="#app">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-8-6.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4.5-4 8-8 11z"/></svg></span>
-      <span class="tx"><b>Conhecer a Cepa</b><small>A história do nome e o que tem no app</small></span>
+      <span class="tx"><b>Conhecer a Cepa</b><small>Veja tudo o que o app faz</small></span>
       <svg class="seta" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
     </a>
   </nav>
 
-  <section id="historia" class="rv">
-    <span class="olho">Por que Cepa?</span>
-    <h2>O nome veio do próprio Livro dos Espíritos</h2>
-    <p>Nos Prolegômenos, os Espíritos pedem a Kardec que coloque no começo do livro o desenho de uma cepa, o tronco da videira:</p>
-    <blockquote>Porás no cabeçalho do livro a cepa que te desenhamos, porque é o emblema do trabalho do Criador. [...] O corpo é a cepa; o espírito é o licor; a alma ou espírito ligado à matéria é o bago.<cite>O Livro dos Espíritos, Prolegômenos</cite></blockquote>
-    <div class="videira">
-      <div><b>Cepa</b><small>o corpo</small></div>
-      <div><b>Licor</b><small>o espírito</small></div>
-      <div><b>Bago</b><small>a alma ligada à matéria</small></div>
-    </div>
-    <p style="margin-top:16px">Por isso o símbolo do app é um <b style="color:var(--ouro2)">C</b> que forma uma videira, com folha, gavinha e bago.</p>
-  </section>
-
   <section class="rv" id="app">
     <span class="olho">O que tem no app</span>
-    <h2>Feito para estudar todo dia</h2>
-    <div class="cel" aria-label="Telas do app"><div class="tela">
-      <img src="img/tela1.webp" alt="Tela inicial da Cepa com a pesquisa e a mensagem do dia" class="ativo">
-      <img src="img/tela2.webp" alt="Estante com os cinco livros">
-      <img src="img/tela3.webp" alt="Pesquisa inteligente nos cinco livros">
-      <img src="img/tela4.webp" alt="Leitura de uma questão d'O Livro dos Espíritos">
-    </div></div>
-    <div class="pontos" aria-hidden="true"><i class="ativo"></i><i></i><i></i><i></i></div>
-    <p class="legenda" id="legenda" aria-live="polite"></p>
+    <h2>Feito para facilitar o estudo do Evangelho de Jesus no dia a dia</h2>
+    <div class="video">
+      <video id="vd" src="img/cepa-video.mp4" poster="img/cepa-video-capa.webp" muted loop playsinline preload="metadata" aria-label="Vídeo mostrando como a Cepa funciona"></video>
+      <button class="som" id="som" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="x" d="M16 9l5 6M21 9l-5 6"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ativar som</span></button>
+    </div>
     <ul class="recursos">
       <li><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><b>Pesquisa inteligente</b><small>Pergunte do seu jeito ou digite o número da questão. Ela procura nos cinco livros.</small></div></li>
       <li><span><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span><div><b>Marca-texto e reflexões</b><small>Destaque trechos, escreva o que sentiu e compartilhe como imagem.</small></div></li>
@@ -203,27 +192,6 @@ footer a{color:var(--ouro2)}
       <li><span><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></span><div><b>Modo escuro e letra ajustável</b><small>Leitura confortável de dia e de noite.</small></div></li>
       <li><span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>Grátis, sem anúncios, funciona sem internet</b><small>Com conta opcional para guardar seus estudos em outro celular.</small></div></li>
     </ul>
-  </section>
-
-  <section class="rv">
-    <span class="olho">As cinco obras</span>
-    <h2>A Codificação inteira, na fonte</h2>
-    <p>Texto completo de Allan Kardec, na tradução de Guillon Ribeiro.</p>
-    <div class="estante" id="estante">
-      <div class="fila">
-        <div class="lv" style="--c:#7a1c3a;height:92%;transition-delay:.05s"><span>O Livro dos Espíritos</span></div>
-        <div class="lv" style="--c:#1f5560;height:84%;transition-delay:.15s"><span>O Livro dos Médiuns</span></div>
-        <div class="lv" style="--c:#9a6a12;height:100%;transition-delay:.25s"><span>O Evangelho segundo o Espiritismo</span></div>
-        <div class="lv" style="--c:#283a6b;height:82%;transition-delay:.35s"><span>O Céu e o Inferno</span></div>
-        <div class="lv" style="--c:#3f6b26;height:88%;transition-delay:.45s"><span>A Gênese</span></div>
-      </div>
-      <div class="prateleira"></div>
-    </div>
-    <a class="lk voltar" href="https://cepa.app.br/" style="opacity:1;transform:none;animation:none">
-      <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg></span>
-      <span class="tx"><b>Começar a estudar</b><small>cepa.app.br</small></span>
-      <svg class="seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </a>
   </section>
 
   <footer>
@@ -250,21 +218,17 @@ const PLAY_URL = '';
   const bi = document.getElementById('btn-ios'), ios = document.getElementById('ios');
   bi.onclick = () => { const a = ios.classList.toggle('aberto'); bi.setAttribute('aria-expanded', a); bi.querySelector('.seta').style.transform = a ? 'rotate(180deg)' : ''; };
 
-  // "Conhecer a Cepa" desce suave até a história
-  document.querySelector('a[href="#historia"]').onclick = e => { e.preventDefault(); document.getElementById('historia').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+  // "Conhecer a Cepa" desce suave até o que tem no app
+  document.querySelector('a[href="#app"]').onclick = e => { e.preventDefault(); document.getElementById('app').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
 
   // seções aparecem ao rolar
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), {threshold: .18});
   document.querySelectorAll('.rv, .estante').forEach(el => io.observe(el));
 
-  // telas do app trocando sozinhas
-  const imgs = [...document.querySelectorAll('.cel img')], pts = [...document.querySelectorAll('.pontos i')], leg = document.getElementById('legenda');
-  const textos = [['Tudo começa na tela inicial', 'Pesquisa, mensagem do dia e de onde você parou'], ['Sua estante', 'Os cinco livros, na ordem que você quiser'], ['Pesquisa inteligente', 'Pergunte do seu jeito, ela acha nos cinco livros'], ['Leitura confortável', 'Questão por questão, com a resposta dos Espíritos']];
-  let n = 0;
-  let ant = -1;
-  const mostra = i => { imgs.forEach((im, j) => { im.classList.toggle('ativo', j === i); im.classList.toggle('antes', j === ant && j !== i); }); ant = i; pts.forEach((p, j) => p.classList.toggle('ativo', j === i)); leg.innerHTML = `${textos[i][0]}<small>${textos[i][1]}</small>`; };
-  mostra(0);
-  setInterval(() => { if (!document.hidden) mostra(n = (n + 1) % imgs.length); }, 3200);
+  // vídeo: toca sem som quando aparece na tela e pausa quando sai; o botão liga e desliga o som
+  const vd = document.getElementById('vd'), som = document.getElementById('som');
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) vd.play().catch(() => {}); else vd.pause(); }), {threshold: .35}).observe(vd);
+  som.onclick = () => { vd.muted = !vd.muted; if (!vd.muted) { vd.play().catch(() => {}); } som.setAttribute('aria-pressed', !vd.muted); som.querySelector('span').textContent = vd.muted ? 'Ativar som' : 'Som ligado'; };
 })();
 </script>
 </body>
