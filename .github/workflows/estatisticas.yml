@@ -18,6 +18,38 @@ jobs:
   buscar:
     runs-on: ubuntu-latest
     steps:
+      - name: Contar contas e lembretes no Firebase
+        # se falhar, o painel continua com os outros números
+        continue-on-error: true
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          echo '{}' > firebase.json
+          python3 - <<'PY'
+          import json, os, re
+          t = os.environ.get('SA', '')
+          try:
+              c = json.loads(t)
+          except Exception:
+              campo = lambda k: (re.search(r'"%s"\s*:\s*"([^"]*)"' % k, t) or [None, None])[1]
+              chave = re.search(r'-----BEGIN PRIVATE KEY-----[\s\S]*?-----END PRIVATE KEY-----', t)
+              c = {'type': 'service_account', 'project_id': campo('project_id'), 'client_email': campo('client_email'),
+                   'private_key': chave.group(0).replace('\\n', '\n') if chave else None, 'token_uri': 'https://oauth2.googleapis.com/token'}
+          json.dump(c, open('/tmp/sa.json', 'w')); open('/tmp/projeto', 'w').write(c['project_id'])
+          PY
+          gcloud auth activate-service-account --key-file=/tmp/sa.json --quiet
+          TOKEN=$(gcloud auth print-access-token); P=$(cat /tmp/projeto); rm -f /tmp/sa.json
+          conta() {
+            curl -sS --fail-with-body -X POST -H "Authorization: Bearer ${TOKEN}" -H "Content-Type: application/json" \
+              "https://firestore.googleapis.com/v1/projects/${P}/databases/(default)/documents:runAggregationQuery" \
+              -d "{\"structuredAggregationQuery\":{\"structuredQuery\":{\"from\":[{\"collectionId\":\"$1\"}]},\"aggregations\":[{\"alias\":\"n\",\"count\":{}}]}}" \
+              | jq '[.[] | .result.aggregateFields.n.integerValue // empty][0] // "0" | tonumber'
+          }
+          jq -nc --argjson contas "$(conta usuarios)" --argjson lembretes "$(conta lembretes)" --arg em "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{contas:$contas, lembretes:$lembretes, contado_em:$em}' > firebase.json
+          cat firebase.json
+
       - name: Buscar números no GoatCounter
         env:
           GC_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
@@ -34,15 +66,21 @@ jobs:
           get "stats/total?${Q}" > out/total.json; sleep 1
           get "stats/hits?${Q}&limit=100&group=day" > out/hits.json; sleep 1
           for p in browsers systems sizes locations toprefs; do get "stats/${p}?${Q}&limit=20" > "out/${p}.json"; sleep 1; done
+          # desde o começo do app: aparelhos novos (cada aparelho conta uma vez só) e o dia em que cada um chegou
+          get "stats/hits?start=2026-11-01T00:00:00Z&end=${FIM}&limit=200&group=day" > out/tudo.json
           # arquivo enxuto: o painel recebe a resposta inteira do GitHub, e arquivo grande chega cortado
           jq -nc --arg gerado "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg inicio "$INICIO" --arg fim "$FIM" \
             --slurpfile total out/total.json --slurpfile hits out/hits.json \
             --slurpfile navegadores out/browsers.json --slurpfile sistemas out/systems.json \
             --slurpfile telas out/sizes.json --slurpfile locais out/locations.json --slurpfile origens out/toprefs.json \
+            --slurpfile tudo out/tudo.json --slurpfile fb firebase.json \
             '{gerado:$gerado, inicio:$inicio, fim:$fim,
               total:($total[0] | .stats |= map({day, daily})),
               hits:($hits[0] | .hits |= map({path, event, count, title})),
-              navegadores:$navegadores[0], sistemas:$sistemas[0], telas:$telas[0], locais:$locais[0], origens:$origens[0]}' > estatisticas.json
+              navegadores:$navegadores[0], sistemas:$sistemas[0], telas:$telas[0], locais:$locais[0], origens:$origens[0],
+              aparelhos:(($tudo[0].hits // []) | map(select(.path == "evento/aparelho-novo")) | first // {count:0, stats:[]}
+                | {desde:"2026-11-01", total:(.count // 0), por_dia:((.stats // []) | map({day, daily}) | map(select(.daily > 0)))}),
+              firebase:$fb[0]}' > estatisticas.json
           echo "Visualizações nos últimos 30 dias: $(jq '.total.total' estatisticas.json)"
 
       - name: Guardar no ramo dados-uso

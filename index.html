@@ -512,6 +512,8 @@ window.GOATCOUNTER_CODE = 'livrodosespiritos';
   const fila = [], feito = new Set();
   const conta = n => { try { window.goatcounter.count({path: 'evento/' + n, title: n, event: true}); } catch (_) {} };
   window.ev = function (n) { if (feito.has(n)) return; feito.add(n); const g = window.goatcounter; if (g && g.count) conta(n); else fila.push(n); };
+  // aparelho novo: conta uma única vez por aparelho, para saber quantos aparelhos já usaram o app (sem nome, e-mail ou id)
+  if (!/\/previa\//.test(location.pathname)) try { if (!localStorage.getItem('cepa-aparelho')) { localStorage.setItem('cepa-aparelho', '1'); window.ev('aparelho-novo'); } } catch (_) {}
   const c = window.GOATCOUNTER_CODE; if (!c) return;
   const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = 'https://' + c + '.goatcounter.com/count';
   s.onload = () => { const g = window.goatcounter; if (g && g.count) fila.splice(0).forEach(conta); };
@@ -939,7 +941,7 @@ function ligarOrganizar(fil) {
 }
 
 async function abrirLivro(bid, cartao, chave, origem) {
-  viaEstante = null;
+  viaEstante = null; ev('leu-' + bid);
   const d = await carregar(bid);
   const k = chave || (marcas[bid] && marcas[bid].k) || d.itens.find(x => x.n)?.k || d.itens[0].k;
   limpaNomes();
@@ -1509,6 +1511,7 @@ function ligarCartoes(alvo, deOnde) {
       const a = b.dataset.a, it = LIB[bid].itens.find(i => i.k === k);
       if (a === 'tudo') { $('.txt', c).classList.remove('corta'); b.remove(); }
       else if (a === 'abrir') {
+        ev('abriu-resultado');
         if (deOnde) voltaBusca = deOnde(); else if (estado.tela === 'favoritas') voltaMarcacoes = estado.tela;
         if (estado.tela === 'livro' && estado.bid === bid) { estado.k = k; trocarAba('ler'); }
         else abrirLivro(bid, null, k, c);
@@ -1528,7 +1531,7 @@ async function compartilhar(it, bid) {
   const B = BK[bid];
   const texto = `${B.titulo} — ${rotulo(it)}\n\n` + it.b.map(([t, x]) => t === 'k' ? `Comentário de Kardec: ${x}` : x).join('\n\n') + '\n\nAllan Kardec · lido na Cepa';
   const url = 'https://cepa.app.br/';
-  try { if (navigator.share) { await navigator.share({title: `${B.sig} · ${rotulo(it)}`, text: texto, url}); return; } }
+  try { if (navigator.share) { await navigator.share({title: `${B.sig} · ${rotulo(it)}`, text: texto, url}); ev('compartilhou-resultado'); return; } }
   catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(texto + '\n' + url); avisar('Texto copiado. É só colar onde quiser.'); }
   catch (_) { avisar('Não consegui compartilhar deste aparelho.'); }
@@ -1559,6 +1562,7 @@ async function pintarBusca(q, confirmou) {
   const limpa = $('.busca .limpa', topo); if (limpa) limpa.hidden = !q;
   if (!q) { B$.q = ''; B$.r = null; kd('parado'); return painelSugestoes(); }
   kd('procura');
+  if (q.length >= 2) ev(numeroNaBusca(q) ? 'busca-numero' : 'busca-assunto');
   // número de questão: mostra o trecho na hora; o Enter abre direto no livro
   const nb = numeroNaBusca(q);
   if (nb) {
@@ -1964,7 +1968,7 @@ function abrirReflexao(id) {
     const x = destaques.find(d => d.id === id); if (!x) return;
     const novo = ta.value.replace(/\s+$/, ''); if (novo === (x.nota || '')) return;
     const tinha = !!(x.nota && x.nota.trim());
-    x.nota = novo; x.tn = Date.now(); salvarDestaques();
+    x.nota = novo; x.tn = Date.now(); salvarDestaques(); if (novo.trim()) ev('refletiu');
     st.textContent = novo.trim() ? 'Salva automaticamente.' : 'Reflexão vazia.';
     $('[data-a=apagar]', v).hidden = !novo.trim();
     if (tinha !== !!novo.trim() && estado.tela === 'livro') repintarPagina();
@@ -2029,7 +2033,7 @@ async function compartilharTrecho(m) {
   $('[data-a=fechar]', v).onclick = fechar;
   const texto = textoParaEnviar(m);
   $('[data-a=txt]', v).onclick = async () => {
-    try { if (navigator.share) { await navigator.share({text: texto + '\n\n' + URL_APP}); fechar(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { if (navigator.share) { await navigator.share({text: texto + '\n\n' + URL_APP}); ev('compartilhou-texto'); fechar(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(texto + '\n\n' + URL_APP); fechar(); avisar('Texto copiado. É só colar onde quiser.'); } catch (_) { avisar('Não consegui compartilhar deste aparelho.'); }
   };
   const c = await desenharCard(m), prev = $('.card-prev', v), bi = $('[data-a=img]', v);
@@ -2041,7 +2045,7 @@ async function compartilharTrecho(m) {
   const it = itemDe(m.bid, m.k), nome = `cepa-${m.bid}-${(it && (it.n || it.k.split(':')[1]) || 'trecho').toString().replace(/[^\w.-]+/g, '-')}.png`;
   bi.onclick = async () => {
     const f = new File([blob], nome, {type: 'image/png'});
-    try { if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], text: texto}); fechar(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], text: texto}); ev('compartilhou-imagem'); fechar(); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     const a = document.createElement('a'); a.href = url; a.download = nome; document.body.append(a); a.click(); a.remove();
     avisar('Imagem salva no aparelho.'); fechar();
   };
@@ -2122,8 +2126,8 @@ function ligarAa() {
       p.innerHTML = '<div class="lt-l"><span>Tamanho da letra</span><div class="lt-a">' + [[17, 'Pequena', 15], [20, 'Média', 19], [23, 'Grande', 23], [27, 'Muito grande', 27]].map(([v, n, s]) => `<button type="button" data-fs="${v}" aria-label="${n}" aria-pressed="${v === (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || cur)}" style="font-size:${s}px">A</button>`).join('') + '</div></div>'
         + `<div class="lt-l"><span>Modo escuro</span><button type="button" id="tema" class="chave" role="switch" aria-checked="${temaAtual() === 'dark'}" aria-label="Modo escuro"><i></i></button></div>`
         + `<p class="lt-p">${escolheu ? '<button type="button" class="lk" data-a="auto">Seguir o modo do celular</button>' : 'Seguindo o modo do celular.'}</p>`;
-      p.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => { document.documentElement.style.setProperty('--fs', b.dataset.fs + 'px'); try { localStorage.setItem('cepa-fonte', b.dataset.fs); } catch (_) {} p.querySelectorAll('[data-fs]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-      $('#tema', p).onclick = e => { trocarTema(temaAtual() !== 'dark', e.currentTarget); setTimeout(desenha, 10); };
+      p.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => { ev('mudou-letra'); document.documentElement.style.setProperty('--fs', b.dataset.fs + 'px'); try { localStorage.setItem('cepa-fonte', b.dataset.fs); } catch (_) {} p.querySelectorAll('[data-fs]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+      $('#tema', p).onclick = e => { ev('modo-escuro'); trocarTema(temaAtual() !== 'dark', e.currentTarget); setTimeout(desenha, 10); };
       const au = $('[data-a=auto]', p); if (au) au.onclick = () => { seguirCelular(); desenha(); };
     };
     desenha();
@@ -2183,7 +2187,7 @@ async function ativarLembrete(hora, minuto, etapa = () => {}) {
   };
   const w = await prazo(fetch(FS + 'lembretes/' + id + '?key=' + FB.chave, {method: 'PATCH', headers: {'content-type': 'application/json'}, body: JSON.stringify({fields})}), 20000, 'rede').catch(() => { throw new Error('rede'); });
   if (!w.ok) { const e = new Error('servidor'); e.cod = w.status; throw e; }
-  lembrete = {hora, minuto, id}; gravaLembrete();
+  lembrete = {hora, minuto, id}; gravaLembrete(); ev('ativou-lembrete');
 }
 async function desativarLembrete() {
   const id = lembrete && lembrete.id;
