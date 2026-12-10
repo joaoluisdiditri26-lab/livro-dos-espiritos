@@ -61,7 +61,20 @@ jobs:
           FIM=$(date -u +%Y-%m-%dT%H:00:00Z)
           INICIO=$(date -u -d '30 days ago' +%Y-%m-%dT00:00:00Z)
           Q="start=${INICIO}&end=${FIM}"
-          get() { curl -sS --fail-with-body --retry 3 --retry-delay 5 -H "Authorization: Bearer ${GC_TOKEN}" -H "Content-Type: application/json" "${API}/$1"; }
+          # O GoatCounter às vezes responde 404 por um instante, mesmo com tudo certo.
+          # Tenta de novo até 4 vezes e mostra no log o que ele respondeu, pra não derrubar a rotina à toa.
+          get() {
+            local tentativa resposta
+            for tentativa in 1 2 3 4; do
+              if resposta=$(curl -sS --fail-with-body -H "Authorization: Bearer ${GC_TOKEN}" -H "Content-Type: application/json" "${API}/$1"); then
+                printf '%s' "$resposta"; return 0
+              fi
+              echo "::warning::GoatCounter falhou em ${1%%\?*} (tentativa ${tentativa}): ${resposta:0:300}" >&2
+              if [ "$tentativa" -lt 4 ]; then sleep $((tentativa * 10)); fi
+            done
+            echo "::error::GoatCounter continuou falhando em ${1%%\?*} depois de 4 tentativas." >&2
+            return 1
+          }
           mkdir -p out
           get "stats/total?${Q}" > out/total.json; sleep 1
           get "stats/hits?${Q}&limit=100&group=day" > out/hits.json; sleep 1
